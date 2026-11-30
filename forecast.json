@@ -93,6 +93,6 @@
       16.36
     ]
   },
-  "reasoning": "The anchor_z value is -1.05 indicating a 'CRASH' regime with the stage-1 anchor 1.05 sigma below the 7-day mean. The formula default weights are wA=0.488, wB=0.383, wC=0.130 with a max wA allowed of 0.599. Recent persistence errors showed an overshoot bias but not large enough or consistent enough to adjust weights. Thus, the formula defaults were used with no deviation as the pattern was mixed and small.",
+  "reasoning": "Anchor z=-1.05 indicates a CRASH regime, formula default weights (wA=0.488, wB=0.383, wC=0.130) signal moderate spike reversion. The recent error track record shows a slight persistence overshoot but no consistent pattern to adjust wA. Therefore, we use formula defaults exactly.",
   "confidence": 3
 }

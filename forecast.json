@@ -5,34 +5,34 @@
   "model": "gpt-4.1-mini",
   "forecast": {
     "hourly_usd_per_mwh": [
-      13.74,
-      15.08,
-      15.8,
-      17.78,
-      22.27,
-      23.15,
-      24.46,
-      11.08,
-      8.77,
-      10.18,
-      14.16,
-      15.24,
-      16.96,
-      18.65,
-      24.81,
-      41.64,
-      39.52,
-      33.74,
-      31.01,
-      26.76,
+      13.72,
+      15.06,
+      15.78,
+      17.76,
+      22.25,
       23.13,
-      20.33,
-      19.69,
-      14.59
+      27.08,
+      14.15,
+      11.84,
+      12.81,
+      15.92,
+      17.0,
+      18.29,
+      19.54,
+      24.83,
+      40.77,
+      41.26,
+      35.91,
+      33.62,
+      29.81,
+      25.74,
+      22.94,
+      22.3,
+      16.33
     ],
-    "daily_avg_usd_per_mwh": 20.94,
-    "peak_avg_usd_per_mwh": 30.83,
-    "offpeak_avg_usd_per_mwh": 17.92
+    "daily_avg_usd_per_mwh": 22.41,
+    "peak_avg_usd_per_mwh": 33.27,
+    "offpeak_avg_usd_per_mwh": 18.62
   },
   "actuals_today": {
     "date": "2026-12-02",
@@ -93,6 +93,6 @@
       25.35
     ]
   },
-  "reasoning": "The anchor_z value is -0.25 with a VOLATILE regime context. The formula default weights derived are wA=0.705 (stage1), wB=0.171 (spike_reverted), wC=0.124 (dow_mean), and the Max wA allowed is 0.839. The recent persistence error track record shows the anchor tracked actuals well with small bias (-1.54 overall last 3 days), so no deviation from formula defaults was made.",
+  "reasoning": "The anchor_z is -0.11 with regime flagged as VOLATILE, indicating a typical regime near the 7-day mean. The formula-computed default weights are wA=0.761, wB=0.116, wC=0.123, with Max wA allowed of 0.850. The recent error track record shows persistence errors within \u00b13/MWh and no consistent bias to adjust weights. Therefore, we used the formula default weights exactly.",
   "confidence": 3
 }

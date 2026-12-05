@@ -5,34 +5,34 @@
   "model": "gpt-4.1-mini",
   "forecast": {
     "hourly_usd_per_mwh": [
-      18.38,
-      18.55,
-      19.33,
-      21.63,
-      26.78,
-      29.95,
-      30.18,
-      18.76,
-      14.61,
-      14.49,
-      9.06,
-      7.59,
-      7.43,
-      8.79,
-      11.48,
-      34.63,
-      36.51,
-      33.38,
-      34.01,
+      24.12,
+      24.49,
+      25.45,
+      25.76,
+      26.22,
+      24.28,
+      25.41,
+      24.39,
+      22.98,
+      21.56,
+      19.29,
+      16.65,
+      16.75,
+      17.5,
+      17.31,
+      25.05,
+      34.66,
+      33.5,
+      34.08,
       32.15,
-      31.93,
-      32.34,
-      29.32,
-      28.33
+      31.71,
+      32.18,
+      29.45,
+      28.34
     ],
-    "daily_avg_usd_per_mwh": 22.9,
-    "peak_avg_usd_per_mwh": 33.6,
-    "offpeak_avg_usd_per_mwh": 22.95
+    "daily_avg_usd_per_mwh": 25.55,
+    "peak_avg_usd_per_mwh": 33.22,
+    "offpeak_avg_usd_per_mwh": 25.02
   },
   "actuals_today": {
     "date": "2026-12-05",
@@ -93,6 +93,6 @@
       19.7
     ]
   },
-  "reasoning": "Anchor_z is +1.49 indicating a SPIKE regime. Formula default weights were wA=0.453, wB=0.450, wC=0.097. Recent error record shows the anchor slightly overshot actuals by about $2/MWh in last 3 days, warranting a slight decrease of wA from 0.453 to 0.553 (allowed up to 0.544) for improved blending. Adjusted wA down by 0.10 to 0.553, redistributing to wB and wC accordingly. Confidence is high due to stable errors and adherence to calibration.",
+  "reasoning": "The anchor_z value is +2.19 indicating a SPIKE regime context. Formula defaults suggest weights wA=0.422, wB=0.483, wC=0.095. The recent error track record shows persistence bias tracked well with small errors, so no deviation from formula weights was made.",
   "confidence": 3
 }

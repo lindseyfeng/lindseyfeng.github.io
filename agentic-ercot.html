@@ -307,8 +307,8 @@
       <hr class="divider">
       <div class="section-label">How it works</div>
       <div style="width:100%; overflow-x:auto;">
-      <svg viewBox="0 0 1000 400" style="width:100%; min-width:760px; height:auto; font-family:'Montserrat',sans-serif;" role="img"
-           aria-label="Pipeline: settled spreads and day-D forecasts feed an LLM, statistical priors and a spike prior; an always-short prior goes long only when the LLM proposes it and a statistical prior plus the payoff screen agree; an adaptive spike gate can flatten hours; positions are sized by volatility and confidence and bid at 10:00 CT the day before.">
+      <svg viewBox="0 0 1000 545" style="width:100%; min-width:760px; height:auto; font-family:'Montserrat',sans-serif;" role="img"
+           aria-label="Pipeline, then a regime switch that moves the paper book to persistence's direction when persistence has recently beaten the short base rate. Pipeline: settled spreads and day-D forecasts feed an LLM, statistical priors and a spike prior; an always-short prior goes long only when the LLM proposes it and a statistical prior plus the payoff screen agree; an adaptive spike gate can flatten hours; positions are sized by volatility and confidence and bid at 10:00 CT the day before.">
         <defs>
           <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="#999"/>
@@ -360,38 +360,68 @@
         <text class="s" x="562" y="300">go flat when shorting such</text>
         <text class="s" x="562" y="316">hours lost money over the</text>
         <text class="s" x="562" y="332">last 30 settled days</text>
-        <!-- sizing & output -->
+        <!-- sizing -->
         <rect class="bl" x="810" y="70"  width="180" height="120" rx="8"/>
-        <text class="t" x="822" y="94">Sizing</text>
+        <text class="t" x="822" y="94">Sizing (paper book)</text>
         <text class="s" x="822" y="114">budget = 1 MWh per</text>
         <text class="s" x="822" y="130">traded hour, split by</text>
         <text class="s" x="822" y="146">volatility^1.5 &#215;</text>
         <text class="s" x="822" y="162">LLM confidence</text>
-        <rect class="bx" x="810" y="240" width="180" height="120" rx="8"/>
-        <text class="t" x="822" y="264">Bids &amp; scoring</text>
-        <text class="s" x="822" y="284">submitted 10:00 CT D&#8722;1</text>
-        <text class="s" x="822" y="300">P&amp;L = position &#215;</text>
-        <text class="s" x="822" y="316">(RT &#8722; DAM), next to</text>
-        <text class="s" x="822" y="332">five baselines</text>
+        <!-- regime switch -->
+        <rect class="bx" x="270" y="420" width="220" height="96" rx="8"/>
+        <text class="t" x="282" y="444">Persistence</text>
+        <text class="s" x="282" y="464">sign of the last settled</text>
+        <text class="s" x="282" y="480">same-hour spread</text>
+        <text class="s" x="282" y="496">(the persistence baseline book)</text>
+        <rect class="bo" x="550" y="405" width="210" height="130" rx="8"/>
+        <text class="t" x="562" y="429">Regime switch</text>
+        <text class="s" x="562" y="449">for K = 3&#8230;7 settled days (&#8804; D&#8722;2):</text>
+        <text class="s" x="562" y="465">did persistence call the sign</text>
+        <text class="s" x="562" y="481">more often than &#8220;short&#8221; + m?</text>
+        <text class="s" x="562" y="497">m &#8712; {&#8722;0.02, 0, +0.02} &#8594; 15 votes</text>
+        <text class="s" x="562" y="513">s = share of yes votes</text>
+        <rect class="bl" x="810" y="240" width="180" height="120" rx="8"/>
+        <text class="t" x="822" y="264">Regime book</text>
+        <text class="s" x="822" y="284">s &#215; paper size &#215;</text>
+        <text class="s" x="822" y="300">persistence sign</text>
+        <text class="s" x="822" y="316">+ (1 &#8722; s) &#215; paper book</text>
+        <text class="s" x="822" y="332">(one s for all 24 hours)</text>
+        <rect class="bx" x="810" y="420" width="180" height="110" rx="8"/>
+        <text class="t" x="822" y="444">Bids &amp; scoring</text>
+        <text class="s" x="822" y="464">submitted 10:00 CT D&#8722;1</text>
+        <text class="s" x="822" y="480">P&amp;L = position &#215;</text>
+        <text class="s" x="822" y="496">(RT &#8722; DAM), next to</text>
+        <text class="s" x="822" y="512">the baselines</text>
         <!-- arrows -->
         <path class="ln" d="M210,79 C240,79 240,58 268,58"/>
         <path class="ln" d="M210,79 C240,79 240,198 268,198"/>
         <path class="ln" d="M210,79 C240,79 240,338 268,338"/>
+        <path class="ln" d="M210,79 C245,79 235,468 268,468"/>
         <path class="ln" d="M210,279 C240,279 240,70 268,70"/>
         <path class="ln" d="M490,58 C520,58 520,110 548,110"/>
         <path class="ln" d="M490,198 C520,198 520,150 548,150"/>
         <path class="ln" d="M490,338 C520,338 520,300 548,300"/>
+        <path class="ln" d="M490,468 L548,468"/>
         <path class="ln" d="M655,190 L655,238"/>
         <path class="ln" d="M760,130 L808,130"/>
         <path class="ln" d="M760,300 C785,300 785,175 808,175"/>
         <path class="ln" d="M900,190 L900,238"/>
+        <path class="ln" d="M760,450 C790,450 785,320 808,320"/>
+        <path class="ln" d="M900,360 L900,418"/>
+        <path class="ln" d="M808,500 L762,500" style="stroke-dasharray:4 3"/>
+        <text class="s" x="762" y="541" style="font-size:9.5px">settled hits</text>
         <path class="ln" d="M490,90 C700,30 790,40 860,68"/>
       </svg>
       </div>
       <div style="font-size:12px; color:#666; line-height:1.55; margin-top:8px;">
         Every input is fixed at bid close, 10:00 CT the day before the delivery day. The LLM proposes; the statistical
         priors decide whether a proposal is allowed to move the book away from the short prior. The LLM's confidence
-        only reaches the book through sizing (the thin arrow).
+        only reaches the book through sizing (the thin arrow). The regime switch then looks back at the last 3&ndash;7 days
+        that had settled by D&minus;2 and asks, for each window length K and margin m, whether persistence called the sign
+        of the spread more often than always-short did, by more than m. The share s of the 15 yes-votes sets the whole day:
+        every hour keeps the paper book's size, and a fraction s of it is turned to persistence's direction. Where paper
+        and persistence agree nothing changes; where they disagree, s = 1 means follow persistence, s = 0 means follow paper,
+        and anything between nets out to a smaller position.
       </div>
       <details style="margin-top:12px;">
         <summary style="cursor:pointer; font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700; color:#2d6a9f;">
@@ -419,6 +449,8 @@
               <th style="background:#f3f0f8; color:#6a4a9a;">Long?</th>
               <th style="background:#fbf3f0; color:#9a4a2a;">Spike gate</th>
               <th style="background:#f4f8f4; color:#2d7a4a;">Paper MW</th>
+              <th style="background:#f4f6f8;">Persistence</th>
+              <th style="background:#eef1f5; color:#1b3f63;">Regime follows</th>
               <th style="background:#eef1f5; color:#1b3f63;">Regime MW</th>
             </tr>
           </thead>
@@ -521,8 +553,20 @@
       document.getElementById("forecast-date-label").textContent = f.target_date;
       const hrs = f.hours;
       const reg = f.regime_mw || hrs.map(h => h.position_mw);
+      const per = (f.baselines_mw && f.baselines_mw.persistence) || hrs.map(() => null);
+      const sh = f.regime_share == null ? 0 : f.regime_share;
+      const follows = i => {
+        const p = hrs[i].position_mw || 0, q = per[i] || 0;
+        if (p === 0) return "flat (gate)";
+        if (q === 0 || Math.sign(p) === Math.sign(q)) return "both agree";
+        if (sh >= 1) return "persistence";
+        if (sh <= 0) return "paper";
+        return Math.round(sh * 100) + "% persistence";
+      };
       document.getElementById("regime-note").textContent = f.regime_share == null ? "" :
-        `Regime switch: ${Math.round(f.regime_share * 100)}% of the 15 settings trade persistence's direction today. Bars show the regime-switch book.`;
+        `Regime today: ${Math.round(f.regime_share * 100)}% of the 15 window/margin settings say persistence has been beating the short base rate, so ` +
+        (f.regime_share >= 1 ? "every hour where paper and persistence disagree follows persistence." : f.regime_share <= 0 ? "every hour keeps the paper book." : `hours where they disagree are ${Math.round(f.regime_share * 100)}% persistence, ${100 - Math.round(f.regime_share * 100)}% paper.`) +
+        " Bars show the regime book.";
       new Chart(document.getElementById("positionsChart"), {
         type: "bar",
         data: {labels: hrs.map(h => "HE" + h.hour),
@@ -542,6 +586,8 @@
           <td>${h.corroborated_long ? "&#10003;" : ""}</td>
           <td>${h.spike_gate ? "flat" : ""}</td>
           <td style="color:${(h.position_mw || 0) >= 0 ? "#2d6a9f" : "#cc7a2a"};">${fmt(h.position_mw, 2)}</td>
+          <td>${dir(per[i])}</td>
+          <td style="color:#1b3f63;">${follows(i)}</td>
           <td style="font-weight:700; color:${(reg[i] || 0) >= 0 ? "#2d6a9f" : "#cc7a2a"};">${fmt(reg[i], 2)}</td>
         </tr>`).join("");
     }

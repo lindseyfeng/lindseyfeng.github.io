@@ -288,6 +288,9 @@
       a statistical prior (supervised LR or Thompson bandit) corroborates, and the trailing payoff screen is positive
       &nbsp;·&nbsp; adaptive spike gate &nbsp;·&nbsp; a daily budget of 1 MWh per traded hour (the same total as each
       1 MW baseline), split by volatility<sup>1.5</sup> &times; LLM confidence &nbsp;·&nbsp; bids close 10:00 CT the day before
+      <br><b>Regime switch</b> (headline line): if, over the last 3&ndash;7 settled days, persistence called the sign more
+      often than the short base rate, take persistence's direction at the paper book's size; otherwise keep the paper book.
+      The position is the average over 15 window/margin settings.
     </div>
 
     <div id="loading" style="font-family:'Radley',serif; color:#888; padding:30px 0;">Loading&hellip;</div>
@@ -295,7 +298,7 @@
 
     <div id="content" style="display:none;">
 
-      <div class="section-label">Cumulative P&amp;L &mdash; same daily MWh for every line</div>
+      <div class="section-label">Cumulative P&amp;L &mdash; 1 MWh per traded hour for every line (the regime switch can net to less)</div>
       <div class="legend-row" id="cum-legend"></div>
       <div class="chart-wrapper" style="height:360px;">
         <canvas id="cumChart"></canvas>
@@ -399,6 +402,7 @@
 
       <hr class="divider">
       <div class="section-label">Positions for <span id="forecast-date-label"></span></div>
+      <div style="font-size:12px; color:#666; margin:-4px 0 8px;" id="regime-note"></div>
       <div class="chart-wrapper short">
         <canvas id="positionsChart"></canvas>
       </div>
@@ -414,7 +418,8 @@
               <th style="background:#f4f6f8;">Payoff screen</th>
               <th style="background:#f3f0f8; color:#6a4a9a;">Long?</th>
               <th style="background:#fbf3f0; color:#9a4a2a;">Spike gate</th>
-              <th style="background:#f4f8f4; color:#2d7a4a;">Position MW</th>
+              <th style="background:#f4f8f4; color:#2d7a4a;">Paper MW</th>
+              <th style="background:#eef1f5; color:#1b3f63;">Regime MW</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -452,7 +457,8 @@
     const FORECAST_URL = "/dart_paper_forecast.json";
     const HISTORY_URL  = "/dart_paper_history.json";
     const SERIES = [
-      {key: "paper",         label: "Paper strategy",  color: "#2d6a9f", width: 3},
+      {key: "regime",        label: "Regime switch",   color: "#1b3f63", width: 3},
+      {key: "paper",         label: "Paper strategy",  color: "#5b9bd5", width: 2},
       {key: "always_short",  label: "Always-short",    color: "#cc7a2a", width: 1.5},
       {key: "persistence",   label: "Persistence",     color: "#999999", width: 1.5},
       {key: "supervised_lr", label: "Supervised LR",   color: "#5aaa6f", width: 1.5},
@@ -492,7 +498,7 @@
         let c = 0;
         return {label: s.label, data: settled.map(e => (c += e.pnl[s.key] || 0)),
                 borderColor: s.color, borderWidth: s.width, pointRadius: 0, tension: 0.15, fill: false,
-                order: s.key === "paper" ? 0 : 1};
+                order: s.key === "regime" ? 0 : 1};
       });
       new Chart(document.getElementById("cumChart"), {
         type: "line",
@@ -514,17 +520,20 @@
     function renderPositions(f) {
       document.getElementById("forecast-date-label").textContent = f.target_date;
       const hrs = f.hours;
+      const reg = f.regime_mw || hrs.map(h => h.position_mw);
+      document.getElementById("regime-note").textContent = f.regime_share == null ? "" :
+        `Regime switch: ${Math.round(f.regime_share * 100)}% of the 15 settings trade persistence's direction today. Bars show the regime-switch book.`;
       new Chart(document.getElementById("positionsChart"), {
         type: "bar",
         data: {labels: hrs.map(h => "HE" + h.hour),
-               datasets: [{data: hrs.map(h => h.position_mw || 0),
-                           backgroundColor: hrs.map(h => (h.position_mw || 0) >= 0 ? "#2d6a9f" : "#cc7a2a")}]},
+               datasets: [{data: reg.map(v => v || 0),
+                           backgroundColor: reg.map(v => (v || 0) >= 0 ? "#2d6a9f" : "#cc7a2a")}]},
         options: {responsive: true, maintainAspectRatio: false, plugins: {legend: {display: false}},
                   scales: {x: {ticks: {font: {size: 9}, color: "#999"}, grid: {display: false}},
                            y: {ticks: {font: {size: 10}, color: "#999"}, title: {display: true, text: "MW", color: "#999"}}}}
       });
       const dir = v => v == null ? "&mdash;" : (v > 0 ? "long" : v < 0 ? "short" : "&mdash;");
-      document.querySelector("#positionsTable tbody").innerHTML = hrs.map(h => `
+      document.querySelector("#positionsTable tbody").innerHTML = hrs.map((h, i) => `
         <tr>
           <td>HE${h.hour}</td>
           <td>${dir(h.llm_dir)}</td><td>${h.llm_conf == null ? "&mdash;" : h.llm_conf.toFixed(2)}</td>
@@ -532,7 +541,8 @@
           <td>${h.ev == null ? "&mdash;" : (h.ev > 0 ? "long ok" : "short")}</td>
           <td>${h.corroborated_long ? "&#10003;" : ""}</td>
           <td>${h.spike_gate ? "flat" : ""}</td>
-          <td style="font-weight:700; color:${(h.position_mw || 0) >= 0 ? "#2d6a9f" : "#cc7a2a"};">${fmt(h.position_mw, 2)}</td>
+          <td style="color:${(h.position_mw || 0) >= 0 ? "#2d6a9f" : "#cc7a2a"};">${fmt(h.position_mw, 2)}</td>
+          <td style="font-weight:700; color:${(reg[i] || 0) >= 0 ? "#2d6a9f" : "#cc7a2a"};">${fmt(reg[i], 2)}</td>
         </tr>`).join("");
     }
 
@@ -543,7 +553,7 @@
       document.querySelector("#dailyTable tbody").innerHTML = rows.map(e =>
         `<tr><td>${e.target_date}</td>` + SERIES.map(s => {
           const v = e.pnl[s.key];
-          return `<td style="color:${v >= 0 ? "#2d8a4f" : "#b94a4a"}; ${s.key === "paper" ? "font-weight:700;" : ""}">${fmt(v)}</td>`;
+          return `<td style="color:${v >= 0 ? "#2d8a4f" : "#b94a4a"}; ${s.key === "regime" ? "font-weight:700;" : ""}">${fmt(v)}</td>`;
         }).join("") + "</tr>").join("");
     }
 
@@ -563,9 +573,18 @@
         const firstLive = h.find(e => e.source === "live");
         document.getElementById("updated-note").textContent =
           "Updated " + (f.generated_at || "").replace("T", " ").replace("+00:00", " UTC");
-        document.getElementById("footnote").textContent = firstLive
-          ? `Before ${firstLive.target_date} the paper-strategy line replays the same pipeline on archived data; from ${firstLive.target_date} it is live. Model choices were fixed using data through 2026-06-02. Days without a published load forecast are left out for every line.`
-          : "Days without a published load forecast are left out for every line.";
+        const firstReg = h.find(e => e.regime_source === "live");
+        const since = (d, k) => h.filter(e => e.pnl && e.target_date >= d).reduce((a, e) => a + (e.pnl[k] || 0), 0);
+        const fd = (v) => (v >= 0 ? "+$" : "−$") + Math.abs(Math.round(v)).toLocaleString();
+        let note = firstLive
+          ? `Before ${firstLive.target_date} the paper-strategy line replays the same pipeline on archived data; from ${firstLive.target_date} it is live. Its model choices were fixed using data through 2026-06-02. `
+          : "";
+        if (firstReg) {
+          note += `The regime switch was added on 2026-12-05 with its settings chosen on data before 2026-10-14; days before ${firstReg.target_date} are computed after the fact from the logged paper and persistence books, and it trades live from ${firstReg.target_date}. ` +
+                  (firstLive ? `Since ${firstLive.target_date}: regime switch ${fd(since(firstLive.target_date, "regime"))}, persistence ${fd(since(firstLive.target_date, "persistence"))}, paper ${fd(since(firstLive.target_date, "paper"))}. ` : "") +
+                  `Since ${firstReg.target_date} (live): regime switch ${fd(since(firstReg.target_date, "regime"))}, persistence ${fd(since(firstReg.target_date, "persistence"))}. `;
+        }
+        document.getElementById("footnote").textContent = note + "Days without a published load forecast are left out for every line.";
       } catch (e) {
         document.getElementById("loading").style.display = "none";
         const el = document.getElementById("error"); el.style.display = "block";

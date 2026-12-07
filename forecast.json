@@ -93,6 +93,6 @@
       44.23
     ]
   },
-  "reasoning": "The stage-1 anchor's z-score is +0.07 indicating a normal regime context. Formula-default weights were wA=0.795, wB=0.105, wC=0.100 with max wA allowed = 0.850. Although persistence indicates the anchor tended to overshoot actuals recently, errors were mixed and within tolerable ranges, so no deviation was applied. The error track record did not warrant adjusting weights away from the formula default blend.",
+  "reasoning": "The anchor_z value is +0.07 indicating a normal regime context. The formula default weights were wA=0.795, wB=0.105, wC=0.100, and no deviation was made from these. The recent error track record showed a persistence bias 'overshot' yesterday's actuals by +13.57 but the Stage-1 anchor is near the 7-day mean, so no systematic error pattern justifies adjusting weights beyond formula defaults.",
   "confidence": 3
 }

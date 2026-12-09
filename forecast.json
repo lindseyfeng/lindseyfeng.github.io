@@ -5,34 +5,34 @@
   "model": "gpt-4.1-mini",
   "forecast": {
     "hourly_usd_per_mwh": [
-      39.58,
-      37.46,
-      37.96,
-      40.55,
-      47.22,
-      59.47,
-      50.53,
-      30.65,
-      19.65,
-      18.34,
-      13.83,
+      39.6,
+      37.48,
+      37.98,
+      40.59,
+      47.27,
+      59.59,
+      50.6,
+      30.71,
+      19.67,
+      18.36,
+      13.82,
       13.04,
       12.44,
       13.17,
-      19.09,
-      37.68,
-      47.12,
-      41.1,
-      39.79,
+      19.11,
+      37.69,
+      47.09,
+      41.06,
+      39.75,
       43.33,
-      38.56,
-      35.25,
-      34.97,
-      35.19
+      38.57,
+      35.26,
+      34.99,
+      35.22
     ],
-    "daily_avg_usd_per_mwh": 33.58,
-    "peak_avg_usd_per_mwh": 41.98,
-    "offpeak_avg_usd_per_mwh": 42.93
+    "daily_avg_usd_per_mwh": 33.6,
+    "peak_avg_usd_per_mwh": 41.96,
+    "offpeak_avg_usd_per_mwh": 42.98
   },
   "actuals_today": {
     "date": "2026-12-09",
@@ -93,6 +93,6 @@
       25.49
     ]
   },
-  "reasoning": "Anchor_z is +1.23 with SPIKE regime context. Formula defaults were wA=0.467, wB=0.412, wC=0.121; increased wA by 0.10 to 0.567 given recent errors all within \u00b1$3/MWh indicating good tracking. Persistence errors show slight undershoot but small and mixed, so formula defaults plus max allowed increase appropriate.",
+  "reasoning": "The anchor_z is +1.23\u03c3 indicating a SPIKE regime context with formula default weights wA=0.467, wB=0.412, wC=0.121. Due to a recent persistence error pattern showing small consistent undershoot (anchor slightly low), wA was increased by 0.10 to 0.567 within the Max wA allowed of 0.571, redistributing weight from wB and wC. This improves reliance on the Stage-1 skill anchor while respecting spike reversion.",
   "confidence": 3
 }

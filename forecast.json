@@ -5,34 +5,34 @@
   "model": "gpt-4.1-mini",
   "forecast": {
     "hourly_usd_per_mwh": [
-      19.16,
-      18.61,
-      18.92,
+      19.15,
+      18.6,
+      18.91,
       20.51,
       25.87,
       27.17,
-      31.29,
-      19.83,
-      13.79,
-      13.25,
-      6.45,
-      5.6,
-      4.8,
-      4.79,
-      6.98,
-      20.9,
-      27.45,
-      23.73,
-      22.32,
-      18.88,
-      17.14,
-      16.64,
-      18.0,
-      16.8
+      28.74,
+      17.25,
+      12.06,
+      11.54,
+      8.84,
+      8.0,
+      6.33,
+      5.46,
+      7.69,
+      22.42,
+      30.52,
+      26.69,
+      25.23,
+      20.88,
+      18.36,
+      17.86,
+      20.37,
+      19.18
     ],
-    "daily_avg_usd_per_mwh": 17.45,
-    "peak_avg_usd_per_mwh": 21.9,
-    "offpeak_avg_usd_per_mwh": 22.67
+    "daily_avg_usd_per_mwh": 18.23,
+    "peak_avg_usd_per_mwh": 24.34,
+    "offpeak_avg_usd_per_mwh": 22.02
   },
   "actuals_today": {
     "date": "2026-12-11",
@@ -93,6 +93,6 @@
       19.58
     ]
   },
-  "reasoning": "Anchor_z is -0.84 indicating a mildly negative outlier, regime context NORMAL. Formula defaults weights are wA=0.533, wB=0.348, wC=0.119 with Max wA=0.642. Recent error pattern shows persistence overshot actuals by ~3.7 $/MWh but errors are mixed and not strongly consistent, so no adjustment to wA was made.",
+  "reasoning": "anchor_z is -0.71 with regime NORMAL indicating moderate deviation; formula default weights are wA=0.563, wB=0.319, wC=0.118 with Max wA=0.674 and no deviation chosen. Recent persistence errors show an overshoot bias but mixed errors and moderate magnitude led to no weight adjustment. Output blend matches formula defaults.",
   "confidence": 3
 }

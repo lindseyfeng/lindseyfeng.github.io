@@ -12,7 +12,7 @@
    "ev": -3.17,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -0.653
+   "position_mw": -0.623
   },
   {
    "hour": 2,
@@ -23,7 +23,7 @@
    "ev": -2.85,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -0.662
+   "position_mw": -0.632
   },
   {
    "hour": 3,
@@ -34,7 +34,7 @@
    "ev": -2.43,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -1.202
+   "position_mw": -1.148
   },
   {
    "hour": 4,
@@ -45,7 +45,7 @@
    "ev": -2.56,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -1.14
+   "position_mw": -1.088
   },
   {
    "hour": 5,
@@ -56,7 +56,7 @@
    "ev": -2.9,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -0.759
+   "position_mw": -0.725
   },
   {
    "hour": 6,
@@ -67,7 +67,7 @@
    "ev": -3.53,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -0.733
+   "position_mw": -0.7
   },
   {
    "hour": 7,
@@ -78,7 +78,7 @@
    "ev": -3.03,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -0.929
+   "position_mw": -0.887
   },
   {
    "hour": 8,
@@ -89,7 +89,7 @@
    "ev": -2.63,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -0.949
+   "position_mw": -0.906
   },
   {
    "hour": 9,
@@ -100,7 +100,7 @@
    "ev": -1.54,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -0.335
+   "position_mw": -0.32
   },
   {
    "hour": 10,
@@ -111,7 +111,7 @@
    "ev": -1.2,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -0.502
+   "position_mw": -0.479
   },
   {
    "hour": 11,
@@ -122,7 +122,7 @@
    "ev": -0.37,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -0.683
+   "position_mw": -0.652
   },
   {
    "hour": 12,
@@ -133,7 +133,7 @@
    "ev": -0.35,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -0.758
+   "position_mw": -0.724
   },
   {
    "hour": 13,
@@ -144,7 +144,7 @@
    "ev": 0.24,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -1.021
+   "position_mw": -0.974
   },
   {
    "hour": 14,
@@ -155,7 +155,7 @@
    "ev": -0.13,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -1.229
+   "position_mw": -1.173
   },
   {
    "hour": 15,
@@ -166,7 +166,7 @@
    "ev": -0.53,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -1.552
+   "position_mw": -1.481
   },
   {
    "hour": 16,
@@ -177,122 +177,122 @@
    "ev": -2.61,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -1.03
+   "position_mw": -0.982
   },
   {
    "hour": 17,
    "llm_dir": -1,
-   "llm_conf": 0.55,
+   "llm_conf": 0.6,
    "lr_dir": -1,
    "ts_dir": -1,
    "ev": -0.36,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -1.244
+   "position_mw": -1.295
   },
   {
    "hour": 18,
    "llm_dir": 1,
-   "llm_conf": 0.6,
+   "llm_conf": 0.7,
    "lr_dir": -1,
    "ts_dir": -1,
    "ev": -1.02,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -1.75
+   "position_mw": -1.948
   },
   {
    "hour": 19,
    "llm_dir": 1,
-   "llm_conf": 0.6,
+   "llm_conf": 0.7,
    "lr_dir": -1,
    "ts_dir": -1,
    "ev": -2.55,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -1.598
+   "position_mw": -1.779
   },
   {
    "hour": 20,
    "llm_dir": -1,
-   "llm_conf": 0.55,
+   "llm_conf": 0.6,
    "lr_dir": -1,
    "ts_dir": -1,
    "ev": -3.23,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -1.201
+   "position_mw": -1.251
   },
   {
    "hour": 21,
    "llm_dir": -1,
-   "llm_conf": 0.55,
+   "llm_conf": 0.6,
    "lr_dir": -1,
    "ts_dir": -1,
    "ev": -1.16,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -1.552
+   "position_mw": -1.616
   },
   {
    "hour": 22,
    "llm_dir": -1,
-   "llm_conf": 0.55,
+   "llm_conf": 0.6,
    "lr_dir": -1,
    "ts_dir": -1,
    "ev": 4.44,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -1.127
+   "position_mw": -1.173
   },
   {
    "hour": 23,
    "llm_dir": -1,
-   "llm_conf": 0.55,
+   "llm_conf": 0.6,
    "lr_dir": -1,
    "ts_dir": -1,
    "ev": 0.58,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -0.861
+   "position_mw": -0.896
   },
   {
    "hour": 24,
    "llm_dir": -1,
-   "llm_conf": 0.55,
+   "llm_conf": 0.6,
    "lr_dir": -1,
    "ts_dir": -1,
    "ev": -2.97,
    "corroborated_long": false,
    "spike_gate": false,
-   "position_mw": -0.527
+   "position_mw": -0.549
   }
  ],
  "paper_mw": [
-  -0.653,
-  -0.662,
-  -1.202,
-  -1.14,
-  -0.759,
-  -0.733,
-  -0.929,
-  -0.949,
-  -0.335,
-  -0.502,
-  -0.683,
-  -0.758,
-  -1.021,
-  -1.229,
-  -1.552,
-  -1.03,
-  -1.244,
-  -1.75,
-  -1.598,
-  -1.201,
-  -1.552,
-  -1.127,
-  -0.861,
-  -0.527
+  -0.623,
+  -0.632,
+  -1.148,
+  -1.088,
+  -0.725,
+  -0.7,
+  -0.887,
+  -0.906,
+  -0.32,
+  -0.479,
+  -0.652,
+  -0.724,
+  -0.974,
+  -1.173,
+  -1.481,
+  -0.982,
+  -1.295,
+  -1.948,
+  -1.779,
+  -1.251,
+  -1.616,
+  -1.173,
+  -0.896,
+  -0.549
  ],
  "baselines_mw": {
   "always_short": [
@@ -402,35 +402,35 @@
  },
  "actual_spread": null,
  "pnl": null,
- "prompt": "ERCOT HB_NORTH RT-DAM spread (RT minus DAM, $/MWh) direction forecast for 2026-12-12.\nYou are deciding at BID TIME: 10:00 CT on the day before. The day-ahead auction\nhas NOT cleared, so the DAM price for this day is NOT known to you.\nMarket facts for this hub:\n  - Day-over-day autocorrelation of the spread is weak (~+0.21).\n  - Base rate is ~62% negative / ~38% positive: a short lean is real but not automatic.\nday-D weather FORECAST (Dallas): Tavg 62F, Tpeak 74F, wind 9.0, cloud 30%\nday-D load forecast: mean 49.6 GW, peak 52.6 GW, min 45.7 GW\n\nPer hour you get: the day-D LOAD FORECAST, its deviation from the day mean, its\nanomaly vs the same hour historically (zLOAD), its rank within the day and its\nhour-over-hour ramp; the most recent SETTLED wind and solar; a forecast NET-LOAD\nproxy (day-D load minus last settled renewables) and its ramp; and the most recent\nsettled same-hour spreads. Hours after 10:00 lag one extra day (not yet settled).\nHE | LOAD_GW | dLOAD | zLOAD | RANK | RAMP | WIND_GW | SOLAR_GW | NETLOAD | NL_RAMP | last settled spreads\nHE01 |  47.59 | -2.02 | -0.86 |    5 | +0.00 |   3.7 |   0.0 |  43.9 |  n/a | [2.1, 3.6, 3.4, -4.6, 5.9, -9.1, 0.2]\nHE02 |  46.65 | -2.96 | -0.72 |    4 | -0.94 |   4.0 |   0.0 |  42.7 |  -1.2 | [7.7, 3.5, 3.0, -8.3, 5.3, -7.9, -0.1]\nHE03 |  45.96 | -3.65 | -0.59 |    2 | -0.70 |   4.7 |   0.0 |  41.2 |  -1.4 | [11.9, 5.4, 3.1, -9.7, 8.1, -6.1, -1.4]\nHE04 |  45.67 | -3.94 | -0.45 |    0 | -0.29 |   5.8 |   0.0 |  39.8 |  -1.4 | [12.8, 8.4, 0.7, -7.6, 8.9, -4.3, -2.2]\nHE05 |  45.67 | -3.94 | -0.34 |    1 | +0.00 |   6.7 |   0.0 |  39.0 |  -0.9 | [8.0, 9.5, 1.8, -2.4, 3.3, -3.5, -2.8]\nHE06 |  46.46 | -3.15 | -0.21 |    3 | +0.79 |   7.3 |   0.0 |  39.1 |   0.2 | [4.4, 6.0, 1.3, -0.3, 4.7, -5.1, -5.6]\nHE07 |  47.64 | -1.97 | -0.17 |    6 | +1.18 |   7.8 |   0.0 |  39.8 |   0.7 | [2.5, 3.6, 1.2, -1.6, -17.2, -9.2, -6.8]\nHE08 |  49.01 | -0.60 | -0.22 |    8 | +1.37 |   7.9 |   0.0 |  41.1 |   1.3 | [4.8, 2.9, 1.3, -5.7, -16.6, -6.5, -8.4]\nHE09 |  49.96 | +0.35 | -0.23 |    9 | +0.95 |   8.3 |   0.2 |  41.5 |   0.4 | [-0.4, -0.5, -6.0, 16.4, -2.2, -2.0, -0.8]\nHE10 |  50.34 | +0.73 | -0.46 |   11 | +0.38 |   7.5 |   5.4 |  37.5 |  -4.0 | [-5.2, -0.9, -14.2, 4.9, 2.5, 1.5, 1.2]\nHE11 |  50.51 | +0.90 | -0.76 |   12 | +0.17 |   1.6 |  18.2 |  30.7 |  -6.8 | [-5.3, -3.0, 3.5, -14.7, 6.5, 4.6, -2.0]\nHE12 |  50.63 | +1.02 | -0.90 |   14 | +0.12 |   1.4 |  19.0 |  30.2 |  -0.4 | [-6.0, -3.7, 7.2, -14.5, 5.2, 10.1, -4.5]\nHE13 |  50.55 | +0.94 | -0.98 |   13 | -0.08 |   1.5 |  16.9 |  32.1 |   1.9 | [-3.2, -9.0, 13.1, -11.0, 5.6, 9.4, -2.9]\nHE14 |  50.66 | +1.05 | -1.01 |   15 | +0.11 |   1.4 |  16.3 |  33.0 |   0.9 | [-3.9, -12.1, 11.0, -9.2, 6.0, 10.2, -4.7]\nHE15 |  51.06 | +1.45 | -1.02 |   16 | +0.40 |   1.4 |  16.9 |  32.8 |  -0.2 | [-3.3, -12.2, 8.0, -11.1, 3.1, 10.8, -12.1]\nHE16 |  51.54 | +1.93 | -1.02 |   18 | +0.48 |   1.5 |  15.9 |  34.2 |   1.4 | [-5.5, -3.6, 4.4, -2.0, 1.8, 2.9, -13.5]\nHE17 |  51.74 | +2.13 | -1.04 |   19 | +0.20 |   1.5 |  13.1 |  37.1 |   2.9 | [-9.7, -4.9, 5.9, 8.7, 11.2, 1.9, -4.0]\nHE18 |  52.24 | +2.63 | -1.03 |   21 | +0.51 |   1.5 |   6.6 |  44.2 |   7.1 | [1.5, -12.2, 7.7, 2.6, 26.5, -11.1, 1.3]\nHE19 |  52.63 | +3.02 | -1.03 |   23 | +0.39 |   1.8 |   0.5 |  50.3 |   6.1 | [1.4, -6.0, 3.3, 2.6, 23.0, -12.0, -10.0]\nHE20 |  52.28 | +2.67 | -1.07 |   22 | -0.35 |   2.7 |   0.0 |  49.6 |  -0.7 | [-7.4, 0.6, 12.0, 3.1, -1.8, -14.3, -12.6]\nHE21 |  51.91 | +2.30 | -1.05 |   20 | -0.37 |   3.2 |   0.0 |  48.7 |  -0.9 | [-4.3, 1.8, 30.1, 3.4, 4.8, -18.6, -9.7]\nHE22 |  51.14 | +1.53 | -1.07 |   17 | -0.77 |   3.4 |   0.0 |  47.7 |  -1.0 | [-3.0, 1.4, 17.1, 3.2, 14.6, -13.7, -1.6]\nHE23 |  50.11 | +0.50 | -1.07 |   10 | -1.03 |   3.6 |   0.0 |  46.5 |  -1.2 | [-5.9, 0.7, 1.6, 3.1, 7.4, -10.7, -5.7]\nHE24 |  48.70 | -0.91 | -1.00 |    7 | -1.41 |   3.5 |   0.0 |  45.2 |  -1.3 | [-6.6, 0.5, -2.8, -0.2, 1.8, -7.0, -5.3]\n\nForecast each hour DIRECTION: +1 if RT>DAM, -1 if RT<DAM. Also confidence 0-1. Output ONLY JSON: {\"h\":[{\"hour\":1,\"dir\":-1,\"conf\":0.6}, ... exactly 24]}",
+ "prompt": "ERCOT HB_NORTH RT-DAM spread (RT minus DAM, $/MWh) direction forecast for 2026-12-12.\nYou are deciding at BID TIME: 10:00 CT on the day before. The day-ahead auction\nhas NOT cleared, so the DAM price for this day is NOT known to you.\nMarket facts for this hub:\n  - Day-over-day autocorrelation of the spread is weak (~+0.21).\n  - Base rate is ~62% negative / ~38% positive: a short lean is real but not automatic.\nday-D weather FORECAST (Dallas): Tavg 62F, Tpeak 74F, wind 9.0, cloud 30%\nday-D load forecast: mean 49.6 GW, peak 52.6 GW, min 45.7 GW\n\nPer hour you get: the day-D LOAD FORECAST, its deviation from the day mean, its\nanomaly vs the same hour historically (zLOAD), its rank within the day and its\nhour-over-hour ramp; the most recent SETTLED wind and solar; a forecast NET-LOAD\nproxy (day-D load minus last settled renewables) and its ramp; and the most recent\nsettled same-hour spreads. Hours after 10:00 lag one extra day (not yet settled).\nHE | LOAD_GW | dLOAD | zLOAD | RANK | RAMP | WIND_GW | SOLAR_GW | NETLOAD | NL_RAMP | last settled spreads\nHE01 |  47.56 | -2.04 | -0.87 |    5 | +0.00 |   3.7 |   0.0 |  43.8 |  n/a | [2.1, 3.6, 3.4, -4.6, 5.9, -9.1, 0.2]\nHE02 |  46.58 | -3.03 | -0.73 |    4 | -0.98 |   4.0 |   0.0 |  42.6 |  -1.3 | [7.7, 3.5, 3.0, -8.3, 5.3, -7.9, -0.1]\nHE03 |  45.88 | -3.72 | -0.60 |    2 | -0.70 |   4.7 |   0.0 |  41.1 |  -1.4 | [11.9, 5.4, 3.1, -9.7, 8.1, -6.1, -1.4]\nHE04 |  45.67 | -3.94 | -0.45 |    0 | -0.21 |   5.8 |   0.0 |  39.8 |  -1.3 | [12.8, 8.4, 0.7, -7.6, 8.9, -4.3, -2.2]\nHE05 |  45.67 | -3.93 | -0.34 |    1 | +0.00 |   6.7 |   0.0 |  39.0 |  -0.9 | [8.0, 9.5, 1.8, -2.4, 3.3, -3.5, -2.8]\nHE06 |  46.46 | -3.14 | -0.21 |    3 | +0.79 |   7.3 |   0.0 |  39.1 |   0.2 | [4.4, 6.0, 1.3, -0.3, 4.7, -5.1, -5.6]\nHE07 |  47.64 | -1.96 | -0.17 |    6 | +1.18 |   7.8 |   0.0 |  39.8 |   0.7 | [2.5, 3.6, 1.2, -1.6, -17.2, -9.2, -6.8]\nHE08 |  49.01 | -0.59 | -0.22 |    8 | +1.37 |   7.9 |   0.0 |  41.1 |   1.3 | [4.8, 2.9, 1.3, -5.7, -16.6, -6.5, -8.4]\nHE09 |  49.96 | +0.36 | -0.23 |    9 | +0.95 |   8.3 |   0.2 |  41.5 |   0.4 | [-0.4, -0.5, -6.0, 16.4, -2.2, -2.0, -0.8]\nHE10 |  50.34 | +0.74 | -0.46 |   11 | +0.38 |   7.5 |   5.4 |  37.5 |  -4.0 | [-5.2, -0.9, -14.2, 4.9, 2.5, 1.5, 1.2]\nHE11 |  50.51 | +0.90 | -0.76 |   12 | +0.17 |   1.6 |  18.2 |  30.7 |  -6.8 | [-5.3, -3.0, 3.5, -14.7, 6.5, 4.6, -2.0]\nHE12 |  50.63 | +1.03 | -0.90 |   14 | +0.12 |   1.4 |  19.0 |  30.2 |  -0.4 | [-6.0, -3.7, 7.2, -14.5, 5.2, 10.1, -4.5]\nHE13 |  50.55 | +0.94 | -0.98 |   13 | -0.08 |   1.5 |  16.9 |  32.1 |   1.9 | [-3.2, -9.0, 13.1, -11.0, 5.6, 9.4, -2.9]\nHE14 |  50.66 | +1.06 | -1.01 |   15 | +0.11 |   1.4 |  16.3 |  33.0 |   0.9 | [-3.9, -12.1, 11.0, -9.2, 6.0, 10.2, -4.7]\nHE15 |  51.06 | +1.46 | -1.02 |   16 | +0.40 |   1.4 |  16.9 |  32.8 |  -0.2 | [-3.3, -12.2, 8.0, -11.1, 3.1, 10.8, -12.1]\nHE16 |  51.54 | +1.94 | -1.02 |   18 | +0.48 |   1.5 |  15.9 |  34.2 |   1.4 | [-5.5, -3.6, 4.4, -2.0, 1.8, 2.9, -13.5]\nHE17 |  51.74 | +2.13 | -1.04 |   19 | +0.20 |   1.5 |  13.1 |  37.1 |   2.9 | [-9.7, -4.9, 5.9, 8.7, 11.2, 1.9, -4.0]\nHE18 |  52.24 | +2.64 | -1.03 |   21 | +0.51 |   1.5 |   6.6 |  44.2 |   7.1 | [1.5, -12.2, 7.7, 2.6, 26.5, -11.1, 1.3]\nHE19 |  52.63 | +3.03 | -1.03 |   23 | +0.39 |   1.8 |   0.5 |  50.3 |   6.1 | [1.4, -6.0, 3.3, 2.6, 23.0, -12.0, -10.0]\nHE20 |  52.28 | +2.68 | -1.07 |   22 | -0.35 |   2.7 |   0.0 |  49.6 |  -0.7 | [-7.4, 0.6, 12.0, 3.1, -1.8, -14.3, -12.6]\nHE21 |  51.91 | +2.31 | -1.05 |   20 | -0.37 |   3.2 |   0.0 |  48.7 |  -0.9 | [-4.3, 1.8, 30.1, 3.4, 4.8, -18.6, -9.7]\nHE22 |  51.14 | +1.53 | -1.07 |   17 | -0.77 |   3.4 |   0.0 |  47.7 |  -1.0 | [-3.0, 1.4, 17.1, 3.2, 14.6, -13.7, -1.6]\nHE23 |  50.11 | +0.51 | -1.07 |   10 | -1.03 |   3.6 |   0.0 |  46.5 |  -1.2 | [-5.9, 0.7, 1.6, 3.1, 7.4, -10.7, -5.7]\nHE24 |  48.70 | -0.90 | -1.00 |    7 | -1.41 |   3.5 |   0.0 |  45.2 |  -1.3 | [-6.6, 0.5, -2.8, -0.2, 1.8, -7.0, -5.3]\n\nForecast each hour DIRECTION: +1 if RT>DAM, -1 if RT<DAM. Also confidence 0-1. Output ONLY JSON: {\"h\":[{\"hour\":1,\"dir\":-1,\"conf\":0.6}, ... exactly 24]}",
  "model": "gpt-4.1-mini",
  "run_date": "2026-12-11",
- "generated_at": "2026-12-11T09:56:51+00:00",
+ "generated_at": "2026-12-11T11:26:37+00:00",
  "regime_mw": [
-  0.305,
-  -0.662,
-  -1.202,
-  -1.14,
-  -0.759,
-  -0.733,
-  -0.929,
-  -0.949,
-  -0.335,
-  0.234,
-  -0.683,
-  -0.758,
-  -1.021,
-  -1.229,
-  -1.552,
-  -1.03,
-  -1.244,
-  0.817,
-  -1.598,
-  -1.201,
-  -1.552,
-  -1.127,
-  -0.861,
-  -0.527
+  0.291,
+  -0.632,
+  -1.148,
+  -1.088,
+  -0.725,
+  -0.7,
+  -0.887,
+  -0.906,
+  -0.32,
+  0.224,
+  -0.652,
+  -0.724,
+  -0.974,
+  -1.173,
+  -1.481,
+  -0.982,
+  -1.295,
+  0.909,
+  -1.779,
+  -1.251,
+  -1.616,
+  -1.173,
+  -0.896,
+  -0.549
  ],
  "regime_share": 0.733,
  "regime_source": "live"

@@ -5,34 +5,34 @@
   "model": "gpt-4.1-mini",
   "forecast": {
     "hourly_usd_per_mwh": [
-      18.31,
-      17.4,
-      16.99,
-      16.01,
+      21.05,
+      20.14,
       19.73,
-      21.56,
-      21.38,
-      7.85,
-      2.54,
-      -1.32,
-      -7.65,
-      -8.69,
-      -9.65,
-      -10.08,
-      -7.39,
-      7.75,
-      22.3,
-      20.55,
-      21.67,
-      21.64,
-      20.43,
-      22.28,
-      21.45,
-      19.06
+      18.75,
+      22.51,
+      24.37,
+      22.61,
+      8.53,
+      3.19,
+      -0.33,
+      -7.47,
+      -7.7,
+      -8.27,
+      -8.7,
+      -6.79,
+      8.82,
+      22.57,
+      20.36,
+      21.11,
+      20.7,
+      19.53,
+      21.04,
+      22.02,
+      19.61
     ],
-    "daily_avg_usd_per_mwh": 11.42,
-    "peak_avg_usd_per_mwh": 21.32,
-    "offpeak_avg_usd_per_mwh": 17.4
+    "daily_avg_usd_per_mwh": 12.39,
+    "peak_avg_usd_per_mwh": 20.85,
+    "offpeak_avg_usd_per_mwh": 19.71
   },
   "actuals_today": {
     "date": "2026-12-12",
@@ -93,6 +93,6 @@
       21.37
     ]
   },
-  "reasoning": "Anchor_z is -1.30 (CRASH regime) so formula defaults are wA=0.456, wB=0.419, wC=0.124. Persistence errors show consistent overshoot by ~9 $/MWh indicating anchor too high, so increased wA from 0.456 to 0.556 (max allowed 0.562) to slightly trust anchor more; weights adjusted accordingly. Error track record favors small increase in wA, confidence high hence 5 score.",
+  "reasoning": "The anchor_z is -1.16, regime is CRASH indicating the Stage-1 anchor is 1.16\u03c3 below the 7-day mean. The formula defaults were wA=0.474, wB=0.402, wC=0.124 with max wA 0.581. Recent 3-day persistence errors show the anchor overshot actuals by +9 to +10, thus justifying a +0.10 increase to wA to 0.574, still under max allowed. We distributed the decrease in wB and wC proportionally. This improves trust in the stage1 skill anchor given the overshoot pattern.",
   "confidence": 3
 }

@@ -291,6 +291,10 @@
       <br><b>Regime switch</b> (headline line): if, over the last 3&ndash;7 settled days, persistence called the sign more
       often than the short base rate, take persistence's direction at the paper book's size; otherwise keep the paper book.
       The position is the average over 15 window/margin settings.
+      <br><b>Paper + forecaster notes</b> (shadow line, from 2026-12-13): a second agent reads the National Weather Service
+      forecast discussions issued before bid close (7 Texas offices) and writes down how unsure the forecasters are, which way the
+      risk leans, whether day D is a transition day, wind, temperature stress and storms, plus a one-line reading. The same paper
+      LLM is asked again with that reading added; its answer is sized by the same rule. The line starts on the paper line so the gap is the effect.
     </div>
 
     <div id="loading" style="font-family:'Radley',serif; color:#888; padding:30px 0;">Loading&hellip;</div>
@@ -433,6 +437,7 @@
       <hr class="divider">
       <div class="section-label">Positions for <span id="forecast-date-label"></span></div>
       <div style="font-size:12px; color:#666; margin:-4px 0 8px;" id="regime-note"></div>
+      <div id="afd-box" style="display:none; font-size:12.5px; line-height:1.5; background:#f2f8f7; border-left:3px solid #1f9e89; padding:8px 12px; margin:0 0 10px;"></div>
       <div class="chart-wrapper short">
         <canvas id="positionsChart"></canvas>
       </div>
@@ -452,6 +457,7 @@
               <th style="background:#f4f6f8;">Persistence</th>
               <th style="background:#eef1f5; color:#1b3f63;">Regime follows</th>
               <th style="background:#eef1f5; color:#1b3f63;">Regime MW</th>
+              <th style="background:#f2f8f7; color:#1f9e89;">+ notes MW</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -491,6 +497,7 @@
     const SERIES = [
       {key: "regime",        label: "Regime switch",   color: "#1b3f63", width: 3},
       {key: "paper",         label: "Paper strategy",  color: "#5b9bd5", width: 2},
+      {key: "afd",           label: "Paper + forecaster notes", color: "#1f9e89", width: 2},
       {key: "always_short",  label: "Always-short",    color: "#cc7a2a", width: 1.5},
       {key: "persistence",   label: "Persistence",     color: "#999999", width: 1.5},
       {key: "supervised_lr", label: "Supervised LR",   color: "#5aaa6f", width: 1.5},
@@ -527,6 +534,16 @@
       legend.innerHTML = SERIES.map(s =>
         `<div class="legend-item"><div class="legend-bar" style="background:${s.color};height:${s.width + 1}px;"></div><span>${s.label}</span></div>`).join("");
       const datasets = SERIES.map(s => {
+        if (s.key === "afd") {               // shadow line: starts on the paper line the day it goes live
+          let pc = 0, c = null;
+          const data = settled.map(e => {
+            if (e.pnl.afd == null) { pc += e.pnl.paper || 0; return c; }
+            if (c == null) c = pc;
+            c += e.pnl.afd; pc += e.pnl.paper || 0; return c;
+          });
+          return {label: s.label, data, borderColor: s.color, borderWidth: s.width, pointRadius: 2,
+                  tension: 0.15, fill: false, spanGaps: false, order: 1};
+        }
         let c = 0;
         return {label: s.label, data: settled.map(e => (c += e.pnl[s.key] || 0)),
                 borderColor: s.color, borderWidth: s.width, pointRadius: 0, tension: 0.15, fill: false,
@@ -563,6 +580,14 @@
         if (sh <= 0) return "paper";
         return Math.round(sh * 100) + "% persistence";
       };
+      if (f.afd) {
+        const a = f.afd, n = v => (v >= 0 ? "+" : "") + Number(v).toFixed(1);
+        const box = document.getElementById("afd-box"); box.style.display = "block";
+        box.innerHTML = `<b style="color:#1f9e89;">Forecaster notes for ${f.target_date}</b> &nbsp;` +
+          `uncertainty ${Number(a.uncertainty).toFixed(1)} · risk lean ${n(a.risk_skew)} (+ = tighter than forecast) · transition ${Number(a.transition).toFixed(1)} · ` +
+          `wind ${n(a.wind_outlook)} · temp stress ${n(a.temp_stress)} · storms ${Number(a.convective).toFixed(1)}<br>` +
+          `<span style="color:#444;">${(a.summary || "").replace(/</g, "&lt;")}</span>`;
+      }
       document.getElementById("regime-note").textContent = f.regime_share == null ? "" :
         `Regime today: ${Math.round(f.regime_share * 100)}% of the 15 window/margin settings say persistence has been beating the short base rate, so ` +
         (f.regime_share >= 1 ? "every hour where paper and persistence disagree follows persistence." : f.regime_share <= 0 ? "every hour keeps the paper book." : `hours where they disagree are ${Math.round(f.regime_share * 100)}% persistence, ${100 - Math.round(f.regime_share * 100)}% paper.`) +
@@ -589,6 +614,7 @@
           <td>${dir(per[i])}</td>
           <td style="color:#1b3f63;">${follows(i)}</td>
           <td style="font-weight:700; color:${(reg[i] || 0) >= 0 ? "#2d6a9f" : "#cc7a2a"};">${fmt(reg[i], 2)}</td>
+          <td style="color:#1f9e89;">${f.afd_mw ? fmt(f.afd_mw[i], 2) : "&mdash;"}</td>
         </tr>`).join("");
     }
 
@@ -630,6 +656,9 @@
                   (firstLive ? `Since ${firstLive.target_date}: regime switch ${fd(since(firstLive.target_date, "regime"))}, persistence ${fd(since(firstLive.target_date, "persistence"))}, paper ${fd(since(firstLive.target_date, "paper"))}. ` : "") +
                   `Since ${firstReg.target_date} (live): regime switch ${fd(since(firstReg.target_date, "regime"))}, persistence ${fd(since(firstReg.target_date, "persistence"))}. `;
         }
+        const firstAfd = h.find(e => e.pnl && e.pnl.afd != null);
+        if (firstAfd) note += `Since ${firstAfd.target_date} (forecaster notes live): paper + notes ${fd(since(firstAfd.target_date, "afd"))}, paper ${fd(since(firstAfd.target_date, "paper"))}. `;
+        else note += "The forecaster-notes line appears once its first day (2026-12-13) settles. ";
         document.getElementById("footnote").textContent = note + "Days without a published load forecast are left out for every line.";
       } catch (e) {
         document.getElementById("loading").style.display = "none";

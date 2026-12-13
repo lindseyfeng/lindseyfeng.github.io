@@ -5,34 +5,34 @@
   "model": "gpt-4.1-mini",
   "forecast": {
     "hourly_usd_per_mwh": [
-      17.63,
-      17.23,
-      16.17,
-      18.68,
-      21.06,
-      19.49,
-      21.19,
-      15.76,
-      13.1,
-      11.52,
-      9.43,
-      8.89,
-      9.64,
-      10.08,
-      9.94,
-      26.48,
-      38.39,
-      35.17,
-      33.51,
+      20.25,
+      19.86,
+      18.8,
+      21.3,
+      23.68,
+      22.11,
+      24.68,
+      19.27,
+      16.61,
+      15.04,
+      13.82,
+      13.28,
+      14.03,
+      14.48,
+      14.34,
       30.87,
-      28.08,
-      28.28,
-      24.57,
-      22.17
+      40.14,
+      35.16,
+      34.37,
+      32.61,
+      30.71,
+      31.78,
+      26.32,
+      23.92
     ],
-    "daily_avg_usd_per_mwh": 20.31,
-    "peak_avg_usd_per_mwh": 33.2,
-    "offpeak_avg_usd_per_mwh": 18.4
+    "daily_avg_usd_per_mwh": 23.23,
+    "peak_avg_usd_per_mwh": 34.6,
+    "offpeak_avg_usd_per_mwh": 21.24
   },
   "actuals_today": {
     "date": "2026-12-13",
@@ -93,6 +93,6 @@
       25.81
     ]
   },
-  "reasoning": "Anchor_z of -0.28 indicates a slightly below-average deviation, regime flagged as VOLATILE. Formula default weights are wA=0.696, wB=0.183, wC=0.121 with Max wA allowed=0.825. Recent persistence errors show the anchor tracked actuals well (errors within \u00b13 $/MWh last 3 days), so no deviation from formula defaults was applied. This respects the calibration rule to trust the skill anchor when recent error is low.",
+  "reasoning": "The anchor_z value is +0.03 sigma, indicating typical regime context labeled VOLATILE. The formula default weights were wA=0.793, wB=0.087, wC=0.120 with max wA allowed 0.85; no deviation was made. Recent error track record shows persistence errors within \u00b13 MW with no strong bias, so the stage1 anchor is trusted. Outputting formula default blend weights unchanged.",
   "confidence": 3
 }

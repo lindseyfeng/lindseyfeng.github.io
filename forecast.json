@@ -11,28 +11,28 @@
       21.19,
       23.7,
       23.41,
-      21.11,
-      17.55,
-      17.83,
-      18.34,
-      14.9,
+      23.76,
+      20.2,
+      19.6,
+      20.11,
+      15.79,
       16.18,
       15.96,
-      16.36,
-      18.16,
+      15.48,
+      17.28,
       20.54,
       27.69,
       24.91,
       23.27,
       24.49,
-      21.48,
-      21.93,
-      24.1,
+      21.32,
+      20.16,
+      22.34,
       19.71
     ],
-    "daily_avg_usd_per_mwh": 20.62,
-    "peak_avg_usd_per_mwh": 24.37,
-    "offpeak_avg_usd_per_mwh": 21.13
+    "daily_avg_usd_per_mwh": 20.8,
+    "peak_avg_usd_per_mwh": 24.34,
+    "offpeak_avg_usd_per_mwh": 21.8
   },
   "actuals_today": {
     "date": "2026-12-14",
@@ -93,6 +93,6 @@
       36.49
     ]
   },
-  "reasoning": "The anchor_z is -0.49 indicating a normal regime context; formula default weights are wA=0.629, wB=0.254, wC=0.117. The recent error track record shows persistence errors around -0.61 on average, indicating the anchor tracked well with no clear bias; therefore, no deviation from formula defaults was made.",
+  "reasoning": "Anchor_z is -0.47 indicating a normal regime with the formula default weights: wA=0.636, wB=0.247, wC=0.117. Persistence errors of the last three days show the anchor tracked actuals well within \u00b13 USD/MWh, so weights remain unchanged. The anchor average is 19.52 USD/MWh and the blended forecast raises the daily average to 20.80 USD/MWh due to spike reversion and day-of-week means.",
   "confidence": 3
 }

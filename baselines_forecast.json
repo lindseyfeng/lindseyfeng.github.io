@@ -1,6 +1,6 @@
 {
-  "run_date": "2026-12-13",
-  "target_date": "2026-12-14",
+  "run_date": "2026-12-14",
+  "target_date": "2026-12-15",
   "position_mw": 1,
   "baselines": {
     "persistence": {
@@ -56,7 +56,7 @@
         0,
         0,
         0,
-        1
+        0
       ]
     },
     "bandit_ts": {

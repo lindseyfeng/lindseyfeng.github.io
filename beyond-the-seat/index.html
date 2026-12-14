@@ -1,27 +1,311 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beyond the Seat · Study space finder</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f7f5;color:#122e32;font:16px/1.5 "Inter","Segoe UI",Arial,sans-serif}header,footer,main{max-width:1080px;margin:auto;padding:22px 28px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:20px}header{border-bottom:1px solid #b8c7c2}.word{font-weight:750;font-size:20px;letter-spacing:-.04em}.mark{display:inline-block;width:22px;height:17px;border:4px solid #16776d;border-top:0;margin-right:10px;vertical-align:middle}small,footer{font-size:14px;color:#466360}main{min-height:70vh;padding-top:44px}h1,h2,h3,p{margin:0 0 12px}h1{font:normal clamp(38px,6vw,70px)/1.04 Georgia,serif;letter-spacing:-.055em}h2{font:normal 32px/1.14 Georgia,serif}h3{font-size:19px}main>p{margin:16px 0 30px}button,a{font:inherit}button{border:1px solid #aebfba;border-radius:8px;padding:10px 16px;background:#fff;color:inherit;cursor:pointer;font-weight:600}button:hover{background:#e4eeeb}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #edb12b;outline-offset:3px}.primary{background:#095c54;color:white;border-color:#095c54}.primary:hover{background:#074a44}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card,fieldset{background:white;border:1px solid #c7d2cb;border-radius:16px;padding:24px;min-width:0}.card.feature{background:#e1efea}.card>button{margin-top:10px}.plan{position:relative;overflow:hidden;height:120px;margin:-24px -24px 24px;border-radius:15px 15px 0 0;background:repeating-linear-gradient(0deg,transparent 0 15px,#c9ded5 16px),repeating-linear-gradient(90deg,#dcebe5 0 15px,#c9ded5 16px);display:flex;align-items:center;justify-content:center;gap:26px}.desk{position:relative;background:#f7fcf7;border:2px solid #668e82;width:55px;height:29px;border-radius:5px;box-shadow:0 -6px 0 -2px #7ca899,0 6px 0 -2px #7ca899}.lab{background:repeating-linear-gradient(0deg,transparent 0 15px,#d4d9e2 16px),repeating-linear-gradient(90deg,#e5e9ee 0 15px,#d4d9e2 16px)}.lab .desk:after{content:"";position:absolute;left:12px;width:24px;top:6px;border:3px solid #445773}.ey{font-size:13px;text-transform:uppercase;font-weight:750;letter-spacing:.09em;color:#40635a}.status{display:inline-block;padding:4px 9px;background:#e2eee8;border-radius:5px;font-weight:600;font-size:14px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.notice{border-left:4px solid #b48422;background:#fff4d7;padding:12px 16px;margin:16px 0}.card p{max-width:60ch}label{display:block;padding:9px 0;cursor:pointer}input{accent-color:#095c54;width:17px;height:17px}legend{font-weight:700}a{color:#095c54}footer{border-top:1px solid #c7d2cb;flex-wrap:wrap}details{margin:24px 0}summary{cursor:pointer} @media(max-width:650px){.grid{grid-template-columns:1fr}header,main,footer{padding:18px}main{padding-top:30px}header small{max-width:120px;text-align:right}}@media print{header,footer,.actions,button{display:none}main{padding:0}.card{break-inside:avoid}}
-</style><header><div class="word"><span class="mark"></span>Beyond the Seat</div><small>Study space finder · Georgia Tech</small></header><main id="app" tabindex="-1"></main><footer><span>Course prototype · Simulated conditions at 10:06 a.m.</span><a download="Beyond-the-Seat.html" href="./index.html">Download HTML demo</a></footer><script>
-const places=[
-{name:'Grove reading area',zone:'Reading and collaboration',desc:'Shared tables for reading or working together. Conversation is welcome.',quiet:false,monitor:false,time:'10:02',busy:'Moderately busy'},
-{name:'Quiet reading room',zone:'Quiet individual study',desc:'Individual desks for silent reading. Take calls outside the zone.',quiet:true,monitor:false,time:'10:05',busy:'Lightly used'},
-{name:'Quiet workstation area',zone:'Quiet individual study',desc:'Monitor desks for focused work. Take calls outside the zone.',quiet:true,monitor:true,time:'10:03',busy:'Lightly used'},
-{name:'Project workstation area',zone:'Collaborative work',desc:'Monitor desks suited to debugging with a partner. Expect nearby conversation.',quiet:false,monitor:true,time:'10:04',busy:'Moderately busy'}];
-const travel=[[2,5,6,2],[0,3,5,3],[3,0,2,4],[5,2,0,4],[3,4,4,0]];
-let from=-1,priority='walk',monitor=false,task='read',omitted=new Set(),picked=-1,note='';
-const app=document.querySelector('main'),btn=(label,fn,primary=false)=>'<button class="'+(primary?'primary':'')+'" onclick="'+fn+'">'+label+'</button>';
-function view(title,sub,body){app.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>'+body;app.focus();window.scrollTo(0,0)}
-function art(lab){return '<div aria-hidden="true" class="plan '+(lab?'lab':'')+'"><i class="desk"></i><i class="desk"></i><i class="desk"></i></div>'}
-function home(){from=-1;priority='walk';monitor=false;task='read';omitted.clear();picked=-1;note='';view('Find a study space.','What brings you to the library today?', '<div class="grid"><section class="card feature">'+art(false)+'<h2>Read between classes</h2><p>Find a nearby reading spot in one tap.</p>'+btn('Find a reading spot','results()',true)+'</section><section class="card">'+art(true)+'<h2>Set my priorities</h2><p>Compare equipment, quiet and walking time.</p>'+btn('Choose preferences','custom()')+'</section></div>')}
-function custom(){task='custom';monitor=true;priority='quiet';prefs()}
-function prefs(){view('Your priorities','Choose what you need for this session. Your ranking preference can change at any time.','<div class="grid"><fieldset><legend>Required equipment</legend><label><input id="mon" type="checkbox" '+(monitor?'checked':'')+'> External monitor</label><small>Includes areas with installed monitors. Free units are unconfirmed.</small></fieldset><fieldset><legend>Rank spaces by</legend>'+['quiet','walk'].map((v,i)=>'<label><input type="radio" name="rank" value="'+v+'" '+(priority===v?'checked':'')+'> '+['Quiet first','Shortest walk first'][i]+'</label>').join('')+'</fieldset></div><div class="actions">'+btn('Show matching spaces','applyPrefs()',true)+btn('Start over','home()')+'</div>')}
-function applyPrefs(){task='custom';monitor=document.querySelector('#mon').checked;priority=document.querySelector('input[name=rank]:checked').value;results()}
-function dist(i){return travel[from+1][i]}
-function rank(){return places.map((p,i)=>i).filter(i=>!omitted.has(i)&&(!monitor||places[i].monitor)&&(task!=='read'||i<2)).sort((a,b)=>(priority==='quiet'?Number(places[b].quiet)-Number(places[a].quiet):0)||dist(a)-dist(b))}
-function evidence(p){return '<p><span class="status">'+p.busy+'</span> <small>Area estimate · '+p.time+' a.m.</small></p><p>'+ (p.monitor?'Monitor desks installed · <b>Free monitors unknown</b>':'Individual seat availability unknown')+'</p>'}
-function results(){const ids=rank();view(task==='read'?'Nearby reading spots':'Your matches',(monitor?'Monitor required · ':'')+(priority==='quiet'?'Quiet first':'Shortest walk first')+' · From '+(from<0?'the entrance':places[from].name), (note?'<div class="notice" role="status">'+note+'</div>':'')+'<div class="grid">'+ids.map((i,j)=>{let p=places[i];return '<section class="card '+(!j?'feature':'')+'"><p class="ey">'+(j?'Alternative':'First suggestion')+'</p><h2>'+p.name+'</h2><p><b>'+dist(i)+' min walk</b> · '+p.zone+'</p><p>'+p.desc+'</p>'+evidence(p)+(!j?'<p><b>Why this space?</b> '+(priority==='quiet'&&p.quiet?'Quiet use matches your first priority.':'It has the shortest walk among the eligible options.')+'</p>':'')+btn('Choose this space','choose('+i+')',!j)+'</section>'}).join('')+'</div>'+(!ids.length?'<p>No other areas match. Adjust your requirements or start a new search.</p>':'')+'<div class="actions">'+btn('Adjust preferences','prefs()')+btn('Start over','home()')+'</div>')}
-function choose(i){picked=i;let p=places[i];view(p.name,'Selected destination · Walk-in seating','<section class="card">'+art(p.monitor)+'<p class="ey">'+p.zone+'</p><h2>'+dist(i)+' min from '+(from<0?'the entrance':places[from].name)+'</h2><p>'+p.desc+'</p>'+evidence(p)+'<h3>When you arrive</h3><p>If the space is full, get another suggestion from here. This removes the area for your current search.</p><div class="actions">'+btn('Full here · find another','full()',true)+btn('Report a mismatch','report()')+'</div></section><div class="actions">'+btn('Back to matches','results()')+'</div>')}
-function full(){from=picked;omitted.add(picked);note=places[picked].name+' excluded. Walking times now start here. Your preferences are saved.';results()}
-function report(){view('What differs?',places[picked].name,'<fieldset><legend>Report for this demo session</legend>'+['Missing or broken equipment','Unexpected conversation','Crowding estimate looks wrong'].map((v,i)=>'<label><input type="radio" name="issue" '+(!i?'checked':'')+' value="'+v+'"> '+v+'</label>').join('')+'</fieldset><div class="actions">'+btn('Save report and find another','saveReport()',true)+btn('Cancel','choose(picked)')+'</div>')}
-function saveReport(){let reason=document.querySelector('input[name=issue]:checked').value;from=picked;omitted.add(picked);note='Saved for this demo: '+reason+'. This area is hidden for your session.';results()}
-home()
-</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond the Seat · Study space finder</title>
+<style>
+:root{--navy:#142b49;--gold:#b3a369;--ink:#1d2c3c;--muted:#526479;--line:#dce3e8;--bg:#f5f6f3;--green:#24684e;--red:#9b2c2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+header{background:var(--navy);color:#fff;padding:20px max(20px,calc((100% - 900px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+header b{font-size:20px;letter-spacing:-.4px}header small{display:block;color:#ddd9c3}
+header button{background:transparent;border:1px solid #8693a2;color:#fff}
+main{max-width:900px;margin:auto;padding:24px 18px 60px}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:12px 0}h2{font-size:22px;line-height:1.25;margin:0 0 12px}h3{margin:0 0 8px;font-size:18px}
+p{margin:8px 0 16px}small,.muted{color:var(--muted)}a{color:#234e83}
+button,select,input{font:inherit}
+button{cursor:pointer;background:var(--navy);border:1px solid var(--navy);color:#fff;font-weight:650;padding:11px 16px;border-radius:9px}
+button.secondary{background:#fff;color:var(--navy);border:1px solid #a6b1be}
+button.link{background:none;border:none;color:#234e83;padding:4px 0;text-decoration:underline}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0;box-shadow:0 3px 10px #1b304109}
+.pad{padding:20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}
+.pill{display:inline-block;padding:4px 9px;background:#edf1f3;border-radius:20px;font-size:13px;font-weight:650;margin:3px 4px 3px 0}
+.gold{background:#f2eddb;color:#615324}.green{background:#e6f2eb;color:#205a43}.red{background:#fbe9e9;color:var(--red)}.live{background:#e6f2eb;color:#205a43}
+.warn{background:#fff5dc;border:1px solid #e2c985;border-radius:10px;padding:12px;margin:12px 0}
+.notice{background:#eaf2f7;border:1px solid #c4d7e2;padding:12px;border-radius:10px;margin:12px 0}
+.flag{background:#fdf1f1;border:1px solid #efc9c9;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}
+.photo{width:100%;aspect-ratio:16/8;object-fit:cover;display:block;background:#e2e7e8}
+.photo-fallback{background:#e2e7e8;padding:36px 18px;color:var(--muted);text-align:center;font-size:14px}
+.caption{font-size:12px;padding:6px 12px;color:var(--muted)}
+.space{display:grid;grid-template-columns:33% 1fr}.space .photo{height:100%;aspect-ratio:auto;min-height:200px}.space .pad{padding:17px}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:20px}
+.stepper span{padding:5px 8px;border-bottom:3px solid #d9dfe2}.stepper .active{border-color:var(--gold);font-weight:bold;color:var(--navy)}
+.option{display:block;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}.option input{margin-right:9px;accent-color:var(--navy)}
+select{width:100%;padding:10px;border:1px solid #a7b1b8;border-radius:8px;background:#fff;color:var(--ink)}
+label.block{display:block;font-weight:600;margin:12px 0 5px}
+details{margin:12px 0}summary{cursor:pointer;font-weight:600;color:#28496a}
+footer{border-top:1px solid var(--line);padding-top:18px;margin-top:30px;font-size:13px;color:var(--muted)}
+.landmark{border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;text-align:left;padding:0;color:var(--ink);font-weight:400}
+.landmark.sel{border-color:var(--gold);box-shadow:0 0 0 3px #b3a36955}
+.landmark .photo{aspect-ratio:16/10}.landmark div.t{padding:10px 12px}.landmark b{display:block}
+.routebox{background:#f0f4f5;border:1px solid #d5dfe4;border-radius:10px;padding:12px}
+.routebox svg{width:100%;height:auto;max-height:340px;display:block}
+.progress{height:7px;background:#e3e8ea;border-radius:12px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:var(--green);transition:width .2s}
+.route-step{padding:12px;border-left:3px solid var(--line);margin:7px 0}.route-step.active{border-color:var(--gold);background:#f6f2e7}.route-step.done{border-color:var(--green);color:var(--muted)}
+.route-step img{width:100%;max-width:420px;border-radius:8px;display:block;margin:8px 0}
+.mapframe{width:100%;height:260px;border:0;border-radius:8px;display:block;margin:8px 0}
+#testpanel{position:fixed;right:12px;bottom:12px;background:#fff;border:2px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 4px 16px #0002;z-index:9;max-width:260px}
+#testpanel button{padding:5px 9px;font-size:13px;margin:4px 4px 0 0}
+@media(max-width:600px){.grid,.space,.grid3{grid-template-columns:1fr}.space .photo{height:190px;min-height:0}.pad{padding:16px}header{padding:16px}header b{font-size:18px}.row>button{flex:1}main{padding:17px 14px 40px}}
+</style>
+</head>
+<body>
+<header><div><b>Beyond the Seat</b><small>Georgia Tech Library · Study space finder (student prototype)</small></div><button onclick="reset()">Start over</button></header>
+<main><div id="app" tabindex="-1"></div>
+<footer>CS 6750 · D4 interactive research prototype. Not an official Georgia Tech service.
+Space photos and descriptions: <a href="https://library.gatech.edu/study-spaces" target="_blank" rel="noopener">GT Library study spaces</a>, <a href="https://library.gatech.edu/computing" target="_blank" rel="noopener">computing</a>, <a href="https://library.gatech.edu/about/visitors" target="_blank" rel="noopener">visitors</a> and <a href="https://library.gatech.edu/about/accessibility" target="_blank" rel="noopener">accessibility</a> pages.
+Live occupancy: the Library's public <a href="https://waitz.io/gatech" target="_blank" rel="noopener">Waitz</a> feed (area-level counts; unofficial use, may change). Outdoor walking directions: Google Maps.
+No account, no stored location, no reports transmitted.</footer>
+</main>
+<script>
+/* ---------- Data ---------- */
+const IMG='https://www.library.gatech.edu/sites/default/files/styles/';
+const LIBRARY={lat:33.7744,lng:-84.3958}; // approximate centre of Price Gilbert + Crosland (260 4th St NW)
+const spaces=[
+ {id:'grove',name:'Grove Level Reading Room',where:'Crosland Tower · Grove Level',building:'Crosland Tower',floor:'Grove',quiet:false,
+  zone:'Collaborative study',noise:'Conversation welcome (collaborative zone)',monitor:false,grad:false,
+  photo:IMG+'60_40_image_l_x2/public/2019-01/img_8914.jpg?itok=-z1kyXKN',alt:'Students sitting on wide wooden tiered steps beside a staircase, some with laptops',
+  features:'Tiered wooden seating, tables, power and data ports',landmark:'Large wooden tiered steps next to a staircase, with the reading room around them.',
+  source:'https://library.gatech.edu/study-spaces',waitz:[530],demo:30},
+ {id:'reading',name:'7th Floor Quiet Reading Room',where:'Crosland Tower · Floor 7',building:'Crosland Tower',floor:'7',quiet:true,
+  zone:'Designated quiet study (floors 6–7)',noise:'Designated quiet floor; live noise is not measured',monitor:false,grad:false,
+  photo:IMG+'60_40_image_l_x2/public/2019-01/img_8938.jpg?itok=mnhRQFJS',alt:'Long tables and patterned chairs beside floor-to-ceiling windows',
+  features:'Large tables, power and data ports, open 24 hours',landmark:'Open room with floor-to-ceiling windows over campus and Midtown, long tables and patterned chairs.',
+  source:'https://library.gatech.edu/study-spaces',waitz:[551],demo:55},
+ {id:'blue',name:'Blue Computing Zone',where:'Crosland Tower · Floor 6 · Graduate Student Community',building:'Crosland Tower',floor:'6',quiet:true,
+  zone:'Graduate Student Community · quiet study',noise:'Designated quiet floor; live noise is not measured',monitor:true,grad:true,
+  photo:IMG+'60_40_image_l/public/2022-08/BLue%20computing_0.png?itok=ZpSZhh0S',alt:'Rows of dual-monitor desks separated by teal dividers',
+  features:'Dual 24-inch monitors, BYOD docking stations (DisplayLink driver required)',landmark:'BuzzCard door into the Graduate Student Community, then teal workstation dividers and the Blue Computing Zone sign.',
+  source:'https://library.gatech.edu/grad-community',waitz:[550],demo:35},
+ {id:'yellow',name:'Yellow Computing Zone',where:'Price Gilbert · Floor 3',building:'Price Gilbert',floor:'3',quiet:false,
+  zone:'General computing',noise:'No quiet designation; live noise is not measured',monitor:true,grad:false,
+  photo:IMG+'60_40_image_l/public/2022-08/Yellow%20Computing.png?itok=DTPKsiUj',alt:'Long rows of dual-monitor desks in front of book shelves, with a yellow banner reading Yellow Computing Zone, 3rd floor Price Gilbert',
+  features:'Dual 24-inch monitors, BYOD docking stations (DisplayLink driver required)',landmark:'Long rows of dual-monitor desks with book shelves behind them and a yellow zone sign.',
+  source:'https://library.gatech.edu/computing',waitz:[557,558],demo:80},
+ {id:'orange',name:'Orange Computing Zone',where:'Crosland Tower · Floor 4',building:'Crosland Tower',floor:'4',quiet:false,
+  zone:'General computing',noise:'No quiet designation; live noise is not measured',monitor:true,grad:false,
+  photo:IMG+'60_40_image_l/public/2022-08/Orange%20Computing_0.png?itok=8seniiF5',alt:'Dual-monitor workstations separated by orange cubicle dividers near large windows',
+  features:'Dual 24-inch monitors, BYOD docking stations (DisplayLink driver required)',landmark:'Orange cubicle dividers around dual-monitor desks by the windows.',
+  source:'https://library.gatech.edu/computing',waitz:[548],demo:35}];
+const entrances=[
+ {id:'campus',name:'Elsewhere on campus (outside)',short:'Outside, on campus',building:null,floor:null,
+  desc:'Get walking directions to the right building in Google Maps.'},
+ {id:'pg',name:'Price Gilbert · Grove Level entrance & INFODesk',short:'Price Gilbert Grove Level entrance',building:'Price Gilbert',floor:'Grove',
+  desc:'Visitor entrance; the INFODesk is here. Ask staff if you are unsure where you are.'},
+ {id:'cr',name:'Crosland Tower · Grove Level entrance',short:'Crosland Tower Grove Level entrance',building:'Crosland Tower',floor:'Grove',
+  photo:IMG+'60_40_image_l/public/2019-01/img_8917.jpg?itok=guyxe0QS',alt:'Glass doors under a white canopy that reads Crosland Tower',
+  desc:'Glass doors under a "CROSLAND TOWER" canopy (Bobby Dodd Way side).'}];
+const origins=[...entrances,...spaces.map(s=>({...s,short:s.name,name:s.where.split(' · ').slice(0,2).join(' · ')+' · '+s.name}))];
+/* Simulated aggregated reports from other students (illustrates the proposed policy). */
+const demoReports={yellow:{reason:'No free monitor',count:3,mins:12},grove:{reason:'Too noisy',count:1,mins:25},reading:{reason:'No usable seat',count:2,mins:8}};
+const REPORT_MIN=2,REPORT_TTL=30;
+
+/* ---------- State ---------- */
+const $=id=>document.getElementById(id);
+let state,live={zones:{},at:null,error:null,loading:false};
+function reset(){state={page:'home',task:'read',monitor:false,grad:false,priority:'distance',origin:'pg',excluded:[],selected:null,step:0,mode:'elevator',stale:false,notice:null,undo:null,gps:null};log('start');render()}
+function go(page){if(page==='origin'&&state.page!=='origin')state.back=state.page;state.page=page;log('page:'+page);render();window.scrollTo(0,0)}
+const loc=()=>origins.find(o=>o.id===state.origin);
+const space=()=>spaces.find(s=>s.id===state.selected);
+const floorNum=x=>x==='Grove'?0:Number(x);
+const floorName=f=>f==='Grove'?'Grove Level':'Floor '+f;
+
+/* ---------- Live occupancy (Waitz) ---------- */
+async function fetchLive(){
+  live.loading=true;
+  try{
+    const r=await fetch('https://waitz.io/live/gatech',{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();const z={};
+    for(const L of d.data||[])for(const s of L.subLocs||[])z[s.id]={name:s.name,people:s.people,capacity:s.capacity,open:s.isOpen,building:L.name};
+    live.zones=z;live.at=Date.now();live.error=null;
+  }catch(e){live.error=String(e.message||e)}
+  live.loading=false;
+  if(['results','detail','route','arrival'].includes(state.page))render();
+}
+function occ(s){
+  const ids=s.waitz.filter(i=>live.zones[i]);
+  if(state.stale)return {kind:'stale'};
+  if(!ids.length||!live.at)return live.error||(!live.loading&&live.at)?{kind:'demo',pct:s.demo}:{kind:'loading'};
+  if(Date.now()-live.at>15*60e3)return {kind:'stale'};
+  const people=ids.reduce((a,i)=>a+live.zones[i].people,0),cap=ids.reduce((a,i)=>a+live.zones[i].capacity,0);
+  return {kind:'live',pct:Math.round(people/cap*100),zone:ids.map(i=>live.zones[i].name).join(' + '),open:ids.some(i=>live.zones[i].open)};
+}
+function band(p){return p>=90?'Nearly full':p>=75?'Busy':p>=40?'Moderately busy':'Not busy'}
+const clock=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+function occText(s){
+  const o=occ(s);
+  if(o.kind==='loading')return '<span class="muted">Checking live occupancy…</span>';
+  if(o.kind==='stale')return '<span class="pill red">Occupancy unknown</span> <span class="muted">No update in 15+ minutes. Treat as unknown.</span>';
+  if(o.kind==='demo')return `<span class="pill">${band(o.pct)} · demo value</span> <span class="muted">Live feed unreachable${live.error?' ('+live.error+')':''}. Showing a demo value instead.</span>`;
+  return `<span class="pill live">● Live: ${band(o.pct)} · ${o.pct}% full</span> <span class="muted">Area count "${o.zone}" · updated ${clock(live.at)}${o.open?'':' · area reported closed'}</span>`;
+}
+function isFull(s){const o=occ(s);return (o.kind==='live'||o.kind==='demo')&&o.pct>=90}
+function reportFlag(s){const r=demoReports[s.id];return r&&r.count>=REPORT_MIN&&r.mins<=REPORT_TTL?`<div class="flag">⚑ ${r.count} students reported "${r.reason}" in the last ${r.mins} min <span class="muted">(simulated reports)</span></div>`:''}
+
+/* ---------- Ranking ---------- */
+function distance(s){
+  const a=loc();if(s.id===a.id)return 0;
+  if(a.id==='campus')return 1+floorNum(s.floor); // indoor part only, from the Grove Level entrance
+  return 2+Math.abs(floorNum(a.floor)-floorNum(s.floor))+(a.building===s.building?0:2);
+}
+function rank(){
+  return spaces.filter(s=>!state.excluded.includes(s.id)&&(state.task!=='read'||!s.monitor)&&(!state.monitor||s.monitor)&&(!s.grad||state.grad))
+   .sort((a,b)=>(state.priority==='quiet'?(b.quiet-a.quiet):0)||(isFull(a)-isFull(b))||distance(a)-distance(b));
+}
+function why(s){
+  const bits=[];
+  if(state.priority==='quiet'&&s.quiet)bits.push('it is on a designated quiet floor');
+  if(state.monitor)bits.push('it has dual monitors');
+  if(state.priority!=='quiet'||!s.quiet)bits.push('it is the shortest walk among the matching spaces');
+  if(isFull(s))bits.push('although it is nearly full right now');
+  return 'Ranked first because '+(bits.length>1?bits.slice(0,-1).join(', ')+' and '+bits[bits.length-1]:bits[0])+'.';
+}
+function time(s){const d=distance(s);if(d===0)return 'You are here';return loc().id==='campus'?`~${d} min inside + outdoor walk`:`~${d} min walk (estimate)`}
+
+/* ---------- Shared UI ---------- */
+function stepper(n){return '<div class="stepper">'+['Preferences','Recommendations','Space details','Route','Arrival'].map((s,i)=>`<span class="${i===n?'active':''}">${i+1}. ${s}</span>`).join('')+'</div>'}
+function photo(s){return s.photo?`<img class="photo" src="${s.photo}" alt="${s.alt}" onerror="this.outerHTML='<div class=photo-fallback>Photo unavailable</div>'">`:`<div class="photo-fallback">No verified photo of this spot yet</div>`}
+function about(){return `<details><summary>Where does this information come from?</summary>
+<p class="muted"><b>Crowding:</b> the Library publishes area-level occupancy through Waitz. Waitz sensors count anonymised Wi-Fi/Bluetooth device signals in each area. They do not count seats or monitors, and they use no cameras. Other universities report about 90–95% accuracy. The prototype reads the public feed when the page opens and every 5 minutes after that. With no successful update for 15 minutes, crowding is shown as <b>unknown</b>. Bands: under 40% not busy · 40–74% moderately busy · 75–89% busy · 90%+ nearly full (ranked last). Area counts are not seat counts, so individual seats and working monitors stay unknown.</p>
+<p class="muted"><b>Quiet:</b> the Library designates floors 6 and 7 of Crosland Tower as quiet study floors. "Quiet first" uses only that published designation. No microphone or live noise data is used.</p>
+<p class="muted"><b>Reports:</b> your report removes the space from <i>your</i> current search right away. As a proposed shared policy, shown here with simulated data, a warning appears only after ${REPORT_MIN} or more reports within ${REPORT_TTL} minutes and expires after that. Reports never change a floor's quiet designation.</p>
+<p class="muted">Still to confirm with library staff: whether the app may use the Waitz feed, how each Waitz area maps to these spaces, and who would review reports.</p>
+<button class="secondary" onclick="state.stale=!state.stale;log('toggle-stale');render()">${state.stale?'Restore live/demo data':'Simulate outdated data'}</button></details>`}
+function settings(){return `<div class="notice"><b>Starting point:</b> ${loc().name}<br><span class="pill">${state.task==='read'?'Reading spot':state.monitor?'Monitor required':'Any study space'}</span><span class="pill">${state.priority==='quiet'?'Quiet first':'Shortest walk first'}</span>${state.grad?'<span class="pill">Graduate access</span>':''}<div class="row"><button class="link" onclick="go('preferences')">Edit preferences</button><button class="link" onclick="go('origin')">Change starting point</button></div></div>`}
+function card(s,i){return `<article class="card space">${photo(s)}<div class="pad"><div>${i===0?'<span class="pill gold">Top match</span>':''}<span class="pill">${time(s)}</span>${s.quiet?'<span class="pill">Designated quiet</span>':''}</div><h3>${s.name}</h3><div class="muted">${s.where}</div><p>${s.features}</p><div>${occText(s)}</div>${reportFlag(s)}<div class="muted">${s.monitor?'Free monitors: unknown':'Individual seats: unknown'} · ${s.noise}</div>${i===0?`<p><b>Why this space?</b> ${why(s)}</p>`:''}<button onclick="selectSpace('${s.id}')">View space & directions</button></div></article>`}
+function selectSpace(id){state.selected=id;state.step=0;log('select:'+id);go('detail')}
+function chooseReading(){state.task='read';state.monitor=false;state.priority='distance';state.excluded=[];state.notice=null;go('results')}
+function submitPrefs(){state.task='custom';state.monitor=$('monitor').checked;state.grad=$('grad').checked;state.priority=$('priority').value;go('results')}
+
+/* ---------- Starting point (landmark picker + GPS check) ---------- */
+function haversine(a,b){const R=6371e3,t=x=>x*Math.PI/180,dl=t(b.lat-a.lat),dg=t(b.lng-a.lng);const h=Math.sin(dl/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function gpsCheck(){
+  log('gps');
+  if(!navigator.geolocation){state.gps='This browser cannot share location. Choose a landmark below.';return render()}
+  state.gps='Checking your location…';render();
+  navigator.geolocation.getCurrentPosition(p=>{
+    const d=Math.round(haversine({lat:p.coords.latitude,lng:p.coords.longitude},LIBRARY)),acc=Math.round(p.coords.accuracy);
+    if(d<=150+acc)state.gps=`GPS: you are at or near the library (±${acc} m). GPS cannot tell Price Gilbert from Crosland Tower, which stand next to each other, and it cannot tell which floor you are on. Pick the landmark you can see below.`;
+    else{state.gps=`GPS: you are about ${d} m from the library (±${acc} m). "Elsewhere on campus" is selected, so you will get Google Maps walking directions first.`;state.origin='campus'}
+    render();
+  },()=>{state.gps='Location unavailable or permission denied. Choose a landmark below.';render()},{enableHighAccuracy:true,timeout:10000});
+}
+function pickOrigin(id){state.origin=id;state.step=0;log('origin:'+id);render()}
+function originPicker(){return `<div class="grid3">${entrances.map(o=>`<button class="landmark ${state.origin===o.id?'sel':''}" aria-pressed="${state.origin===o.id}" onclick="pickOrigin('${o.id}')">${o.id==='campus'?'<div class="photo-fallback">🗺️ Outside</div>':photo(o)}<div class="t"><b>${o.short}</b><small>${o.desc}</small></div></button>`).join('')}</div>
+<details><summary>I am already at one of the study spaces</summary><div class="grid3">${spaces.map(s=>`<button class="landmark ${state.origin===s.id?'sel':''}" aria-pressed="${state.origin===s.id}" onclick="pickOrigin('${s.id}')">${photo(s)}<div class="t"><b>${s.name}</b><small>${s.where}</small></div></button>`).join('')}</div></details>`}
+
+/* ---------- Route ---------- */
+const gmapsDir=b=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(b+', Georgia Tech Library, Atlanta, GA')}&travelmode=walking`;
+const gmapsEmbed=b=>`https://maps.google.com/maps?q=${encodeURIComponent(b+', Georgia Tech, Atlanta, GA')}&z=17&output=embed`;
+function steps(){
+  let a=loc();const s=space(),r=[];
+  if(a.id===s.id)return [{title:'Recognize the destination',desc:s.landmark,img:s.photo}];
+  if(a.id==='campus'){
+    r.push({title:`Walk to ${s.building}`,desc:`Use Google Maps for the outdoor walk. Enter through the <b>${s.building} Grove Level entrance</b>.`,map:s.building});
+    a={building:s.building,floor:'Grove',name:s.building+' · Grove Level entrance'};
+    const e=entrances.find(x=>x.building===s.building);
+    r.push({title:`Enter ${s.building} on Grove Level`,desc:e.desc,img:e.photo});
+  }else{
+    r.push({title:'Confirm your starting point',desc:`You should be at <b>${a.name}</b>. If you are not, change the starting point below.`,img:a.photo});
+  }
+  if(a.building!==s.building)r.push({title:`Cross into ${s.building}`,desc:`Price Gilbert and Crosland Tower are connected inside the building. Follow the overhead signs for ${s.building}. Not sure? The INFODesk on Price Gilbert Grove Level can point you.`});
+  if(a.floor!==s.floor){
+    r.push({title:`Take the ${state.mode} to ${floorName(s.floor)}`,desc:state.mode==='elevator'?`Elevators serve every floor and have chair-level controls, braille and tone indicators. Press ${s.floor==='Grove'?'G':s.floor}, then check the floor sign as the doors open.`:`Climb to ${floorName(s.floor)} and check the floor number on the landing sign. Switch to the elevator if you need step-free access.`});
+  }
+  if(s.grad)r.push({title:'Tap your BuzzCard into the Graduate Student Community',desc:'The GSC door needs graduate BuzzCard access.'});
+  r.push({title:`Find ${s.name}`,desc:s.landmark+(s.waitz.length&&live.zones[s.waitz[0]]?` The occupancy board calls this area "${s.waitz.map(i=>live.zones[i]?.name).join(' / ')}".`:''),img:s.photo});
+  return r;
+}
+/* Side-view stacking diagram of both buildings with the route marked. Schematic only. */
+function diagram(){
+  const a=loc(),s=space(),W=360,fh=26,base=250,col={'Price Gilbert':{x:70,w:100,top:4},'Crosland Tower':{x:220,w:100,top:7}};
+  const y=f=>base-floorNum(f)*fh, cx=b=>col[b].x+col[b].w/2;
+  let g='';
+  for(const [b,c] of Object.entries(col)){
+    for(let f=0;f<=c.top;f++){const id=f===0?'Grove':String(f),hit=(s.building===b&&s.floor===id);
+      g+=`<rect x="${c.x}" y="${y(id)-fh}" width="${c.w}" height="${fh}" fill="${hit?'#f2eddb':'#fff'}" stroke="#9fb0bd"/><text x="${c.x+6}" y="${y(id)-9}" font-size="10" fill="#526479">${f===0?'G':f}</text>`}
+    g+=`<text x="${cx(b)}" y="${base+16}" font-size="11" text-anchor="middle" fill="#142b49" font-weight="700">${b}</text>`;
+  }
+  g+=`<text x="${W/2+15}" y="${base+30}" font-size="9" text-anchor="middle" fill="#526479">connected inside · follow signs</text>`;
+  const sb=a.id==='campus'?s.building:a.building,sf=a.id==='campus'?'Grove':a.floor,pts=[];
+  if(a.id==='campus'){pts.push([8,y('Grove')-fh/2]);pts.push([col[sb].x+4,y('Grove')-fh/2])}
+  else pts.push([cx(sb),y(sf)-fh/2]);
+  if(sb!==s.building){pts.push([cx(s.building),y(sf)-fh/2])}
+  pts.push([cx(s.building),y(sf)-fh/2]);pts.push([cx(s.building),y(s.floor)-fh/2]);
+  g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#b3a369" stroke-width="4" stroke-dasharray="7 4" stroke-linecap="round"/>`;
+  const [x0,y0]=pts[0],[x1,y1]=pts[pts.length-1];
+  g+=`<circle cx="${x0}" cy="${y0}" r="7" fill="#24684e"/><text x="${x0+(a.id==='campus'?0:10)}" y="${y0-10}" font-size="10" fill="#24684e" font-weight="700">Start</text>`;
+  g+=`<circle cx="${x1}" cy="${y1}" r="8" fill="#142b49"/><text x="${x1}" y="${y1-12}" font-size="10" text-anchor="middle" fill="#142b49" font-weight="700">Destination</text>`;
+  return `<svg viewBox="0 0 ${W} ${base+36}" role="img" aria-label="Side view of Price Gilbert and Crosland Tower floors with the route from ${a.name} to ${s.name} marked. Schematic, not a floor plan.">${g}</svg>`;
+}
+function next(){const r=steps();if(state.step<r.length-1){state.step++;log('step:'+state.step);render()}else{state.origin=state.selected;go('arrival')}}
+function report(reason){const s=space();state.undo={id:s.id,origin:state.origin};state.excluded.push(s.id);state.notice=`${s.name} removed from this search (${reason}). Your preferences and current location are kept.`;log('report:'+reason);go('results')}
+function undo(){if(!state.undo)return;state.excluded=state.excluded.filter(x=>x!==state.undo.id);state.origin=state.undo.origin;state.notice='Exclusion undone. Your starting point and preferences were kept.';state.undo=null;log('undo');go('results')}
+
+/* ---------- Pages ---------- */
+function render(){
+  const s=space();let r;
+  const pages={
+home:()=>`${stepper(0)}<h1>Find a study space that fits.</h1><p class="muted">Match your task, equipment and study environment, see the real space, then get guided there.</p>
+<div class="card pad"><h2>What are you working on today?</h2><div class="grid"><button onclick="chooseReading()">Find a reading spot</button><button class="secondary" onclick="go('preferences')">Customize my search</button></div>
+<p class="muted">Recommendations do not reserve seats. No account required.</p></div>
+<div class="card pad"><h3>Where are you now?</h3><p class="muted">Pick what you can see. This sets the start of your route.</p>${originPicker()}<div class="row"><button class="secondary" onclick="gpsCheck()">Check with GPS</button><small>Used once on this device and never stored.</small></div>${state.gps?`<div class="notice">${state.gps}</div>`:''}</div>`,
+preferences:()=>`${stepper(0)}<h1>Make it your study session</h1><div class="card pad">
+<label class="option"><input type="checkbox" id="monitor" ${state.monitor?'checked':''}> External monitor required</label>
+<label class="option"><input type="checkbox" id="grad" ${state.grad?'checked':''}> I have graduate student BuzzCard access (Graduate Student Community)</label>
+<label class="block" for="priority">Rank spaces by</label><select id="priority"><option value="distance" ${state.priority==='distance'?'selected':''}>Shortest walk first</option><option value="quiet" ${state.priority==='quiet'?'selected':''}>Quiet first</option></select>
+<p class="muted">"Quiet first" puts the Library's designated quiet floors (Crosland 6–7) first. It is not a live noise reading. Nearly full areas are always ranked last.</p>
+<p class="muted">Starting point: <b>${loc().name}</b> <button class="link" onclick="go('origin')">Change</button></p>
+<button onclick="submitPrefs()">Find matching spaces</button></div>`,
+origin:()=>`${stepper(1)}<h1>Where are you now?</h1><div class="card pad"><p>Pick the place you can see. Check a floor sign or ask the INFODesk if you are unsure.</p>${originPicker()}
+<div class="row"><button class="secondary" onclick="gpsCheck()">Check with GPS</button><small>Used once on this device and never stored.</small></div>${state.gps?`<div class="notice">${state.gps}</div>`:''}
+<button onclick="state.step=0;go(['detail','route','arrival','preferences','results'].includes(state.back)?state.back:'results')">Confirm starting point</button></div>`,
+results:()=>{const list=rank();return `${stepper(1)}<h1>Recommended spaces</h1>${settings()}${state.notice?`<div class="notice">${state.notice} ${state.undo?'<button class="link" onclick="undo()">Undo</button>':''}</div>`:''}
+<p class="muted">${state.priority==='quiet'?'Designated quiet floors first, within your equipment and access needs.':'Ordered by estimated walking time.'} Nearly full areas move to the bottom.</p>${about()}
+${list.length?list.map(card).join(''):'<div class="warn">No matching spaces remain. Undo an exclusion or change your preferences.</div>'}`},
+detail:()=>`${stepper(2)}<button class="link" onclick="go('results')">← Recommendations</button><div class="card">${photo(s)}<div class="caption">Photo: <a href="${s.source}" target="_blank" rel="noopener">Georgia Tech Library</a> · may not show current conditions</div><div class="pad">
+<div class="pill gold">${time(s)}</div><h1>${s.name}</h1><p>${s.where}</p>
+<h3>What to expect</h3><p>${s.features}</p><span class="pill">${s.zone}</span><p>${s.noise}</p>
+<h3>How busy is it?</h3><p>${occText(s)}<br><span class="muted">${s.monitor?'Free monitors: unknown':'Individual seats: unknown'}</span></p>${reportFlag(s)}${about()}
+<h3>How you will recognize it</h3><p>${s.landmark}</p>
+${s.grad?'<div class="warn">Graduate Student Community: graduate BuzzCard access required.</div>':''}
+<div class="notice">Starting from <b>${loc().name}</b>. <button class="link" onclick="go('origin')">Change</button></div>
+<button onclick="state.step=0;go('route')">Start guidance</button></div></div>`,
+route:()=>{r=steps();return `${stepper(3)}<button class="link" onclick="go('detail')">← Space details</button><h1>Walk to ${s.name}</h1><p>${loc().name} → ${s.where}</p>
+<div class="card pad"><div class="row spread"><b>${time(s)}</b><a href="${gmapsDir(s.building)}" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+<label class="block" for="mode">Changing floors by</label><select id="mode" onchange="state.mode=this.value;state.step=0;render()"><option value="elevator" ${state.mode==='elevator'?'selected':''}>Elevator (step-free)</option><option value="stairs" ${state.mode==='stairs'?'selected':''}>Stairs</option></select>
+<div class="progress"><div style="width:${(state.step+1)/r.length*100}%"></div></div>
+<div class="routebox"><small>Your route · side view of both buildings, schematic and not to scale</small>${diagram()}</div>
+<div>${r.map((x,i)=>`<div class="route-step ${i===state.step?'active':i<state.step?'done':''}"><b>${i<state.step?'✓':i+1}. ${x.title}</b>${i===state.step?`<p>${x.desc}</p>${x.map?`<iframe class="mapframe" title="Map of ${x.map}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${gmapsEmbed(x.map)}"></iframe><a href="${gmapsDir(x.map)}" target="_blank" rel="noopener">Walking directions in Google Maps ↗</a>`:''}${x.img?`<img src="${x.img}" alt="What you should see at this step" onerror="this.remove()">`:''}`:''}</div>`).join('')}</div>
+<div class="row">${state.step>0?'<button class="secondary" onclick="state.step--;render()">Previous step</button>':''}<button onclick="next()">${state.step===r.length-1?'I have arrived':'Continue to next step'}</button></div>
+<p><button class="link" onclick="go('origin')">I am somewhere else · change starting point</button></p></div>`},
+arrival:()=>`${stepper(4)}<h1>Does this look right?</h1><div class="card">${photo(s)}<div class="caption">Compare with what you see. Photo: <a href="${s.source}" target="_blank" rel="noopener">Georgia Tech Library</a></div><div class="pad"><h2>${s.name}</h2><p>${s.where}</p><p><b>Look for:</b> ${s.landmark}</p>
+<h3>Does the actual space meet your needs?</h3><div class="row"><button onclick="log('success');go('success')">Yes, I found a suitable spot</button><button class="secondary" onclick="go('report')">No, find another space</button></div>
+<p><button class="link" onclick="go('origin')">I am not at this location</button></p></div></div>`,
+report:()=>`${stepper(4)}<h1>Find another space</h1><div class="card pad"><p>What is different from what you expected?</p>
+${['No usable seat','No free monitor','Too noisy','Equipment or accessibility mismatch','Other'].map((x,i)=>`<label class="option"><input type="radio" name="reason" value="${x}" ${i===0?'checked':''}>${x}</label>`).join('')}
+<p class="muted">This removes the space from your current search and starts the next route from here. In the proposed shared version, a warning would appear for other students only after ${REPORT_MIN}+ similar reports within ${REPORT_TTL} minutes. Nothing is sent in this prototype.</p>
+<button onclick="report(document.querySelector('input[name=reason]:checked').value)">Find another · keep my preferences</button> <button class="secondary" onclick="go('arrival')">Cancel</button></div>`,
+success:()=>`${stepper(4)}<div class="card pad"><span class="pill green">Arrived</span><h1>You're ready to study.</h1><p>You confirmed that ${s.name} meets your needs. Your preferences are kept only in this browser tab.</p><button onclick="reset()">Start a new search</button></div>`};
+  $('app').innerHTML=pages[state.page]();
+  testPanel();
+}
+
+/* ---------- Evaluation mode: add ?test to the URL ---------- */
+const TEST=new URLSearchParams(location.search).has('test');const events=[];const t0=Date.now();
+function log(e){if(TEST)events.push({t:((Date.now()-t0)/1000).toFixed(1),event:e,page:state?state.page:''})}
+function testPanel(){
+  if(!TEST)return;let p=$('testpanel');
+  if(!p){p=document.createElement('div');p.id='testpanel';document.body.appendChild(p)}
+  p.innerHTML=`<b>Test mode</b> · ${events.length} events · ${((Date.now()-t0)/1000).toFixed(0)} s<br><button onclick="dlLog()">Download CSV</button><button onclick="events.length=0;reset()">New participant</button>`;
+}
+function dlLog(){const csv='seconds,event,page\n'+events.map(e=>`${e.t},${e.event},${e.page}`).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='beyond-the-seat-session.csv';a.click()}
+
+reset();fetchLive();setInterval(fetchLive,5*60e3);setInterval(()=>{if(['results','detail'].includes(state.page)&&live.at&&Date.now()-live.at>15*60e3)render()},60e3);
+</script>
+</body>
+</html>

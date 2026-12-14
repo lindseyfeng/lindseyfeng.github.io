@@ -38,7 +38,7 @@ select{width:100%;padding:10px;border:1px solid #a7b1b8;border-radius:8px;backgr
 label.block{display:block;font-weight:600;margin:12px 0 5px}
 details{margin:12px 0}summary{cursor:pointer;font-weight:600;color:#28496a}
 footer{border-top:1px solid var(--line);padding-top:18px;margin-top:30px;font-size:13px;color:var(--muted)}
-.landmark{border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;text-align:left;padding:0;color:var(--ink);font-weight:400}
+.landmark{display:flex;flex-direction:column;justify-content:flex-start;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;text-align:left;padding:0;color:var(--ink);font-weight:400}
 .landmark.sel{border-color:var(--gold);box-shadow:0 0 0 3px #b3a36955}
 .landmark .photo{aspect-ratio:16/10}.landmark div.t{padding:10px 12px}.landmark b{display:block}
 .routebox{background:#f0f4f5;border:1px solid #d5dfe4;border-radius:10px;padding:12px}
@@ -57,7 +57,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;margin-top:30px;font-si
 <main><div id="app" tabindex="-1"></div>
 <footer>CS 6750 · D4 interactive research prototype. Not an official Georgia Tech service.
 Space photos and descriptions: <a href="https://library.gatech.edu/study-spaces" target="_blank" rel="noopener">GT Library study spaces</a>, <a href="https://library.gatech.edu/computing" target="_blank" rel="noopener">computing</a>, <a href="https://library.gatech.edu/about/visitors" target="_blank" rel="noopener">visitors</a> and <a href="https://library.gatech.edu/about/accessibility" target="_blank" rel="noopener">accessibility</a> pages.
-Live occupancy: the Library's public <a href="https://waitz.io/gatech" target="_blank" rel="noopener">Waitz</a> feed (area-level counts; unofficial use, may change). Outdoor walking directions: Google Maps.
+Live occupancy: the Library's public <a href="https://waitz.io/gatech" target="_blank" rel="noopener">Waitz</a> feed (area-level counts; unofficial use, may change). Outdoor walking directions: Google Maps. Exterior photos of the plaza and of Crosland Tower from Bobby Dodd Stadium: Wikimedia Commons (Jwright322; JJonahJackalope), CC BY-SA 4.0.
 No account, no stored location, no reports transmitted.</footer>
 </main>
 <script>
@@ -90,14 +90,24 @@ const spaces=[
   photo:IMG+'60_40_image_l/public/2022-08/Orange%20Computing_0.png?itok=8seniiF5',alt:'Dual-monitor workstations separated by orange cubicle dividers near large windows',
   features:'Dual 24-inch monitors, BYOD docking stations (DisplayLink driver required)',landmark:'Orange cubicle dividers around dual-monitor desks by the windows.',
   source:'https://library.gatech.edu/computing',waitz:[548],demo:35}];
+const WM='https://upload.wikimedia.org/wikipedia/commons/thumb/';
 const entrances=[
  {id:'campus',name:'Elsewhere on campus (outside)',short:'Outside, on campus',building:null,floor:null,
-  desc:'Get walking directions to the right building in Google Maps.'},
- {id:'pg',name:'Price Gilbert · Grove Level entrance & INFODesk',short:'Price Gilbert Grove Level entrance',building:'Price Gilbert',floor:'Grove',
-  desc:'Visitor entrance; the INFODesk is here. Ask staff if you are unsure where you are.'},
- {id:'cr',name:'Crosland Tower · Grove Level entrance',short:'Crosland Tower Grove Level entrance',building:'Crosland Tower',floor:'Grove',
+  photo:WM+'a/a8/The_Georgia_Tech_Library.jpg/960px-The_Georgia_Tech_Library.jpg',alt:'Cherry Street plaza with the Price Gilbert Library entrance on the left, Crosland Tower entrance on the right and a glass bridge between them',
+  desc:'Get Google Maps walking directions to the Cherry Street entrances.'},
+ {id:'pg1',name:'Price Gilbert · Cherry Street entrance (Floor 1)',short:'Price Gilbert · Cherry Street entrance',building:'Price Gilbert',floor:'1',
+  photo:IMG+'content_banner_2x_wide/public/2021-08/21c10400-p1-001.jpg?itok=Ru7DHV_7',alt:'Brick building with a "Price Gilbert Library" sign over glass doors on a paved plaza',
+  desc:'Doors under the "PRICE GILBERT LIBRARY" sign on the plaza. Floor 1, next to the Exhibits Gallery.'},
+ {id:'cr1',name:'Crosland Tower · Cherry Street entrance (Floor 1)',short:'Crosland Tower · Cherry Street entrance',building:'Crosland Tower',floor:'1',
   photo:IMG+'60_40_image_l/public/2019-01/img_8917.jpg?itok=guyxe0QS',alt:'Glass doors under a white canopy that reads Crosland Tower',
-  desc:'Glass doors under a "CROSLAND TOWER" canopy (Bobby Dodd Way side).'}];
+  desc:'Glass doors under the "CROSLAND TOWER" canopy, across the plaza from Price Gilbert.'},
+ {id:'pgG',name:'Price Gilbert · Grove Level entrance & INFODesk',short:'Price Gilbert · Grove Level entrance',building:'Price Gilbert',floor:'Grove',
+  photo:IMG+'60_40_image_l/public/2025-08/pg-exterior-sunset.jpg?itok=_Cuz4h5P',alt:'Long glass facade of Price Gilbert above a lawn, with an entrance at ground level',
+  desc:'Lower entrance on the lawn side. The INFODesk on this level can help if you are lost.'},
+ {id:'crG',name:'Crosland Tower · Bobby Dodd Way entrance (Grove Level)',short:'Crosland Tower · Bobby Dodd Way entrance',building:'Crosland Tower',floor:'Grove',
+  photo:WM+'4/43/Crosland_Tower%2C_Georgia_Tech.jpg/960px-Crosland_Tower%2C_Georgia_Tech.jpg',alt:'Crosland Tower seen from Bobby Dodd Stadium, with the ground-level entrance at the bottom',
+  desc:'Ground-level entrance facing Bobby Dodd Stadium.'}];
+const BRIDGE=IMG+'content_banner_2x_wide/public/2021-08/21c10400-p1-019.jpg?itok=g9fe-3bM';
 const origins=[...entrances,...spaces.map(s=>({...s,short:s.name,name:s.where.split(' · ').slice(0,2).join(' · ')+' · '+s.name}))];
 /* Simulated aggregated reports from other students (illustrates the proposed policy). */
 const demoReports={yellow:{reason:'No free monitor',count:3,mins:12},grove:{reason:'Too noisy',count:1,mins:25},reading:{reason:'No usable seat',count:2,mins:8}};
@@ -106,7 +116,7 @@ const REPORT_MIN=2,REPORT_TTL=30;
 /* ---------- State ---------- */
 const $=id=>document.getElementById(id);
 let state,live={zones:{},at:null,error:null,loading:false};
-function reset(){state={page:'home',task:'read',monitor:false,grad:false,priority:'distance',origin:'pg',excluded:[],selected:null,step:0,mode:'elevator',stale:false,notice:null,undo:null,gps:null};log('start');render()}
+function reset(){state={page:'home',task:'read',monitor:false,grad:false,priority:'distance',origin:'pg1',excluded:[],selected:null,step:0,mode:'elevator',stale:false,notice:null,undo:null,gps:null};log('start');render()}
 function go(page){if(page==='origin'&&state.page!=='origin')state.back=state.page;state.page=page;log('page:'+page);render();window.scrollTo(0,0)}
 const loc=()=>origins.find(o=>o.id===state.origin);
 const space=()=>spaces.find(s=>s.id===state.selected);
@@ -149,7 +159,7 @@ function reportFlag(s){const r=demoReports[s.id];return r&&r.count>=REPORT_MIN&&
 /* ---------- Ranking ---------- */
 function distance(s){
   const a=loc();if(s.id===a.id)return 0;
-  if(a.id==='campus')return 1+floorNum(s.floor); // indoor part only, from the Grove Level entrance
+  if(a.id==='campus')return 2+Math.abs(1-floorNum(s.floor)); // indoor part only, from the Cherry Street (Floor 1) entrance
   return 2+Math.abs(floorNum(a.floor)-floorNum(s.floor))+(a.building===s.building?0:2);
 }
 function rank(){
@@ -195,7 +205,7 @@ function gpsCheck(){
   },()=>{state.gps='Location unavailable or permission denied. Choose a landmark below.';render()},{enableHighAccuracy:true,timeout:10000});
 }
 function pickOrigin(id){state.origin=id;state.step=0;log('origin:'+id);render()}
-function originPicker(){return `<div class="grid3">${entrances.map(o=>`<button class="landmark ${state.origin===o.id?'sel':''}" aria-pressed="${state.origin===o.id}" onclick="pickOrigin('${o.id}')">${o.id==='campus'?'<div class="photo-fallback">🗺️ Outside</div>':photo(o)}<div class="t"><b>${o.short}</b><small>${o.desc}</small></div></button>`).join('')}</div>
+function originPicker(){return `<div class="grid3">${entrances.map(o=>`<button class="landmark ${state.origin===o.id?'sel':''}" aria-pressed="${state.origin===o.id}" onclick="pickOrigin('${o.id}')">${photo(o)}<div class="t"><b>${o.short}</b><small>${o.desc}</small></div></button>`).join('')}</div>
 <details><summary>I am already at one of the study spaces</summary><div class="grid3">${spaces.map(s=>`<button class="landmark ${state.origin===s.id?'sel':''}" aria-pressed="${state.origin===s.id}" onclick="pickOrigin('${s.id}')">${photo(s)}<div class="t"><b>${s.name}</b><small>${s.where}</small></div></button>`).join('')}</div></details>`}
 
 /* ---------- Route ---------- */
@@ -205,14 +215,13 @@ function steps(){
   let a=loc();const s=space(),r=[];
   if(a.id===s.id)return [{title:'Recognize the destination',desc:s.landmark,img:s.photo}];
   if(a.id==='campus'){
-    r.push({title:`Walk to ${s.building}`,desc:`Use Google Maps for the outdoor walk. Enter through the <b>${s.building} Grove Level entrance</b>.`,map:s.building});
-    a={building:s.building,floor:'Grove',name:s.building+' · Grove Level entrance'};
-    const e=entrances.find(x=>x.building===s.building);
-    r.push({title:`Enter ${s.building} on Grove Level`,desc:e.desc,img:e.photo});
+    r.push({title:`Walk to ${s.building}`,desc:`Use Google Maps for the outdoor walk to the Cherry Street plaza. Both buildings' main doors face it.`,map:s.building,img:a.photo});
+    const e=entrances.find(x=>x.building===s.building&&x.floor==='1');a=e;
+    r.push({title:`Enter ${e.short}`,desc:e.desc,img:e.photo});
   }else{
     r.push({title:'Confirm your starting point',desc:`You should be at <b>${a.name}</b>. If you are not, change the starting point below.`,img:a.photo});
   }
-  if(a.building!==s.building)r.push({title:`Cross into ${s.building}`,desc:`Price Gilbert and Crosland Tower are connected inside the building. Follow the overhead signs for ${s.building}. Not sure? The INFODesk on Price Gilbert Grove Level can point you.`});
+  if(a.building!==s.building)r.push({title:`Cross into ${s.building}`,desc:`Price Gilbert and Crosland Tower are joined by a glass bridge (pictured). Follow the overhead signs for ${s.building}. Not sure? The INFODesk on Price Gilbert Grove Level can point you.`,img:BRIDGE});
   if(a.floor!==s.floor){
     r.push({title:`Take the ${state.mode} to ${floorName(s.floor)}`,desc:state.mode==='elevator'?`Elevators serve every floor and have chair-level controls, braille and tone indicators. Press ${s.floor==='Grove'?'G':s.floor}, then check the floor sign as the doors open.`:`Climb to ${floorName(s.floor)} and check the floor number on the landing sign. Switch to the elevator if you need step-free access.`});
   }
@@ -231,8 +240,8 @@ function diagram(){
     g+=`<text x="${cx(b)}" y="${base+16}" font-size="11" text-anchor="middle" fill="#142b49" font-weight="700">${b}</text>`;
   }
   g+=`<text x="${W/2+15}" y="${base+30}" font-size="9" text-anchor="middle" fill="#526479">connected inside · follow signs</text>`;
-  const sb=a.id==='campus'?s.building:a.building,sf=a.id==='campus'?'Grove':a.floor,pts=[];
-  if(a.id==='campus'){pts.push([8,y('Grove')-fh/2]);pts.push([col[sb].x+4,y('Grove')-fh/2])}
+  const sb=a.id==='campus'?s.building:a.building,sf=a.id==='campus'?'1':a.floor,pts=[];
+  if(a.id==='campus'){pts.push([8,y('1')-fh/2]);pts.push([col[sb].x+4,y('1')-fh/2])}
   else pts.push([cx(sb),y(sf)-fh/2]);
   if(sb!==s.building){pts.push([cx(s.building),y(sf)-fh/2])}
   pts.push([cx(s.building),y(sf)-fh/2]);pts.push([cx(s.building),y(s.floor)-fh/2]);

@@ -5,34 +5,34 @@
   "model": "gpt-4.1-mini",
   "forecast": {
     "hourly_usd_per_mwh": [
-      22.62,
-      22.87,
-      24.43,
-      26.76,
+      22.63,
+      22.88,
+      24.44,
+      26.77,
       36.23,
       40.13,
-      40.32,
-      28.55,
-      19.94,
-      18.11,
-      15.33,
-      13.11,
-      11.91,
-      11.43,
-      10.65,
-      26.12,
-      36.8,
-      34.83,
-      37.77,
-      37.41,
-      35.62,
-      34.92,
-      34.27,
-      32.2
+      45.36,
+      34.04,
+      24.61,
+      22.35,
+      18.66,
+      17.36,
+      16.18,
+      15.7,
+      14.13,
+      28.68,
+      37.62,
+      35.67,
+      38.5,
+      37.69,
+      35.43,
+      34.29,
+      35.81,
+      33.72
     ],
-    "daily_avg_usd_per_mwh": 27.18,
-    "peak_avg_usd_per_mwh": 36.49,
-    "offpeak_avg_usd_per_mwh": 30.24
+    "daily_avg_usd_per_mwh": 29.12,
+    "peak_avg_usd_per_mwh": 36.98,
+    "offpeak_avg_usd_per_mwh": 31.56
   },
   "actuals_today": {
     "date": "2026-12-15",
@@ -93,6 +93,6 @@
       19.99
     ]
   },
-  "reasoning": "The anchor_z is +0.41 indicating a mild positive deviation from the 7-day mean in a NORMAL regime context. The formula default weights (wA=0.655, wB=0.229, wC=0.116) were used without deviation. Recent error track shows mixed persistence errors with no consistent overshoot or undershoot pattern justifying weight adjustment; hence, the formula defaults were retained.",
+  "reasoning": "Anchor_z is +0.68 indicating modest deviation from 7-day mean with NORMAL regime context. Formula default weights are wA=0.573, wB=0.310, wC=0.117; we use these without deviation. Recent error track record shows persistence undershot actuals with no consistent large overshoot, so no adjustment to stage1 anchor weight is justified.",
   "confidence": 3
 }

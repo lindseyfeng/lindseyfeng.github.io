@@ -143559,5 +143559,587 @@
   ],
   "regime_share": 0.0,
   "regime_source": "live"
+ },
+ {
+  "target_date": "2026-12-16",
+  "source": "live",
+  "llm": "paper-llm",
+  "hours": [
+   {
+    "hour": 1,
+    "llm_dir": -1,
+    "llm_conf": 0.6,
+    "lr_dir": 1,
+    "ts_dir": -1,
+    "ev": -2.91,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -0.55
+   },
+   {
+    "hour": 2,
+    "llm_dir": -1,
+    "llm_conf": 0.6,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -2.66,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -0.541
+   },
+   {
+    "hour": 3,
+    "llm_dir": -1,
+    "llm_conf": 0.65,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -2.16,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -1.052
+   },
+   {
+    "hour": 4,
+    "llm_dir": -1,
+    "llm_conf": 0.65,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -2.46,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -1.061
+   },
+   {
+    "hour": 5,
+    "llm_dir": -1,
+    "llm_conf": 0.6,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -2.7,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -0.639
+   },
+   {
+    "hour": 6,
+    "llm_dir": -1,
+    "llm_conf": 0.6,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -3.54,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -0.628
+   },
+   {
+    "hour": 7,
+    "llm_dir": -1,
+    "llm_conf": 0.7,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -3.16,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -1.287
+   },
+   {
+    "hour": 8,
+    "llm_dir": -1,
+    "llm_conf": 0.7,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -2.58,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -1.376
+   },
+   {
+    "hour": 9,
+    "llm_dir": -1,
+    "llm_conf": 0.65,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -1.61,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -0.674
+   },
+   {
+    "hour": 10,
+    "llm_dir": 1,
+    "llm_conf": 0.55,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -1.07,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -0.785
+   },
+   {
+    "hour": 11,
+    "llm_dir": 1,
+    "llm_conf": 0.6,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -0.19,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -0.909
+   },
+   {
+    "hour": 12,
+    "llm_dir": 1,
+    "llm_conf": 0.6,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -0.14,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -1.086
+   },
+   {
+    "hour": 13,
+    "llm_dir": 1,
+    "llm_conf": 0.6,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": 0.53,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -1.427
+   },
+   {
+    "hour": 14,
+    "llm_dir": 1,
+    "llm_conf": 0.6,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -0.15,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -1.345
+   },
+   {
+    "hour": 15,
+    "llm_dir": 1,
+    "llm_conf": 0.6,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -0.69,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -1.557
+   },
+   {
+    "hour": 16,
+    "llm_dir": 1,
+    "llm_conf": 0.6,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -3.1,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -1.28
+   },
+   {
+    "hour": 17,
+    "llm_dir": 1,
+    "llm_conf": 0.65,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -0.38,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -1.616
+   },
+   {
+    "hour": 18,
+    "llm_dir": 1,
+    "llm_conf": 0.7,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -1.16,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -1.496
+   },
+   {
+    "hour": 19,
+    "llm_dir": 1,
+    "llm_conf": 0.65,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -1.2,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -1.184
+   },
+   {
+    "hour": 20,
+    "llm_dir": -1,
+    "llm_conf": 0.55,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -2.03,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -0.736
+   },
+   {
+    "hour": 21,
+    "llm_dir": -1,
+    "llm_conf": 0.55,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -0.13,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -1.029
+   },
+   {
+    "hour": 22,
+    "llm_dir": -1,
+    "llm_conf": 0.55,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": 4.46,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -0.839
+   },
+   {
+    "hour": 23,
+    "llm_dir": -1,
+    "llm_conf": 0.55,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": 0.66,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -0.518
+   },
+   {
+    "hour": 24,
+    "llm_dir": -1,
+    "llm_conf": 0.55,
+    "lr_dir": -1,
+    "ts_dir": -1,
+    "ev": -2.97,
+    "corroborated_long": false,
+    "spike_gate": false,
+    "position_mw": -0.386
+   }
+  ],
+  "paper_mw": [
+   -0.55,
+   -0.541,
+   -1.052,
+   -1.061,
+   -0.639,
+   -0.628,
+   -1.287,
+   -1.376,
+   -0.674,
+   -0.785,
+   -0.909,
+   -1.086,
+   -1.427,
+   -1.345,
+   -1.557,
+   -1.28,
+   -1.616,
+   -1.496,
+   -1.184,
+   -0.736,
+   -1.029,
+   -0.839,
+   -0.518,
+   -0.386
+  ],
+  "baselines_mw": {
+   "always_short": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "persistence": [
+    1.0,
+    1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "supervised_lr": [
+    1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "thompson_ts": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+   ]
+  },
+  "actual_spread": null,
+  "pnl": null,
+  "afd": {
+   "date": "2026-12-16",
+   "model": "gpt-4.1-mini",
+   "offices": [
+    "CRP",
+    "EWX",
+    "FWD",
+    "HGX",
+    "LUB",
+    "MAF",
+    "SJT"
+   ],
+   "uncertainty": 0.3,
+   "risk_skew": 0.3,
+   "transition": 0.8,
+   "wind_outlook": 0.7,
+   "temp_stress": 0.6,
+   "convective": 0.0,
+   "confidence": 0.9,
+   "summary": "Wednesday (D) is a transition day with a dry cold front moving through Texas, bringing a shift from cold overnight lows and freezes to milder afternoon temperatures and gusty winds, especially in West Texas and the Panhandle. The main risk is stronger-than-expected winds and slightly warmer temps than forecast, with low chances of precipitation and no convective threat."
+  },
+  "afd_mw": [
+   -0.546,
+   -0.537,
+   -1.044,
+   -1.054,
+   -0.634,
+   -0.623,
+   -1.278,
+   -1.367,
+   -0.669,
+   -0.78,
+   -0.902,
+   -1.078,
+   -1.417,
+   -1.336,
+   -1.546,
+   -1.271,
+   -1.604,
+   -1.486,
+   -1.266,
+   -0.731,
+   -1.021,
+   -0.833,
+   -0.561,
+   -0.418
+  ],
+  "afd_llm": [
+   {
+    "dir": -1,
+    "conf": 0.6
+   },
+   {
+    "dir": -1,
+    "conf": 0.6
+   },
+   {
+    "dir": -1,
+    "conf": 0.65
+   },
+   {
+    "dir": -1,
+    "conf": 0.65
+   },
+   {
+    "dir": -1,
+    "conf": 0.6
+   },
+   {
+    "dir": -1,
+    "conf": 0.6
+   },
+   {
+    "dir": -1,
+    "conf": 0.7
+   },
+   {
+    "dir": -1,
+    "conf": 0.7
+   },
+   {
+    "dir": -1,
+    "conf": 0.65
+   },
+   {
+    "dir": 1,
+    "conf": 0.55
+   },
+   {
+    "dir": 1,
+    "conf": 0.6
+   },
+   {
+    "dir": 1,
+    "conf": 0.6
+   },
+   {
+    "dir": 1,
+    "conf": 0.6
+   },
+   {
+    "dir": 1,
+    "conf": 0.6
+   },
+   {
+    "dir": 1,
+    "conf": 0.6
+   },
+   {
+    "dir": 1,
+    "conf": 0.6
+   },
+   {
+    "dir": 1,
+    "conf": 0.65
+   },
+   {
+    "dir": 1,
+    "conf": 0.7
+   },
+   {
+    "dir": 1,
+    "conf": 0.7
+   },
+   {
+    "dir": -1,
+    "conf": 0.55
+   },
+   {
+    "dir": -1,
+    "conf": 0.55
+   },
+   {
+    "dir": -1,
+    "conf": 0.55
+   },
+   {
+    "dir": -1,
+    "conf": 0.6
+   },
+   {
+    "dir": -1,
+    "conf": 0.6
+   }
+  ],
+  "prompt": "ERCOT HB_NORTH RT-DAM spread (RT minus DAM, $/MWh) direction forecast for 2026-12-16.\nYou are deciding at BID TIME: 10:00 CT on the day before. The day-ahead auction\nhas NOT cleared, so the DAM price for this day is NOT known to you.\nMarket facts for this hub:\n  - Day-over-day autocorrelation of the spread is weak (~+0.21).\n  - Base rate is ~62% negative / ~38% positive: a short lean is real but not automatic.\nday-D weather FORECAST (Dallas): Tavg 46F, Tpeak 64F, wind 7.3, cloud 0%\nday-D load forecast: mean 55.8 GW, peak 64.0 GW, min 51.2 GW\n\nPer hour you get: the day-D LOAD FORECAST, its deviation from the day mean, its\nanomaly vs the same hour historically (zLOAD), its rank within the day and its\nhour-over-hour ramp; the most recent SETTLED wind and solar; a forecast NET-LOAD\nproxy (day-D load minus last settled renewables) and its ramp; and the most recent\nsettled same-hour spreads. Hours after 10:00 lag one extra day (not yet settled).\nHE | LOAD_GW | dLOAD | zLOAD | RANK | RAMP | WIND_GW | SOLAR_GW | NETLOAD | NL_RAMP | last settled spreads\nHE01 |  55.99 | +0.21 | +0.18 |   14 | +0.00 |  20.9 |   0.0 |  35.1 |  n/a | [5.9, -9.1, 0.2, 3.4, -1.3, -6.0, 1.7]\nHE02 |  54.86 | -0.92 | +0.38 |   10 | -1.13 |  21.7 |   0.0 |  33.2 |  -2.0 | [5.3, -7.9, -0.1, 2.1, -1.2, -7.2, 0.6]\nHE03 |  54.85 | -0.93 | +0.69 |    9 | -0.01 |  21.3 |   0.0 |  33.6 |   0.4 | [8.1, -6.1, -1.4, 4.4, 4.1, -7.7, -1.2]\nHE04 |  55.23 | -0.55 | +1.00 |   11 | +0.38 |  20.6 |   0.0 |  34.6 |   1.1 | [8.9, -4.3, -2.2, 3.8, 4.1, -7.2, -4.1]\nHE05 |  56.47 | +0.69 | +1.37 |   17 | +1.24 |  19.3 |   0.0 |  37.2 |   2.6 | [3.3, -3.5, -2.8, 5.0, 2.5, -6.7, -1.4]\nHE06 |  58.95 | +3.17 | +1.82 |   19 | +2.48 |  18.2 |   0.0 |  40.7 |   3.5 | [4.7, -5.1, -5.6, -0.6, 4.1, -7.0, -7.3]\nHE07 |  62.38 | +6.59 | +2.24 |   22 | +3.42 |  17.3 |   0.0 |  45.0 |   4.3 | [-17.2, -9.2, -6.8, -4.4, 6.6, -3.6, -11.8]\nHE08 |  63.96 | +8.18 | +2.20 |   23 | +1.58 |  16.3 |   0.0 |  47.6 |   2.6 | [-16.6, -6.5, -8.4, 1.7, 8.7, -2.0, -16.8]\nHE09 |  62.26 | +6.48 | +1.75 |   21 | -1.70 |  14.8 |   0.2 |  47.2 |  -0.4 | [-2.2, -2.0, -0.8, 9.8, 9.5, -0.3, -8.5]\nHE10 |  59.54 | +3.75 | +1.02 |   20 | -2.73 |  13.2 |   4.1 |  42.3 |  -4.9 | [2.5, 1.5, 1.2, 7.4, 14.2, -3.3, -4.6]\nHE11 |  56.66 | +0.88 | +0.17 |   18 | -2.88 |  13.2 |  19.5 |  24.0 | -18.3 | [6.5, 4.6, -2.0, 2.7, 4.7, 9.0, -8.8]\nHE12 |  54.52 | -1.27 | -0.39 |    8 | -2.15 |  12.1 |  22.3 |  20.1 |  -3.9 | [5.2, 10.1, -4.5, 3.6, 8.1, 7.1, -8.2]\nHE13 |  52.97 | -2.81 | -0.71 |    5 | -1.55 |  12.2 |  22.2 |  18.6 |  -1.5 | [5.6, 9.4, -2.9, 2.7, 13.8, 11.6, -10.1]\nHE14 |  51.92 | -3.87 | -0.89 |    3 | -1.05 |  12.3 |  22.0 |  17.6 |  -1.0 | [6.0, 10.2, -4.7, 3.8, 12.6, 5.8, -8.4]\nHE15 |  51.31 | -4.48 | -0.99 |    1 | -0.61 |  10.8 |  23.4 |  17.0 |  -0.6 | [3.1, 10.8, -12.1, 4.5, 18.6, 5.0, -6.0]\nHE16 |  51.23 | -4.55 | -1.04 |    0 | -0.07 |   8.7 |  23.7 |  18.9 |   1.8 | [1.8, 2.9, -13.5, -8.5, 24.1, 1.0, -7.5]\nHE17 |  51.63 | -4.16 | -1.04 |    2 | +0.39 |   7.4 |  22.2 |  22.1 |   3.2 | [11.2, 1.9, -4.0, 1.7, 26.3, 0.6, -5.4]\nHE18 |  53.53 | -2.25 | -0.93 |    6 | +1.91 |   7.3 |  11.2 |  35.0 |  12.9 | [26.5, -11.1, 1.3, -2.8, -0.3, -6.8, -0.7]\nHE19 |  55.91 | +0.12 | -0.77 |   13 | +2.37 |   9.5 |   0.9 |  45.6 |  10.6 | [23.0, -12.0, -10.0, -4.4, 5.4, -2.1, -0.5]\nHE20 |  56.20 | +0.42 | -0.73 |   16 | +0.29 |  13.1 |   0.0 |  43.1 |  -2.5 | [-1.8, -14.3, -12.6, -3.3, 4.4, -2.7, -1.8]\nHE21 |  56.16 | +0.38 | -0.65 |   15 | -0.04 |  16.7 |   0.0 |  39.5 |  -3.6 | [4.8, -18.6, -9.7, 3.1, 4.7, -5.1, -0.1]\nHE22 |  55.62 | -0.16 | -0.62 |   12 | -0.54 |  18.5 |   0.0 |  37.1 |  -2.4 | [14.6, -13.7, -1.6, 3.7, 4.0, -6.3, -0.4]\nHE23 |  54.11 | -1.67 | -0.64 |    7 | -1.51 |  19.8 |   0.0 |  34.3 |  -2.8 | [7.4, -10.7, -5.7, -1.6, 1.5, -9.2, -3.0]\nHE24 |  52.54 | -3.24 | -0.56 |    4 | -1.57 |  20.3 |   0.0 |  32.3 |  -2.0 | [1.8, -7.0, -5.3, -1.3, 1.1, -9.0, -2.5]\n\nForecast each hour DIRECTION: +1 if RT>DAM, -1 if RT<DAM. Also confidence 0-1. Output ONLY JSON: {\"h\":[{\"hour\":1,\"dir\":-1,\"conf\":0.6}, ... exactly 24]}",
+  "model": "gpt-4.1-mini",
+  "run_date": "2026-12-15",
+  "generated_at": "2026-12-15T14:53:32+00:00",
+  "regime_mw": [
+   -0.55,
+   -0.541,
+   -1.052,
+   -1.061,
+   -0.639,
+   -0.628,
+   -1.287,
+   -1.376,
+   -0.674,
+   -0.785,
+   -0.909,
+   -1.086,
+   -1.427,
+   -1.345,
+   -1.557,
+   -1.28,
+   -1.616,
+   -1.496,
+   -1.184,
+   -0.736,
+   -1.029,
+   -0.839,
+   -0.518,
+   -0.386
+  ],
+  "regime_share": 0.0,
+  "regime_source": "live"
  }
 ]

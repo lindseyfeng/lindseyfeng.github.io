@@ -93,6 +93,6 @@
       26.64
     ]
   },
-  "reasoning": "Anchor z-score is -0.11 with regime NORMAL, formula defaults are wA=0.775, wB=0.120, wC=0.105, and max wA is 0.850. Recent error track shows persistence bias signal as tracked well with errors within \u00b13/MWh over last 3 days, so no deviation from formula defaults applied.",
+  "reasoning": "Anchor_z is -0.11 indicating a normal regime context. Formula defaults weights (wA=0.775, wB=0.120, wC=0.105) were used without deviation as the recent 3-day persistence errors showed tracked well (errors within \u00b13 MWh). No consistent overshoot or undershoot patterns justified weight changes.",
   "confidence": 3
 }

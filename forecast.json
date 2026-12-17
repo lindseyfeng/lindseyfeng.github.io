@@ -6,33 +6,33 @@
   "forecast": {
     "hourly_usd_per_mwh": [
       20.53,
-      19.16,
+      19.15,
       21.43,
       22.16,
-      25.34,
+      25.35,
       26.33,
-      26.71,
-      12.5,
-      7.18,
-      3.61,
-      0.29,
-      -2.26,
-      -3.61,
-      -3.68,
-      -1.87,
-      15.71,
-      20.65,
-      18.26,
-      18.81,
-      18.74,
-      21.0,
-      22.06,
-      23.34,
-      26.26
+      28.8,
+      14.98,
+      9.65,
+      5.61,
+      -0.03,
+      -1.82,
+      -2.38,
+      -2.02,
+      -1.4,
+      15.08,
+      19.4,
+      18.23,
+      19.62,
+      20.03,
+      22.05,
+      22.74,
+      23.33,
+      25.96
     ],
-    "daily_avg_usd_per_mwh": 14.94,
-    "peak_avg_usd_per_mwh": 19.49,
-    "offpeak_avg_usd_per_mwh": 21.77
+    "daily_avg_usd_per_mwh": 15.53,
+    "peak_avg_usd_per_mwh": 19.87,
+    "offpeak_avg_usd_per_mwh": 22.34
   },
   "actuals_today": {
     "date": "2026-12-17",
@@ -93,6 +93,6 @@
       23.58
     ]
   },
-  "reasoning": "Anchor_z is -1.02 with regime context CRASH, indicating a 1\u03c3 outlier downward deviation. The formula default weights are wA=0.503, wB=0.389, wC=0.108, which balance partial spike reversion. Recent persistence error shows the anchor tracked well with a small positive bias; no consistent overshoot was found. Therefore, no deviation from formula defaults was applied.",
+  "reasoning": "The anchor_z is -0.87 indicating a mild normal regime with partial spike reversion recommended. The formula-computed weights are wA=0.532, wB=0.361, wC=0.108 with Max wA=0.633. The recent error track record shows persistence overshot actuals by +1.72 over last 3 days, indicating the anchor tracked well, so no deviation from formula defaults was justified. Therefore, the default blend weights were used unchanged.",
   "confidence": 3
 }

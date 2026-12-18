@@ -288,13 +288,15 @@
       a statistical prior (supervised LR or Thompson bandit) corroborates, and the trailing payoff screen is positive
       &nbsp;·&nbsp; adaptive spike gate &nbsp;·&nbsp; a daily budget of 1 MWh per traded hour (the same total as each
       1 MW baseline), split by volatility<sup>1.5</sup> &times; LLM confidence &nbsp;·&nbsp; bids close 10:00 CT the day before
-      <br><b>Regime switch</b> (headline line): if, over the last 3&ndash;7 settled days, persistence called the sign more
-      often than the short base rate, take persistence's direction at the paper book's size; otherwise keep the paper book.
-      The position is the average over 15 window/margin settings.
-      <br><b>Paper + forecaster notes</b> (shadow line, from 2026-12-13): a second agent reads the National Weather Service
+      <br><b>Forecaster notes</b> (from 2026-12-14): a second agent reads the National Weather Service
       forecast discussions issued before bid close (7 Texas offices) and writes down how unsure the forecasters are, which way the
-      risk leans, whether day D is a transition day, wind, temperature stress and storms, plus a one-line reading. The same paper
-      LLM is asked again with that reading added; its answer is sized by the same rule. The line starts on the paper line so the gap is the effect.
+      risk leans, whether day D is a transition day, wind, temperature stress and storms, plus a one-line reading. The paper
+      LLM gets that reading in its prompt; its answer is sized by the same rule.
+      <br><b>Regime switch</b>: if, over the last 3&ndash;7 settled days, persistence called the sign more
+      often than the short base rate, take persistence's direction at the book's own size; otherwise keep the book.
+      The position is the average over 15 window/margin settings.
+      <br><b>Full model</b> (headline line) = paper LLM + forecaster notes + regime switch. For a fair comparison the chart
+      applies the same switch, with the same daily share, to every baseline; the toggle shows all models without it.
     </div>
 
     <div id="loading" style="font-family:'Radley',serif; color:#888; padding:30px 0;">Loading&hellip;</div>
@@ -303,6 +305,16 @@
     <div id="content" style="display:none;">
 
       <div class="section-label">Cumulative P&amp;L &mdash; 1 MWh per traded hour for every line (the regime switch can net to less)</div>
+      <div id="view-toggle" style="font-size:12.5px; margin:2px 0 8px;">
+        <span style="color:#666;">Show every model</span>
+        <button data-view="regime" class="vt">with the regime switch</button>
+        <button data-view="raw" class="vt">without it</button>
+        <span id="view-hint" style="color:#888; margin-left:6px;"></span>
+      </div>
+      <style>
+        .vt {font:inherit; font-size:12px; border:1px solid #c9d3dd; background:#fff; color:#1b3f63; padding:3px 10px; border-radius:12px; cursor:pointer; margin-left:4px;}
+        .vt.on {background:#1b3f63; color:#fff; border-color:#1b3f63;}
+      </style>
       <div class="legend-row" id="cum-legend"></div>
       <div class="chart-wrapper" style="height:360px;">
         <canvas id="cumChart"></canvas>
@@ -456,8 +468,8 @@
               <th style="background:#f4f8f4; color:#2d7a4a;">Paper MW</th>
               <th style="background:#f4f6f8;">Persistence</th>
               <th style="background:#eef1f5; color:#1b3f63;">Regime follows</th>
-              <th style="background:#eef1f5; color:#1b3f63;">Regime MW</th>
-              <th style="background:#f2f8f7; color:#1f9e89;">+ notes MW</th>
+              <th style="background:#f2f8f7; color:#1f9e89;">Paper + notes MW</th>
+              <th style="background:#eef1f5; color:#1b3f63;">Full model MW</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -494,16 +506,26 @@
   <script>
     const FORECAST_URL = "/dart_paper_forecast.json";
     const HISTORY_URL  = "/dart_paper_history.json";
-    const SERIES = [
-      {key: "regime",        label: "Regime switch",   color: "#1b3f63", width: 3},
-      {key: "paper",         label: "Paper strategy",  color: "#5b9bd5", width: 2},
-      {key: "afd",           label: "Paper + forecaster notes", color: "#1f9e89", width: 2},
-      {key: "always_short",  label: "Always-short",    color: "#cc7a2a", width: 1.5},
-      {key: "persistence",   label: "Persistence",     color: "#999999", width: 1.5},
-      {key: "supervised_lr", label: "Supervised LR",   color: "#5aaa6f", width: 1.5},
-      {key: "thompson_ts",   label: "Thompson bandit", color: "#8a6ab5", width: 1.5},
-      {key: "btz_dpds",      label: "BTZ-DPDS",        color: "#c0392b", width: 1.5},
+    // Two views of the same models. "regime": every book gets the same regime switch (same daily
+    // share), so the comparison is fair; ours is the full model (paper LLM + forecaster notes + switch).
+    // "raw": every book without the switch. Persistence is unchanged by the switch, so it is in both.
+    const BASE = [
+      {base: "always_short",  label: "Always-short",    color: "#cc7a2a"},
+      {base: "persistence",   label: "Persistence",     color: "#999999"},
+      {base: "supervised_lr", label: "Supervised LR",   color: "#5aaa6f"},
+      {base: "thompson_ts",   label: "Thompson bandit", color: "#8a6ab5"},
+      {base: "btz_dpds",      label: "BTZ-DPDS",        color: "#c0392b"},
     ];
+    const VIEWS = {
+      regime: [{key: "full", label: "Full model (paper LLM + notes + switch)", color: "#1b3f63", width: 3}]
+        .concat(BASE.map(b => ({key: b.base === "persistence" ? b.base : "regime_" + b.base,
+                                label: b.base === "persistence" ? b.label : b.label + " + switch", color: b.color, width: 1.5}))),
+      raw: [{key: "paper", label: "Paper LLM (no switch, no notes)", color: "#1b3f63", width: 3}]
+        .concat(BASE.map(b => ({key: b.base, label: b.label, color: b.color, width: 1.5}))),
+    };
+    const HINT = {regime: "same switch, same daily share, on every model",
+                  raw: "the models as they were before the switch"};
+    let SERIES = VIEWS.regime, cumChart = null, HIST = null;
     const fmt = (v, d=0) => (v == null ? "&mdash;" : (v >= 0 ? "+" : "") + v.toFixed(d));
 
     // dashed vertical line at the first day of each month
@@ -533,23 +555,14 @@
       const legend = document.getElementById("cum-legend");
       legend.innerHTML = SERIES.map(s =>
         `<div class="legend-item"><div class="legend-bar" style="background:${s.color};height:${s.width + 1}px;"></div><span>${s.label}</span></div>`).join("");
-      const datasets = SERIES.map(s => {
-        if (s.key === "afd") {               // shadow line: starts on the paper line the day it goes live
-          let pc = 0, c = null;
-          const data = settled.map(e => {
-            if (e.pnl.afd == null) { pc += e.pnl.paper || 0; return c; }
-            if (c == null) c = pc;
-            c += e.pnl.afd; pc += e.pnl.paper || 0; return c;
-          });
-          return {label: s.label, data, borderColor: s.color, borderWidth: s.width, pointRadius: 2,
-                  tension: 0.15, fill: false, spanGaps: false, order: 1};
-        }
+      const datasets = SERIES.map((s, j) => {
         let c = 0;
         return {label: s.label, data: settled.map(e => (c += e.pnl[s.key] || 0)),
                 borderColor: s.color, borderWidth: s.width, pointRadius: 0, tension: 0.15, fill: false,
-                order: s.key === "regime" ? 0 : 1};
+                order: j === 0 ? 0 : 1};
       });
-      new Chart(document.getElementById("cumChart"), {
+      if (cumChart) cumChart.destroy();
+      cumChart = new Chart(document.getElementById("cumChart"), {
         type: "line",
         data: {labels, datasets},
         options: {
@@ -569,11 +582,12 @@
     function renderPositions(f) {
       document.getElementById("forecast-date-label").textContent = f.target_date;
       const hrs = f.hours;
-      const reg = f.regime_mw || hrs.map(h => h.position_mw);
+      const reg = f.full_mw || f.regime_mw || hrs.map(h => h.position_mw);
+      const ours = f.afd_mw || hrs.map(h => h.position_mw);           // the book the switch acts on
       const per = (f.baselines_mw && f.baselines_mw.persistence) || hrs.map(() => null);
       const sh = f.regime_share == null ? 0 : f.regime_share;
       const follows = i => {
-        const p = hrs[i].position_mw || 0, q = per[i] || 0;
+        const p = ours[i] || 0, q = per[i] || 0;
         if (p === 0) return "flat (gate)";
         if (q === 0 || Math.sign(p) === Math.sign(q)) return "both agree";
         if (sh >= 1) return "persistence";
@@ -591,7 +605,7 @@
       document.getElementById("regime-note").textContent = f.regime_share == null ? "" :
         `Regime today: ${Math.round(f.regime_share * 100)}% of the 15 window/margin settings say persistence has been beating the short base rate, so ` +
         (f.regime_share >= 1 ? "every hour where paper and persistence disagree follows persistence." : f.regime_share <= 0 ? "every hour keeps the paper book." : `hours where they disagree are ${Math.round(f.regime_share * 100)}% persistence, ${100 - Math.round(f.regime_share * 100)}% paper.`) +
-        " Bars show the regime book.";
+        (f.full_mw ? " Bars show the full model: the switch acting on the paper + notes book." : " Bars show the regime book.");
       new Chart(document.getElementById("positionsChart"), {
         type: "bar",
         data: {labels: hrs.map(h => "HE" + h.hour),
@@ -613,8 +627,8 @@
           <td style="color:${(h.position_mw || 0) >= 0 ? "#2d6a9f" : "#cc7a2a"};">${fmt(h.position_mw, 2)}</td>
           <td>${dir(per[i])}</td>
           <td style="color:#1b3f63;">${follows(i)}</td>
-          <td style="font-weight:700; color:${(reg[i] || 0) >= 0 ? "#2d6a9f" : "#cc7a2a"};">${fmt(reg[i], 2)}</td>
           <td style="color:#1f9e89;">${f.afd_mw ? fmt(f.afd_mw[i], 2) : "&mdash;"}</td>
+          <td style="font-weight:700; color:${(reg[i] || 0) >= 0 ? "#2d6a9f" : "#cc7a2a"};">${fmt(reg[i], 2)}</td>
         </tr>`).join("");
     }
 
@@ -625,7 +639,7 @@
       document.querySelector("#dailyTable tbody").innerHTML = rows.map(e =>
         `<tr><td>${e.target_date}</td>` + SERIES.map(s => {
           const v = e.pnl[s.key];
-          return `<td style="color:${v >= 0 ? "#2d8a4f" : "#b94a4a"}; ${s.key === "regime" ? "font-weight:700;" : ""}">${fmt(v)}</td>`;
+          return `<td style="color:${v >= 0 ? "#2d8a4f" : "#b94a4a"}; ${s === SERIES[0] ? "font-weight:700;" : ""}">${fmt(v)}</td>`;
         }).join("") + "</tr>").join("");
     }
 
@@ -636,7 +650,15 @@
           fetch(HISTORY_URL + "?t=" + Date.now()).then(r => r.json())]);
         document.getElementById("loading").style.display = "none";
         document.getElementById("content").style.display = "block";
-        renderCum(h); renderPositions(f); renderDaily(h);
+        HIST = h;
+        const setView = v => {
+          SERIES = VIEWS[v];
+          document.querySelectorAll(".vt").forEach(b => b.classList.toggle("on", b.dataset.view === v));
+          document.getElementById("view-hint").textContent = HINT[v];
+          renderCum(HIST); renderDaily(HIST);
+        };
+        document.querySelectorAll(".vt").forEach(b => b.onclick = () => setView(b.dataset.view));
+        setView("regime"); renderPositions(f);
         if (f.prompt) {
           document.getElementById("prompt-box").textContent = f.prompt;
           document.getElementById("prompt-date").textContent = f.target_date;
@@ -651,14 +673,17 @@
         let note = firstLive
           ? `Before ${firstLive.target_date} the paper-strategy line replays the same pipeline on archived data; from ${firstLive.target_date} it is live. Its model choices were fixed using data through 2026-06-02. `
           : "";
+        const firstAfd = h.find(e => e.pnl && e.pnl.afd != null);
+        const allD = h.find(e => e.pnl) || {};
+        note += `Over the whole chart (from ${allD.target_date}): full model ${fd(since(allD.target_date, "full"))}; with the same switch, ` +
+                BASE.filter(b => b.base !== "persistence").map(b => `${b.label} ${fd(since(allD.target_date, "regime_" + b.base))}`).join(", ") +
+                `; persistence ${fd(since(allD.target_date, "persistence"))}. `;
         if (firstReg) {
           note += `The regime switch was added on 2026-12-05 with its settings chosen on data before 2026-10-14; days before ${firstReg.target_date} are computed after the fact from the logged paper and persistence books, and it trades live from ${firstReg.target_date}. ` +
                   (firstLive ? `Since ${firstLive.target_date}: regime switch ${fd(since(firstLive.target_date, "regime"))}, persistence ${fd(since(firstLive.target_date, "persistence"))}, paper ${fd(since(firstLive.target_date, "paper"))}. ` : "") +
                   `Since ${firstReg.target_date} (live): regime switch ${fd(since(firstReg.target_date, "regime"))}, persistence ${fd(since(firstReg.target_date, "persistence"))}. `;
         }
-        const firstAfd = h.find(e => e.pnl && e.pnl.afd != null);
-        if (firstAfd) note += `Since ${firstAfd.target_date} (forecaster notes live): paper + notes ${fd(since(firstAfd.target_date, "afd"))}, paper ${fd(since(firstAfd.target_date, "paper"))}. `;
-        else note += "The forecaster-notes line appears once its first day (2026-12-13) settles. ";
+        if (firstAfd) note += `The full model reads the forecaster notes from ${firstAfd.target_date}; before that it is the regime switch on the plain paper book. Since ${firstAfd.target_date}: full model ${fd(since(firstAfd.target_date, "full"))}, regime switch without notes ${fd(since(firstAfd.target_date, "regime"))}, paper + notes ${fd(since(firstAfd.target_date, "afd"))}, paper ${fd(since(firstAfd.target_date, "paper"))}. `;
         document.getElementById("footnote").textContent = note + "Days without a published load forecast are left out for every line.";
       } catch (e) {
         document.getElementById("loading").style.display = "none";

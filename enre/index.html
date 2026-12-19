@@ -138,7 +138,7 @@ code { font: 13px var(--data); }
   <h2 id="h-board">Leaderboard · challenge scoring, Tuesday tasks in the last 182 days</h2>
   <p class="note">Scored the way the organizers score a submission. A <b>task</b> is a Tuesday origin (train.csv ends Tuesday 23:00) with Wednesday and Thursday as the 48 target hours, as in <code>sample_submission.csv</code>; the last 182 days hold 26 of them.
   Each task gets its own MAE, RMSE, extreme-hour F1 and Winkler (&alpha; = 0.1) over its 48 hours. Extreme means above the 95th or below the 5th percentile of the 168 prices before the task; the forecast is labeled with the same thresholds, and a task with no extreme hours and none flagged scores F1 = 0.
-  On each task every row of this table is ranked on each metric (1 = best, ties averaged). <b>Score</b> = 0.25 &times; the sum of the four ranks, averaged over tasks; lower is better. The metric columns are means over tasks.
+  On each task every row of this table is ranked on each metric, rounded to 4 decimals (1 = best, ties averaged). <b>Score</b> = 0.25 &times; the sum of the four ranks, averaged over tasks; lower is better. The metric columns are means over tasks.
   Ranks depend on who is on the board, so compare scores within one view. Rows without a 90% interval are not ranked. Same code in Python: <code>scripts/official_eval.py</code>.</p>
   <div class="panel savebar" id="saveBar" hidden>
     <label class="ctl">Run name <input type="text" id="runName" maxlength="80" placeholder="e.g. LEAR + QRA v2"></label>
@@ -308,6 +308,7 @@ function summarize(rows = D.rows, models = D.models, ints = D.ints) {
     out[m] = { mae: mean(0), rmse: mean(1), f1: mean(2), winkler: mean(3), cov: mean(4), tasks: T[m] }; });
   return out;
 }
+const r4 = x => Math.round(x * 1e4) / 1e4;  // rank on 4 decimals, like official_eval.py: float noise cannot break a tie
 function score(E) {                              // per task: average ranks on 4 metrics, 25% each; mean over tasks
   const K = [[0, 1], [1, 1], [2, -1], [3, 1]];
   const ok = e => e.tasks && e.winkler != null;
@@ -316,8 +317,8 @@ function score(E) {                              // per task: average ranks on 4
   origins.forEach(o => {
     const P = E.filter(e => ok(e) && e.tasks[o] && e.tasks[o][3] != null);
     P.forEach(e => { let s = 0;
-      K.forEach(([j, dir]) => { const x = e.tasks[o][j]; let better = 0, eq = 0;
-        P.forEach(q => { const y = q.tasks[o][j]; if (y === x) eq++; else if (dir > 0 ? y < x : y > x) better++; });
+      K.forEach(([j, dir]) => { const x = r4(e.tasks[o][j]); let better = 0, eq = 0;
+        P.forEach(q => { const y = r4(q.tasks[o][j]); if (y === x) eq++; else if (dir > 0 ? y < x : y > x) better++; });
         s += 0.25 * (1 + better + (eq - 1) / 2); });
       e._s += s; e._n++; });
   });

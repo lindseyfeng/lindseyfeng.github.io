@@ -5,34 +5,34 @@
   "model": "gpt-4.1-mini",
   "forecast": {
     "hourly_usd_per_mwh": [
-      20.31,
-      20.42,
-      21.86,
-      24.09,
+      29.24,
+      28.07,
+      27.19,
       26.69,
-      26.86,
-      26.45,
+      27.28,
+      26.28,
+      26.64,
       17.55,
-      12.04,
-      9.16,
-      4.88,
-      3.71,
-      2.78,
-      4.1,
-      7.17,
-      19.43,
-      30.59,
-      28.16,
-      31.24,
-      31.84,
-      32.79,
-      35.16,
-      36.08,
-      33.61
+      9.4,
+      5.27,
+      2.81,
+      0.36,
+      -0.64,
+      -0.97,
+      0.11,
+      14.5,
+      22.36,
+      22.26,
+      22.4,
+      21.12,
+      20.84,
+      20.48,
+      20.55,
+      19.12
     ],
-    "daily_avg_usd_per_mwh": 21.12,
-    "peak_avg_usd_per_mwh": 30.92,
-    "offpeak_avg_usd_per_mwh": 23.03
+    "daily_avg_usd_per_mwh": 17.04,
+    "peak_avg_usd_per_mwh": 21.8,
+    "offpeak_avg_usd_per_mwh": 26.12
   },
   "actuals_today": {
     "date": "2026-12-19",
@@ -93,6 +93,6 @@
       18.34
     ]
   },
-  "reasoning": "The anchor_z value is -0.34 indicating a slightly below-average anchor price, placing the regime in NORMAL context. The formula default weights are wA=0.692, wB=0.209, wC=0.099, which I used without deviation. The persistence error track record over recent days shows the anchor tracked actuals well with errors within \u00b13 $/MWh, so no adjustment was made.",
+  "reasoning": "Given anchor_z = -1.80 indicating a CRASH regime context, the formula defaults weight stage1_anchor at 0.432, spike_reverted at 0.468, and dow_mean at 0.100 with a max stage1_anchor weight allowed of 0.524. Recent error track record shows persistence bias signal tracked well with no consistent overshoot or undershoot pattern, so no adjustment was made. Formula defaults were used exactly.",
   "confidence": 3
 }

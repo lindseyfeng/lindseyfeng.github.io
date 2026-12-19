@@ -95,6 +95,9 @@ tr.sel td:first-child { box-shadow: inset 3px 0 var(--accent); }
 .spikestats dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; margin: 0; font: 13px var(--data); font-variant-numeric: tabular-nums; }
 .spikestats dt { color: var(--muted); }
 .spikestats dd { margin: 0; text-align: right; }
+.howto ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 10px; max-width: 80ch; }
+.howto pre { font: 13px/1.5 var(--data); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; margin: 6px 0 0; overflow-x: auto; }
+.howto a { color: var(--accent); }
 footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; }
 code { font: 13px var(--data); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -144,6 +147,28 @@ code { font: 13px var(--data); }
   </div>
   <div class="status" id="runStatus"></div>
   <div class="panel tbl"><table id="board"></table></div>
+</section>
+
+<section aria-labelledby="h-howto" class="howto">
+  <h2 id="h-howto">Score your own model</h2>
+  <div class="panel">
+  <ol>
+    <li>Get the code: <a href="https://github.com/lindseyfeng/enre-lmp-challenge">github.com/lindseyfeng/enre-lmp-challenge</a> (private: ask Xinyu for access). The <code>main</code> branch has every baseline and the evaluation code.
+      Copy the organizers' <code>train.csv</code> from the team Google Drive folder into <code>data/</code>.
+      <pre>git clone https://github.com/lindseyfeng/enre-lmp-challenge.git
+cd enre-lmp-challenge
+cp ~/Downloads/train.csv data/</pre></li>
+    <li>Copy <code>examples/naive_model.py</code> and write your own <code>predict(train, test)</code>. It receives exactly what the organizers send each Tuesday:
+      <code>train</code> is train.csv through Tuesday 23:00, and <code>test</code> is the 48 hours of Wednesday and Thursday with load and solar but <b>no lmp and no fuel_price</b>.
+      It returns 48 rows with <code>point forecast</code>, <code>lower bound</code> and <code>upper bound</code> (90% interval), the columns of <code>sample_submission.csv</code>.</li>
+    <li>Run it. The first run creates <code>.venv</code> and installs the requirements.
+      <pre>./eval.sh models/my_model.py --name LEAR-v2</pre>
+      It calls <code>predict</code> on the 26 Tuesday tasks shown on this page, checks the output, ranks your model against the baselines with the scoring described above, and prints the leaderboard.
+      The results go to <code>reports/eval/LEAR-v2/</code>: <code>forecasts.csv</code>, <code>per_task.csv</code> and <code>leaderboard.md</code>.</li>
+    <li>Share it: load <code>reports/eval/LEAR-v2/forecasts.csv</code> here with <em>Load a CSV&hellip;</em> and press <em>Save this run</em>. The page gives the same scores as the script. You can also commit the folder.</li>
+  </ol>
+  <p class="note" style="margin-top:12px">Other uses: <code>./eval.sh</code> scores the baselines alone, <code>./eval.sh my_forecasts.csv</code> scores a CSV you built yourself (columns <code>origin, lead, hour, &lt;model&gt;, &lt;model&gt;_lo, &lt;model&gt;_hi</code>), <code>--no-baselines</code> leaves the baselines out of the ranking, and <code>--jobs 1</code> runs the tasks one at a time for debugging. The rules and the assumptions not yet confirmed with the organizers are in the repo README.</p>
+  </div>
 </section>
 
 <section aria-labelledby="h-dot">

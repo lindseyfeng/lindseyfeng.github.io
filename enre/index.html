@@ -9,114 +9,21 @@
 <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700|Radley:400,400italic&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<style>
-/* Layout: one reading column, summary (KPIs, leaderboard) before detail (charts, spike tables). */
-:root {
-  --bg: #fbfbf9; --panel: #ffffff; --fg: #222; --muted: #777; --rule: #e6e4de;
-  --accent: #1f5f8b;          /* primary model */
-  --naive: #b0aca3;           /* reference */
-  --hot: #c2410c;             /* high-price extremes */
-  --cold: #2563eb;            /* low / negative-price extremes */
-  --good: #15803d; --warn: #b45309;
-  --display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-  --body: 'Radley', Georgia, serif;
-  --data: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #15171a; --panel: #1c1f23; --fg: #e8e6e1; --muted: #9a978f; --rule: #2e3237;
-          --accent: #6cb4e4; --naive: #6f6b64; --hot: #f97316; --cold: #60a5fa; --good: #4ade80; --warn: #fbbf24;
-          color-scheme: dark; }
-}
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body); }
-.wrap { max-width: 1100px; margin: 0 auto; padding-block: 32px 64px;
-        padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-        display: flex; flex-direction: column; gap: 28px; }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; text-wrap: balance; }
-h1 { font-size: 26px; letter-spacing: .5px; }
-h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
-.lede { color: var(--muted); max-width: 70ch; margin: 6px 0 0; }
-.lede a { color: var(--accent); }
-section { display: flex; flex-direction: column; gap: 12px; }
-.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; min-width: 0; }
-
-/* Controls */
-.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; }
-.ctl { display: flex; flex-direction: column; gap: 4px; font: 12px var(--display); color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
-select, input[type=number], input[type=text] { font: 14px var(--data); padding: 5px 8px; border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); color: var(--fg); }
-input[type=number] { width: 80px; }
-.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
-.seg button { font: 13px var(--display); padding: 6px 12px; border: 0; background: var(--panel); color: var(--fg); cursor: pointer; }
-.seg button + button { border-left: 1px solid var(--rule); }
-.seg button[aria-pressed=true] { background: var(--accent); color: var(--panel); }
-.file { font: 13px var(--display); padding: 7px 14px; border: 1px dashed var(--accent); border-radius: 4px; color: var(--accent); cursor: pointer; }
-.file input { display: none; }
-button:focus-visible, select:focus-visible, input:focus-visible, .file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-.status { font: 13px var(--data); color: var(--muted); }
-.status.err { color: var(--hot); }
-.btn { font: 13px var(--display); padding: 7px 14px; border: 0; border-radius: 4px; background: var(--accent); color: var(--panel); cursor: pointer; }
-.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--rule); padding: 3px 10px; }
-.btn:disabled { opacity: .5; cursor: default; }
-.savebar { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; }
-.savebar input[type=text] { width: 100%; min-width: 180px; }
-.spikegrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-.spikegrid .panel h3 { font-size: 13px; margin-bottom: 6px; }
-.spikegrid .chart { height: 200px; }
-tbody tr.click { cursor: pointer; }
-.drop { outline: 2px dashed var(--accent); outline-offset: 6px; }
-
-/* KPIs */
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-.kpi { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
-.kpi .lab { font: 11px var(--display); text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
-.kpi .val { font: 700 24px var(--data); font-variant-numeric: tabular-nums; }
-.kpi .vs { font: 12px var(--data); color: var(--muted); }
-.vs .up { color: var(--good); } .vs .down { color: var(--hot); }
-
-/* Tables */
-.tbl { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font: 13px var(--data); font-variant-numeric: tabular-nums; }
-th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
-th { font: 11px var(--display); text-transform: uppercase; letter-spacing: .8px; color: var(--muted); }
-th:first-child, td:first-child { text-align: left; }
-td.best { font-weight: 700; color: var(--accent); }
-tr.sel td:first-child { box-shadow: inset 3px 0 var(--accent); }
-.pill { display: inline-block; padding: 1px 7px; border-radius: 10px; font: 11px var(--display); }
-.pill.hit { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); }
-.pill.miss { background: color-mix(in srgb, var(--hot) 18%, transparent); color: var(--hot); }
-
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
-.chart { position: relative; height: 300px; }
-.chart.tall { height: 340px; }
-.note { font-size: 14px; color: var(--muted); margin: 0; max-width: 75ch; }
-.spikestats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.spikestats .panel h3 { font-size: 13px; margin-bottom: 8px; }
-.spikestats dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; margin: 0; font: 13px var(--data); font-variant-numeric: tabular-nums; }
-.spikestats dt { color: var(--muted); }
-.spikestats dd { margin: 0; text-align: right; }
-.howto ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 10px; max-width: 80ch; }
-.howto pre { font: 13px/1.5 var(--data); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; margin: 6px 0 0; overflow-x: auto; }
-.howto a { color: var(--accent); }
-.tabs { display: flex; gap: 4px; margin: 14px 0 4px; border-bottom: 1px solid var(--rule); }
-.tabs a { font: 13px var(--display); padding: 8px 14px; color: var(--muted); text-decoration: none; border: 1px solid transparent; border-bottom: 0; border-radius: 4px 4px 0 0; }
-.tabs a[aria-current=page] { color: var(--accent); border-color: var(--rule); background: var(--panel); margin-bottom: -1px; }
-footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; }
-code { font: 13px var(--data); }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap" id="app">
 
 <header>
   <h1>ENRE LMP Backtest</h1>
-  <nav class="tabs" aria-label="Dataset">
+  <nav class="tabs" aria-label="Pages">
     <a href="./" id="tabComp">Competition data</a>
-    <a href="./?data=zp26" id="tabReal">Real CAISO &middot; Northern California</a>
+    <a href="norcal.html" id="tabReal">Northern California (real CAISO)</a>
+    <a href="howto.html">Submit &amp; scoring</a>
   </nav>
-  <p class="lede" id="ledeComp">INFORMS ENRE 2026&ndash;27 &middot; 48 h day-ahead LMP &middot; rolling-origin backtest on the organizers' (transformed) train.csv</p>
+  <p class="lede" id="ledeComp">INFORMS ENRE 2026&ndash;27 &middot; 48 h day-ahead LMP &middot; backtest on the organizers' (transformed) train.csv, scored the way the challenge scores. To add your model, see <a href="howto.html">Submit &amp; scoring</a>.</p>
   <div id="ledeReal" hidden>
+  <p class="lede"><a href="norcal.html">&larr; all 19 Northern California prices</a></p>
   <label class="ctl" style="margin:10px 0 6px">Price node <select id="nodePick"></select></label>
   <p class="lede">Real CAISO day-ahead LMP at <b id="nodeName"></b> (<code id="nodeId"></code>), $/MWh. The other columns are built from public CAISO OASIS data the same way for every node:
   PG&amp;E-area and CAISO load forecasts, NP15 and total solar forecasts, PG&amp;E gas price. Same calendar as the challenge data, 2024-01-21 to 2026-01-20 (found by matching its fuel price to PG&amp;E gas, r = 0.993), same 26 Tuesday tasks, same scoring.
@@ -150,10 +57,7 @@ code { font: 13px var(--data); }
 
 <section aria-labelledby="h-board">
   <h2 id="h-board">Leaderboard · challenge scoring, Tuesday tasks in the last 182 days</h2>
-  <p class="note">Scored the way the organizers score a submission. A <b>task</b> is a Tuesday origin (train.csv ends Tuesday 23:00) with Wednesday and Thursday as the 48 target hours, as in <code>sample_submission.csv</code>; the last 182 days hold 26 of them.
-  Each task gets its own MAE, RMSE, extreme-hour F1 and Winkler (&alpha; = 0.1) over its 48 hours. Extreme means above the 95th or below the 5th percentile of the 168 prices before the task; the forecast is labeled with the same thresholds, and a task with no extreme hours and none flagged scores F1 = 0.
-  On each task every row of this table is ranked on each metric, rounded to 4 decimals (1 = best, ties averaged). <b>Score</b> = 0.25 &times; the sum of the four ranks, averaged over tasks; lower is better. The metric columns are means over tasks.
-  Ranks depend on who is on the board, so compare scores within one view. Rows without a 90% interval are not ranked. Same code in Python: <code>scripts/official_eval.py</code>.</p>
+  <p class="note">Each Tuesday task is scored on its 48 hours, every entry is ranked on MAE, RMSE, extreme-hour F1 and Winkler, and score = 0.25 &times; the sum of the ranks, averaged over tasks (lower is better). Ranks depend on who is on the board. Full rules: <a href="howto.html#h-rules" style="color:var(--accent)">Submit &amp; scoring</a>.</p>
   <div class="panel savebar" id="saveBar" hidden>
     <label class="ctl">Run name <input type="text" id="runName" maxlength="80" placeholder="e.g. LEAR + QRA v2"></label>
     <label class="ctl" style="flex:1">Note <input type="text" id="runNote" maxlength="500" placeholder="optional"></label>
@@ -161,29 +65,6 @@ code { font: 13px var(--data); }
   </div>
   <div class="status" id="runStatus"></div>
   <div class="panel tbl"><table id="board"></table></div>
-</section>
-
-<section aria-labelledby="h-howto" class="howto">
-  <h2 id="h-howto">Score your own model</h2>
-  <div class="panel">
-  <ol>
-    <li>Get the code: <a href="https://github.com/lindseyfeng/enre-lmp-challenge">github.com/lindseyfeng/enre-lmp-challenge</a> (private: ask Xinyu for access). The <code>main</code> branch has every baseline and the evaluation code.
-      Copy the organizers' <code>train.csv</code> from the team Google Drive folder into <code>data/</code>.
-      <pre>git clone https://github.com/lindseyfeng/enre-lmp-challenge.git
-cd enre-lmp-challenge
-cp ~/Downloads/train.csv data/</pre></li>
-    <li>Copy <code>examples/naive_model.py</code> and write your own <code>predict(train, test)</code>. It receives exactly what the organizers send each Tuesday:
-      <code>train</code> is train.csv through Tuesday 23:00, and <code>test</code> is the 48 hours of Wednesday and Thursday with load and solar but <b>no lmp and no fuel_price</b>.
-      It returns 48 rows with <code>point forecast</code>, <code>lower bound</code> and <code>upper bound</code> (90% interval), the columns of <code>sample_submission.csv</code>.</li>
-    <li>Run it. The first run creates <code>.venv</code> and installs the requirements.
-      <pre class="evalcmd">./eval.sh models/my_model.py --name LEAR-v2</pre>
-      <span id="sjBuild" hidden>On this page the data is real CAISO data: build it once with <code>sanjose/build.sh</code> (downloads from CAISO OASIS, ~15 min), then add <code id="dsFlag">--data sanjose</code>.</span>
-      It calls <code>predict</code> on the 26 Tuesday tasks shown on this page, checks the output, ranks your model against the baselines with the scoring described above, and prints the leaderboard.
-      The results go to <code>reports/eval/LEAR-v2/</code>: <code>forecasts.csv</code>, <code>per_task.csv</code> and <code>leaderboard.md</code>.</li>
-    <li>Share it: load <code>reports/eval/LEAR-v2/forecasts.csv</code> here with <em>Load a CSV&hellip;</em> and press <em>Save this run</em>. The page gives the same scores as the script. You can also commit the folder.</li>
-  </ol>
-  <p class="note" style="margin-top:12px">Other uses: <code>./eval.sh</code> scores the baselines alone, <code>./eval.sh my_forecasts.csv</code> scores a CSV you built yourself (columns <code>origin, lead, hour, &lt;model&gt;, &lt;model&gt;_lo, &lt;model&gt;_hi</code>), <code>--no-baselines</code> leaves the baselines out of the ranking, and <code>--jobs 1</code> runs the tasks one at a time for debugging. The rules and the assumptions not yet confirmed with the organizers are in the repo README.</p>
-  </div>
 </section>
 
 <section aria-labelledby="h-dot">
@@ -243,9 +124,6 @@ if (DS !== 'competition') {
   document.getElementById('nodeName').textContent = name; document.getElementById('nodeId').textContent = id;
   document.getElementById('nodeMatch').textContent = `Spearman with the challenge price: ${r.toFixed(3)} (best of the ${Object.keys(NODES).length} Northern California prices: ZP26, 0.972).`;
 }
-if (DS !== 'competition') document.getElementById('sjBuild').hidden = false;
-if (DS !== 'competition') document.getElementById('dsFlag').textContent = `--data ${DS}`;
-if (DS !== 'competition') document.querySelectorAll('.evalcmd').forEach(e => e.textContent = e.textContent.replace('./eval.sh ', `./eval.sh --data ${DS} `));
 const runDS = r => (r.models && r.models._dataset) || 'competition';
 const modelsOf = r => Object.entries(r.models || {}).filter(([k]) => !k.startsWith('_'));
 const RESERVED = new Set(['origin','lead','target_day','hour','actual','ext_lo','ext_hi','week','weekday']);

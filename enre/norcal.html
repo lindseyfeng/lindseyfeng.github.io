@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENRE LMP Backtest · Northern California — Xinyu Feng</title>
+<meta name="description" content="The ENRE LMP baselines run on 19 real CAISO Northern California prices with the challenge's scoring, aggregated across prices.">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700|Radley:400,400italic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>ENRE LMP Backtest</h1>
+  <nav class="tabs" aria-label="Pages">
+    <a href="./">Competition data</a>
+    <a href="norcal.html" aria-current="page">Northern California (real CAISO)</a>
+    <a href="howto.html">Submit &amp; scoring</a>
+  </nav>
+  <p class="lede">The same baselines and the same 26 Tuesday tasks, run on 19 real CAISO day-ahead prices in Northern California (2024-01-21 to 2026-01-20, the calendar of the challenge data; nothing after it is used).
+  Each price is scored on its own with the challenge rules among the 8 models below; the aggregate is the mean over the 19 prices.
+  The closest match to the challenge price is the <b>ZP26 trading hub</b> (Spearman 0.972), so ZP26 is the one to look at first.
+  <b>Exploratory only:</b> the challenge does not allow outside data for the submitted model.</p>
+</header>
+
+<section aria-labelledby="h-agg">
+  <h2 id="h-agg">Aggregate over 19 prices</h2>
+  <div class="panel tbl"><table id="agg"></table></div>
+  <p class="note">Score: challenge rank score per price (lower is better), averaged over prices. Metrics: means over prices of the per-task means; MAE, RMSE and Winkler in $/MWh. "Best at": number of prices where the model has the lowest score.</p>
+</section>
+
+<section aria-labelledby="h-node">
+  <h2 id="h-node">Score by price</h2>
+  <div class="panel tbl"><table id="byNode" class="heat"></table></div>
+  <p class="note">Rows sorted by how closely the price tracks the challenge price. Bold = best on that price. Click a price for its full dashboard (leaderboard, spikes, intervals).</p>
+</section>
+
+<footer>
+  <p>Built by <code>sanjose/aggregate_norcal.py</code> in the team repo from the per-price backtests in <code>enre/real/</code>, with <code>src/official_eval.py</code>.</p>
+</footer>
+</div>
+
+<script>
+(() => {
+const NODES = [
+  ['zp26','ZP26 trading hub',0.972],['pgkn','PG&E Kern',0.972],['pgzp','PG&E ZP26 sub-LAP',0.971],['pgae','PG&E default LAP',0.963],
+  ['pgf1','PG&E Fresno',0.954],['np15','NP15 trading hub',0.945],['pgnp','PG&E North Valley',0.944],['pgst','PG&E Stockton',0.929],
+  ['pgnb','PG&E North Bay',0.927],['pgsi','PG&E Sierra',0.926],['pgeb','PG&E East Bay',0.916],['pgsf','PG&E San Francisco',0.913],
+  ['pgp2','PG&E Peninsula',0.907],['pgfg','PG&E Geysers',0.906],['pgsb','PG&E South Bay',0.895],['sanjose','San Jose B node',0.838],
+  ['pghb','PG&E Humboldt',0.817],['pgcc','PG&E Central Coast',0.725],['pgnc','PG&E North Coast',0.679]];
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+fetch('real/norcal_agg.json').then(r => r.json()).then(D => {
+  const models = Object.keys(D.zp26);
+  const best = n => models.reduce((b, m) => D[n][m].score < D[n][b].score ? m : b);
+  const A = models.map(m => ({ m, score: mean(NODES.map(([n]) => D[n][m].score)),
+    MAE: mean(NODES.map(([n]) => D[n][m].MAE)), RMSE: mean(NODES.map(([n]) => D[n][m].RMSE)),
+    F1: mean(NODES.map(([n]) => D[n][m].F1)), Winkler: mean(NODES.map(([n]) => D[n][m].Winkler)),
+    wins: NODES.filter(([n]) => best(n) === m).length })).sort((a, b) => a.score - b.score);
+  const top = k => (k === 'F1' || k === 'wins') ? Math.max(...A.map(a => a[k])) : Math.min(...A.map(a => a[k]));
+  const cols = [['score', 2], ['MAE', 2], ['RMSE', 2], ['F1', 3], ['Winkler', 1], ['wins', 0]];
+  const tops = Object.fromEntries(cols.map(([k]) => [k, top(k)]));
+  document.getElementById('agg').innerHTML =
+    '<thead><tr><th>model</th><th>score</th><th>MAE</th><th>RMSE</th><th>F1</th><th>Winkler</th><th>best at</th></tr></thead><tbody>' +
+    A.map(a => `<tr><td>${esc(a.m)}</td>` + cols.map(([k, d]) =>
+      `<td class="${a[k] === tops[k] ? 'best' : ''}">${k === 'wins' ? a[k] + ' / 19' : a[k].toFixed(d)}</td>`).join('') + '</tr>').join('') + '</tbody>';
+  const order = A.map(a => a.m);
+  document.getElementById('byNode').innerHTML =
+    '<thead><tr><th>price</th><th>match</th>' + order.map(m => `<th>${esc(m)}</th>`).join('') + '</tr></thead><tbody>' +
+    NODES.map(([n, name, r]) => { const b = best(n);
+      return `<tr><td><a href="./?data=${n}">${esc(name)}</a></td><td>${r.toFixed(3)}</td>` +
+        order.map(m => `<td class="cell${m === b ? ' best' : ''}">${D[n][m].score.toFixed(2)}</td>`).join('') + '</tr>'; }).join('') + '</tbody>';
+}).catch(e => { document.getElementById('agg').innerHTML = `<tr><td>Could not load real/norcal_agg.json: ${esc(String(e))}</td></tr>`; });
+})();
+</script>
+</body>
+</html>

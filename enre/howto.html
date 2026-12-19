@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENRE LMP Backtest · Submit &amp; scoring — Xinyu Feng</title>
+<meta name="description" content="How to score your own model on the ENRE LMP backtest and upload it to the team dashboard, and how the challenge grades a forecast.">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700|Radley:400,400italic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>ENRE LMP Backtest</h1>
+  <nav class="tabs" aria-label="Pages">
+    <a href="./">Competition data</a>
+    <a href="norcal.html">Northern California (real CAISO)</a>
+    <a href="howto.html" aria-current="page">Submit &amp; scoring</a>
+  </nav>
+  <p class="lede">How the challenge grades a forecast, how we reproduce that on our backtest, and how to put your own model on the leaderboard.</p>
+</header>
+
+<section aria-labelledby="h-rules" class="howto rules">
+  <h2 id="h-rules">How the challenge grades</h2>
+  <div class="panel">
+  <dl>
+    <dt>Task</dt><dd>Every Tuesday the organizers release train.csv through Tuesday 23:00 and a test file with the 48 hours of Wednesday and Thursday (week, weekday, hour, load and solar; no lmp, no fuel_price). We return 48 rows: <code>point forecast</code>, <code>lower bound</code>, <code>upper bound</code> of a 90% interval. Test phase Jan 12 &ndash; Feb 8 2027; report and code due Feb 15 2027.</dd>
+    <dt>MAE, RMSE</dt><dd>On the point forecast, over the task's 48 hours.</dd>
+    <dt>Extreme-hour F1</dt><dd>An hour is extreme if its price is above the 95th or below the 5th percentile of the 168 prices of the week before the task. The forecast's label uses the same two thresholds on the point forecast. F1 on the class "extreme".</dd>
+    <dt>Winkler</dt><dd>Mean over the 48 hours of (upper &minus; lower) + (2/&alpha;)&middot;(lower &minus; y) if y &lt; lower, + (2/&alpha;)&middot;(y &minus; upper) if y &gt; upper, with &alpha; = 0.1.</dd>
+    <dt>Ranking</dt><dd>On each task every team is ranked on each of the four metrics (ties share the average rank). Score = 0.25 &times; (rank MAE + rank RMSE + rank F1 + rank Winkler), averaged over tasks. Lower is better.</dd>
+    <dt>Also judged</dt><dd>Simplicity, novelty, and how well the method reflects market dynamics (report).</dd>
+  </dl>
+  </div>
+  <div class="panel">
+  <h3>How our backtest copies this</h3>
+  <p class="note">26 tasks: the Tuesday origins in the last 182 days of train.csv, each split exactly as the organizers would split it. Each model plays the role of a team and is ranked against the others task by task. The Python scorer (<code>src/official_eval.py</code>) and this site's JavaScript agree to 1e-15; metrics are rounded to 4 decimals before ranking so identical forecasts tie.</p>
+  <p class="note" style="margin-top:8px"><b>Not yet confirmed with the organizers:</b> &alpha; = 0.1; "the week before" = the 168 hours right before the test period; a task with no extreme hours and none predicted gets F1 = 0; ranks are taken per task and then averaged (not on pooled metrics).</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-howto" class="howto">
+  <h2 id="h-howto">Score your own model</h2>
+  <div class="panel">
+  <ol>
+    <li>Get the code: <a href="https://github.com/lindseyfeng/enre-lmp-challenge">github.com/lindseyfeng/enre-lmp-challenge</a> (private: ask Xinyu for access). The <code>main</code> branch has every baseline and the evaluation code.
+      Copy the organizers' <code>train.csv</code> from the team Google Drive folder into <code>data/</code>.
+      <pre>git clone https://github.com/lindseyfeng/enre-lmp-challenge.git
+cd enre-lmp-challenge
+cp ~/Downloads/train.csv data/</pre></li>
+    <li>Copy <code>examples/naive_model.py</code> and write your own <code>predict(train, test)</code>. It receives exactly what the organizers send each Tuesday:
+      <code>train</code> is train.csv through Tuesday 23:00, and <code>test</code> is the 48 hours of Wednesday and Thursday with load and solar but <b>no lmp and no fuel_price</b>.
+      It returns 48 rows with <code>point forecast</code>, <code>lower bound</code> and <code>upper bound</code>, the columns of <code>sample_submission.csv</code>. The same function makes the real weekly submission.</li>
+    <li>Run it. The first run creates <code>.venv</code> and installs the requirements.
+      <pre>./eval.sh models/my_model.py --name LEAR-v2</pre>
+      It calls <code>predict</code> on the 26 tasks, checks the output, ranks your model against the baselines and prints the leaderboard.
+      Results go to <code>reports/eval/LEAR-v2/</code>: <code>forecasts.csv</code>, <code>per_task.csv</code>, <code>leaderboard.md</code>.</li>
+    <li>Upload it: open <a href="./">Competition data</a>, press <em>Load a CSV&hellip;</em>, pick <code>reports/eval/LEAR-v2/forecasts.csv</code>, check that the leaderboard shows your model, then press <em>Save this run</em>. Saved runs show up for the whole team. The page gives the same scores as the script.</li>
+  </ol>
+  </div>
+  <div class="panel">
+  <h3>Other uses</h3>
+  <pre>./eval.sh                               # the saved baselines alone
+./eval.sh my_forecasts.csv              # a CSV you built yourself
+./eval.sh a.csv b.csv --no-baselines    # compare files only with each other
+./eval.sh my_model.py --jobs 1          # one task at a time, for debugging
+./eval.sh --data zp26 my_model.py       # real CAISO data (build once: sanjose/build.sh, ~15 min)</pre>
+  <p class="note" style="margin-top:10px">CSV format for upload: <code>origin</code>, <code>lead</code>, <code>hour</code>, <code>actual</code>, then one column per model <code>&lt;model&gt;</code> with its interval in <code>&lt;model&gt;_lo</code> and <code>&lt;model&gt;_hi</code>. The <code>forecasts.csv</code> that <code>eval.sh</code> writes already has this format, actual prices included (so keep it out of git).</p>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

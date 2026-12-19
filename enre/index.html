@@ -98,6 +98,9 @@ tr.sel td:first-child { box-shadow: inset 3px 0 var(--accent); }
 .howto ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 10px; max-width: 80ch; }
 .howto pre { font: 13px/1.5 var(--data); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; margin: 6px 0 0; overflow-x: auto; }
 .howto a { color: var(--accent); }
+.tabs { display: flex; gap: 4px; margin: 14px 0 4px; border-bottom: 1px solid var(--rule); }
+.tabs a { font: 13px var(--display); padding: 8px 14px; color: var(--muted); text-decoration: none; border: 1px solid transparent; border-bottom: 0; border-radius: 4px 4px 0 0; }
+.tabs a[aria-current=page] { color: var(--accent); border-color: var(--rule); background: var(--panel); margin-bottom: -1px; }
 footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; }
 code { font: 13px var(--data); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -108,7 +111,15 @@ code { font: 13px var(--data); }
 
 <header>
   <h1>ENRE LMP Backtest</h1>
-  <p class="lede">INFORMS ENRE 2026&ndash;27 &middot; 48 h day-ahead LMP &middot; rolling-origin backtest</p>
+  <nav class="tabs" aria-label="Dataset">
+    <a href="./" id="tabComp">Competition data</a>
+    <a href="./?data=sanjose" id="tabSJ">San Jose &middot; real CAISO</a>
+  </nav>
+  <p class="lede" id="ledeComp">INFORMS ENRE 2026&ndash;27 &middot; 48 h day-ahead LMP &middot; rolling-origin backtest on the organizers' (transformed) train.csv</p>
+  <p class="lede" id="ledeSJ" hidden>Real CAISO day-ahead LMP at San Jose B (<code>SNJOSEB_1_N001</code>), $/MWh, with the same columns built from public CAISO OASIS data:
+  PG&amp;E-area and CAISO load forecasts, NP15 and total solar forecasts, PG&amp;E gas price. Same calendar as the challenge data, 2024-01-21 to 2026-01-20 (found by matching its fuel price to PG&amp;E gas, r = 0.993), same 26 Tuesday tasks, same scoring.
+  Nothing after 2026-01-20 is used: the test weeks follow that date. Note that the challenge price matches the ZP26 hub (Spearman 0.987) better than San Jose (0.80).
+  <b>Exploratory only.</b> The challenge does not allow outside data for building or evaluating the submitted model, so this page is for understanding the market, not for choosing models.</p>
 </header>
 
 <section aria-label="Data and filters">
@@ -162,7 +173,8 @@ cp ~/Downloads/train.csv data/</pre></li>
       <code>train</code> is train.csv through Tuesday 23:00, and <code>test</code> is the 48 hours of Wednesday and Thursday with load and solar but <b>no lmp and no fuel_price</b>.
       It returns 48 rows with <code>point forecast</code>, <code>lower bound</code> and <code>upper bound</code> (90% interval), the columns of <code>sample_submission.csv</code>.</li>
     <li>Run it. The first run creates <code>.venv</code> and installs the requirements.
-      <pre>./eval.sh models/my_model.py --name LEAR-v2</pre>
+      <pre class="evalcmd">./eval.sh models/my_model.py --name LEAR-v2</pre>
+      <span id="sjBuild" hidden>On this page the data is real CAISO data: build it once with <code>sanjose/build.sh</code> (downloads from CAISO OASIS, ~15 min), then add <code>--data sanjose</code>.</span>
       It calls <code>predict</code> on the 26 Tuesday tasks shown on this page, checks the output, ranks your model against the baselines with the scoring described above, and prints the leaderboard.
       The results go to <code>reports/eval/LEAR-v2/</code>: <code>forecasts.csv</code>, <code>per_task.csv</code> and <code>leaderboard.md</code>.</li>
     <li>Share it: load <code>reports/eval/LEAR-v2/forecasts.csv</code> here with <em>Load a CSV&hellip;</em> and press <em>Save this run</em>. The page gives the same scores as the script. You can also commit the folder.</li>
@@ -202,6 +214,14 @@ cp ~/Downloads/train.csv data/</pre></li>
 
 <script>
 (() => {
+const DS = new URLSearchParams(location.search).get('data') === 'sanjose' ? 'sanjose' : 'competition';
+const BASEFILE = DS === 'sanjose' ? 'sanjose_baselines.csv' : 'baselines.csv';
+document.getElementById(DS === 'sanjose' ? 'tabSJ' : 'tabComp').setAttribute('aria-current', 'page');
+document.getElementById('ledeComp').hidden = DS === 'sanjose'; document.getElementById('ledeSJ').hidden = DS !== 'sanjose';
+if (DS === 'sanjose') document.getElementById('sjBuild').hidden = false;
+if (DS === 'sanjose') document.querySelectorAll('.evalcmd').forEach(e => e.textContent = e.textContent.replace('./eval.sh ', './eval.sh --data sanjose '));
+const runDS = r => (r.models && r.models._dataset) || 'competition';
+const modelsOf = r => Object.entries(r.models || {}).filter(([k]) => !k.startsWith('_'));
 const RESERVED = new Set(['origin','lead','target_day','hour','actual','ext_lo','ext_hi','week','weekday']);
 const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -347,9 +367,11 @@ function renderAll() {
 // ---------- general leaderboard + dot plot ----------
 function entries() {
   const out = [];
-  runs.forEach(r => Object.entries(r.models || {}).forEach(([m, v]) => { if (v && isFinite(v.mae)) out.push({ run: r.name, id: r.id, model: m, ...v }); }));
-  const dup = D.runId != null || (D.src === 'baseline' && runs.some(r => r.name === 'Baselines'));
-  if (D && !dup) Object.entries(summarize()).forEach(([m, v]) => out.push({ run: pending ? `${D.label} (unsaved)` : D.label, id: null, model: m, ...v }));
+  runs.filter(r => runDS(r) === DS).forEach(r => modelsOf(r).forEach(([m, v]) => { if (v && isFinite(v.mae)) out.push({ run: r.name, id: r.id, model: m, ...v }); }));
+  // A saved "Baselines" run already lists the baseline models: from the baseline file add only the others.
+  const savedBase = new Set(runs.filter(r => runDS(r) === DS && r.name === 'Baselines').flatMap(r => modelsOf(r).map(([m]) => m)));
+  const dup = D.runId != null;
+  if (D && !dup) Object.entries(summarize()).filter(([m]) => !(D.src === 'baseline' && savedBase.has(m))).forEach(([m, v]) => out.push({ run: pending ? `${D.label} (unsaved)` : D.label, id: null, model: m, ...v }));
   const key = e => e.score == null ? Infinity : e.score;
   return score(out).sort((a, b) => key(a) - key(b) || a.mae - b.mae);
 }
@@ -513,15 +535,16 @@ async function refreshRuns() {
   if (error) return say('Could not load saved runs: ' + error.message, true);
   runs = data; if (D) renderBoard();
   // Runs saved before the task scoring have no per-task metrics: rescore them from their CSVs.
-  for (const r of runs.filter(r => Object.values(r.models || {}).some(v => v && !v.tasks))) {
+  for (const r of runs.filter(r => modelsOf(r).some(([, v]) => v && !v.tasks))) {
     try { const res = await fetch(sb.storage.from(BUCKET).getPublicUrl(r.path).data.publicUrl); if (!res.ok) continue;
-      const P = prepare(parseCSV(await res.text())); r.models = summarize(P.rows, P.models, P.ints); } catch (e) { continue; }
+      const P = prepare(parseCSV(await res.text())); r.models = { ...summarize(P.rows, P.models, P.ints), _dataset: runDS(r) }; } catch (e) { continue; }
     if (D) renderBoard();
   }
 }
 async function openRun(id) {
   let r = runs.find(x => String(x.id) === String(id));
   if (!r) { const { data, error } = await sb.from('runs').select('*').eq('id', id).maybeSingle(); if (error || !data) return say(`Run ${id} not found.`, true); r = data; }
+  if (runDS(r) !== DS) { location.href = (runDS(r) === 'sanjose' ? './?data=sanjose' : './') + '#run=' + r.id; return; }
   say(`Opening “${r.name}”…`);
   const res = await fetch(sb.storage.from(BUCKET).getPublicUrl(r.path).data.publicUrl);
   if (!res.ok) return say(`The CSV for “${r.name}” could not be fetched.`, true);
@@ -540,7 +563,7 @@ async function saveRun() {
     const up = await sb.storage.from(BUCKET).upload(path, new Blob([pending.text], { type: 'text/csv' }), { contentType: 'text/csv', upsert: false });
     if (up.error) throw up.error;
     const { data, error } = await sb.from('runs').insert({ name, note: note || null, file_name: pending.fileName.slice(0, 200), path,
-      n_rows: D.rows.length, models: summarize() }).select().single();
+      n_rows: D.rows.length, models: { ...summarize(), _dataset: DS } }).select().single();
     if (error) throw error;
     runs.unshift(data); pending = null; $('saveBar').hidden = true; $('runNote').value = '';
     history.replaceState(null, '', '#run=' + data.id); D.label = `Saved run “${name}”`; D.runId = data.id; renderAll();
@@ -550,7 +573,7 @@ async function saveRun() {
 }
 
 function loadBaselines() {
-  return fetch('baselines.csv').then(r => { if (!r.ok) throw new Error(); return r.text(); })
+  return fetch(BASEFILE).then(r => { if (!r.ok) throw new Error(); return r.text(); })
     .then(t => load(t, 'Baseline backtest', null, null, 'baseline'))
     .catch(() => { $('status').textContent = 'The baseline file could not be loaded. Load a CSV to start.'; });
 }

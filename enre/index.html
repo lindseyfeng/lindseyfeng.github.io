@@ -113,16 +113,16 @@ code { font: 13px var(--data); }
   <h1>ENRE LMP Backtest</h1>
   <nav class="tabs" aria-label="Dataset">
     <a href="./" id="tabComp">Competition data</a>
-    <a href="./?data=sanjose" id="tabSJ">San Jose &middot; real CAISO</a>
-    <a href="./?data=np15" id="tabNP">NP15 hub &middot; real CAISO</a>
+    <a href="./?data=zp26" id="tabReal">Real CAISO &middot; Northern California</a>
   </nav>
   <p class="lede" id="ledeComp">INFORMS ENRE 2026&ndash;27 &middot; 48 h day-ahead LMP &middot; rolling-origin backtest on the organizers' (transformed) train.csv</p>
-  <p class="lede" id="ledeNP" hidden>Real CAISO day-ahead LMP at the NP15 trading hub (<code>TH_NP15_GEN-APND</code>), the Northern California hub, $/MWh. Every other column, the calendar (2024-01-21 to 2026-01-20), the 26 Tuesday tasks and the scoring are the same as on the San Jose page; only the price differs.
-  <b>Exploratory only</b>, for the same reason: the challenge does not allow outside data for building or evaluating the submitted model.</p>
-  <p class="lede" id="ledeSJ" hidden>Real CAISO day-ahead LMP at San Jose B (<code>SNJOSEB_1_N001</code>), $/MWh, with the same columns built from public CAISO OASIS data:
+  <div id="ledeReal" hidden>
+  <label class="ctl" style="margin:10px 0 6px">Price node <select id="nodePick"></select></label>
+  <p class="lede">Real CAISO day-ahead LMP at <b id="nodeName"></b> (<code id="nodeId"></code>), $/MWh. The other columns are built from public CAISO OASIS data the same way for every node:
   PG&amp;E-area and CAISO load forecasts, NP15 and total solar forecasts, PG&amp;E gas price. Same calendar as the challenge data, 2024-01-21 to 2026-01-20 (found by matching its fuel price to PG&amp;E gas, r = 0.993), same 26 Tuesday tasks, same scoring.
-  Nothing after 2026-01-20 is used: the test weeks follow that date. Note that the challenge price matches the ZP26 hub (Spearman 0.987) better than San Jose (0.80).
-  <b>Exploratory only.</b> The challenge does not allow outside data for building or evaluating the submitted model, so this page is for understanding the market, not for choosing models.</p>
+  Nothing after 2026-01-20 is used: the test weeks follow that date. <span id="nodeMatch"></span>
+  <b>Exploratory only.</b> The challenge does not allow outside data for building or evaluating the submitted model, so these pages are for understanding the market, not for choosing models.</p>
+  </div>
 </header>
 
 <section aria-label="Data and filters">
@@ -217,11 +217,32 @@ cp ~/Downloads/train.csv data/</pre></li>
 
 <script>
 (() => {
-const DATASETS = { competition: ['tabComp', 'ledeComp', 'baselines.csv'], sanjose: ['tabSJ', 'ledeSJ', 'sanjose_baselines.csv'], np15: ['tabNP', 'ledeNP', 'np15_baselines.csv'] };
-const DS = DATASETS[new URLSearchParams(location.search).get('data')] ? new URLSearchParams(location.search).get('data') : 'competition';
-const BASEFILE = DATASETS[DS][2];
-document.getElementById(DATASETS[DS][0]).setAttribute('aria-current', 'page');
-Object.values(DATASETS).forEach(([, lede]) => { document.getElementById(lede).hidden = lede !== DATASETS[DS][1]; });
+// Real-data nodes: tag -> [CAISO id, name, Spearman with the challenge lmp over 2024-01-21..2026-01-20], best match first.
+const NODES = {
+  zp26: ['TH_ZP26_GEN-APND', 'ZP26 trading hub (Path 26, central)', 0.9723], pgkn: ['SLAP_PGKN-APND', 'PG&E Kern sub-LAP', 0.9722],
+  pgzp: ['SLAP_PGZP-APND', 'PG&E ZP26 sub-LAP', 0.9708], pgae: ['DLAP_PGAE-APND', 'PG&E default LAP (whole PG&E area)', 0.9630],
+  pgf1: ['SLAP_PGF1-APND', 'PG&E Fresno sub-LAP', 0.9544], np15: ['TH_NP15_GEN-APND', 'NP15 trading hub (Northern California)', 0.9448],
+  pgnp: ['SLAP_PGNP-APND', 'PG&E North Valley sub-LAP', 0.9442], pgst: ['SLAP_PGST-APND', 'PG&E Stockton sub-LAP', 0.9293],
+  pgnb: ['SLAP_PGNB-APND', 'PG&E North Bay sub-LAP', 0.9270], pgsi: ['SLAP_PGSI-APND', 'PG&E Sierra sub-LAP', 0.9263],
+  pgeb: ['SLAP_PGEB-APND', 'PG&E East Bay sub-LAP', 0.9162], pgsf: ['SLAP_PGSF-APND', 'PG&E San Francisco sub-LAP', 0.9128],
+  pgp2: ['SLAP_PGP2-APND', 'PG&E Peninsula sub-LAP', 0.9067], pgfg: ['SLAP_PGFG-APND', 'PG&E Geysers sub-LAP', 0.9059],
+  pgsb: ['SLAP_PGSB-APND', 'PG&E South Bay sub-LAP', 0.8954], sanjose: ['SNJOSEB_1_N001', 'San Jose B node', 0.8383],
+  pghb: ['SLAP_PGHB-APND', 'PG&E Humboldt sub-LAP', 0.8168], pgcc: ['SLAP_PGCC-APND', 'PG&E Central Coast sub-LAP', 0.7248],
+  pgnc: ['SLAP_PGNC-APND', 'PG&E North Coast sub-LAP', 0.6785],
+};
+const qd = new URLSearchParams(location.search).get('data');
+const DS = NODES[qd] ? qd : 'competition';
+const BASEFILE = DS === 'competition' ? 'baselines.csv' : `real/${DS}.csv`;
+document.getElementById(DS === 'competition' ? 'tabComp' : 'tabReal').setAttribute('aria-current', 'page');
+document.getElementById('ledeComp').hidden = DS !== 'competition'; document.getElementById('ledeReal').hidden = DS === 'competition';
+if (DS !== 'competition') {
+  const pick = document.getElementById('nodePick');
+  Object.entries(NODES).forEach(([t, [id, name, r]]) => { const o = document.createElement('option'); o.value = t; o.textContent = `${name} · match ${r.toFixed(3)}`; pick.appendChild(o); });
+  pick.value = DS; pick.addEventListener('change', () => { location.href = './?data=' + pick.value; });
+  const [id, name, r] = NODES[DS];
+  document.getElementById('nodeName').textContent = name; document.getElementById('nodeId').textContent = id;
+  document.getElementById('nodeMatch').textContent = `Spearman with the challenge price: ${r.toFixed(3)} (best of the ${Object.keys(NODES).length} Northern California prices: ZP26, 0.972).`;
+}
 if (DS !== 'competition') document.getElementById('sjBuild').hidden = false;
 if (DS !== 'competition') document.getElementById('dsFlag').textContent = `--data ${DS}`;
 if (DS !== 'competition') document.querySelectorAll('.evalcmd').forEach(e => e.textContent = e.textContent.replace('./eval.sh ', `./eval.sh --data ${DS} `));

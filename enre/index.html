@@ -49,6 +49,7 @@
       </div>
     </div>
     <label class="ctl">Last N forecast days <input type="number" id="ndays" min="7" max="1000" value="182"></label>
+    <label class="ctl" title="Extreme-hour F1 is off for now: the score uses MAE, RMSE and Winkler, 1/3 each">Extreme-hour F1 <span><input type="checkbox" id="useF1"> in score</span></label>
     <label class="ctl">Focus model <select id="model"></select></label>
     <label class="ctl">Reference <select id="ref"></select></label>
   </div>
@@ -56,8 +57,8 @@
 </section>
 
 <section aria-labelledby="h-board">
-  <h2 id="h-board">Leaderboard · challenge scoring, Tuesday tasks in the last 182 days</h2>
-  <p class="note">Each Tuesday task is scored on its 48 hours, every entry is ranked on MAE, RMSE, extreme-hour F1 and Winkler, and score = 0.25 &times; the sum of the ranks, averaged over tasks (lower is better). Ranks depend on who is on the board. Full rules: <a href="howto.html#h-rules" style="color:var(--accent)">Submit &amp; scoring</a>.</p>
+  <h2 id="h-board">Leaderboard · Tuesday tasks in the last 182 days</h2>
+  <p class="note">Each Tuesday task is scored on its 48 hours and every entry is ranked on MAE, RMSE and Winkler; score = the mean of the ranks (1/3 each), averaged over tasks (lower is better). <b>Extreme-hour F1 is off for now</b>; tick the box above to add it back (then 1/4 each, as the challenge scores). Ranks depend on who is on the board. Full rules: <a href="howto.html#h-rules" style="color:var(--accent)">Submit &amp; scoring</a>.</p>
   <div class="panel savebar" id="saveBar" hidden>
     <label class="ctl">Run name <input type="text" id="runName" maxlength="80" placeholder="e.g. LEAR + QRA v2"></label>
     <label class="ctl" style="flex:1">Note <input type="text" id="runNote" maxlength="500" placeholder="optional"></label>
@@ -135,7 +136,7 @@ const fmt = (x, d = 3) => (x == null || !isFinite(x)) ? '—' : x.toFixed(d);
 const dayLabel = d => `W${Math.floor(d / 7) + 1} ${DOW[((d % 7) + 7) % 7]} · day ${d}`;
 
 let D = null;          // parsed dataset
-const st = { orig: 'task', lead: 'both', ndays: 182, model: null, ref: null, day: null };
+const st = { f1: false, orig: 'task', lead: 'both', ndays: 182, model: null, ref: null, day: null };
 const charts = {};
 
 // ---------- parsing ----------
@@ -233,8 +234,9 @@ function summarize(rows = D.rows, models = D.models, ints = D.ints) {
   return out;
 }
 const r4 = x => Math.round(x * 1e4) / 1e4;  // rank on 4 decimals, like official_eval.py: float noise cannot break a tie
-function score(E) {                              // per task: average ranks on 4 metrics, 25% each; mean over tasks
-  const K = [[0, 1], [1, 1], [2, -1], [3, 1]];
+function score(E) {                              // per task: average ranks on the metrics in use, equal weights; mean over tasks
+  const K = st.f1 ? [[0, 1], [1, 1], [2, -1], [3, 1]] : [[0, 1], [1, 1], [3, 1]];   // F1 off by default
+  const W = 1 / K.length;
   const ok = e => e.tasks && e.winkler != null;
   E.forEach(e => { e.score = null; e.nt = e.tasks ? Object.keys(e.tasks).length : 0; e._s = 0; e._n = 0; });
   const origins = new Set(); E.filter(ok).forEach(e => Object.keys(e.tasks).forEach(o => origins.add(o)));
@@ -243,7 +245,7 @@ function score(E) {                              // per task: average ranks on 4
     P.forEach(e => { let s = 0;
       K.forEach(([j, dir]) => { const x = r4(e.tasks[o][j]); let better = 0, eq = 0;
         P.forEach(q => { const y = r4(q.tasks[o][j]); if (y === x) eq++; else if (dir > 0 ? y < x : y > x) better++; });
-        s += 0.25 * (1 + better + (eq - 1) / 2); });
+        s += W * (1 + better + (eq - 1) / 2); });
       e._s += s; e._n++; });
   });
   E.forEach(e => { if (e._n) e.score = e._s / e._n; });
@@ -281,7 +283,7 @@ function entries() {
 }
 function renderBoard() {
   const E = entries();
-  const cols = [['Score', 'score', 1], ['MAE', 'mae', 1], ['RMSE', 'rmse', 1], ['F1 ext.', 'f1', -1], ['Winkler', 'winkler', 1], ['Coverage', 'cov', 0], ['Tasks', 'nt', 0]];
+  const cols = [['Score', 'score', 1], ['MAE', 'mae', 1], ['RMSE', 'rmse', 1], ['Extreme-hour F1', 'f1', -1], ['Winkler', 'winkler', 1], ['Coverage', 'cov', 0], ['Tasks', 'nt', 0]].filter(c => st.f1 || c[1] !== 'f1');
   const best = cols.map(([, k, dir]) => { const v = E.map(e => e[k]).filter(x => x != null && isFinite(x)); return !dir || !v.length ? null : dir > 0 ? Math.min(...v) : Math.max(...v); });
   const t = $('board'); t.innerHTML = '';
   const hr = t.createTHead().insertRow(); ['#', 'Model', 'Run', ...cols.map(c => c[0])].forEach(h => { const th = document.createElement('th'); th.textContent = h; hr.appendChild(th); });
@@ -421,6 +423,7 @@ $('leadSeg').addEventListener('click', e => { const b = e.target.closest('button
 $('origSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
   st.orig = b.dataset.orig; $('origSeg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (D) renderAll(); });
 $('ndays').addEventListener('change', e => { st.ndays = Math.max(7, +e.target.value || 182); if (D) renderAll(); });
+$('useF1').addEventListener('change', e => { st.f1 = e.target.checked; if (D) renderBoard(); });
 $('model').addEventListener('change', e => { st.model = e.target.value; renderAll(); });
 $('ref').addEventListener('change', e => { st.ref = e.target.value; renderAll(); });
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { chartDefaults(); if (D) renderAll(); });

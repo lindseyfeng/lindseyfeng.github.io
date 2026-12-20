@@ -27,7 +27,7 @@
 <section aria-labelledby="h-agg">
   <h2 id="h-agg">Aggregate over 19 prices</h2>
   <div class="panel tbl"><table id="agg"></table></div>
-  <p class="note">Score: challenge rank score per price (lower is better), averaged over prices. Metrics: means over prices of the per-task means; MAE, RMSE and Winkler in $/MWh. "Best at": number of prices where the model has the lowest score.</p>
+  <p class="note">Score: mean of the MAE, RMSE and Winkler ranks per task (1/3 each; extreme-hour F1 is off for now), per price, averaged over prices; lower is better. Metrics: means over prices of the per-task means; MAE, RMSE and Winkler in $/MWh. "Best at": number of prices where the model has the lowest score.</p>
 </section>
 
 <section aria-labelledby="h-node">
@@ -59,10 +59,10 @@ fetch('real/norcal_agg.json').then(r => r.json()).then(D => {
     F1: mean(NODES.map(([n]) => D[n][m].F1)), Winkler: mean(NODES.map(([n]) => D[n][m].Winkler)),
     wins: NODES.filter(([n]) => best(n) === m).length })).sort((a, b) => a.score - b.score);
   const top = k => (k === 'F1' || k === 'wins') ? Math.max(...A.map(a => a[k])) : Math.min(...A.map(a => a[k]));
-  const cols = [['score', 2], ['MAE', 2], ['RMSE', 2], ['F1', 3], ['Winkler', 1], ['wins', 0]];
+  const cols = [['score', 2], ['MAE', 2], ['RMSE', 2], ['Winkler', 1], ['wins', 0]];
   const tops = Object.fromEntries(cols.map(([k]) => [k, top(k)]));
   document.getElementById('agg').innerHTML =
-    '<thead><tr><th>model</th><th>score</th><th>MAE</th><th>RMSE</th><th>F1</th><th>Winkler</th><th>best at</th></tr></thead><tbody>' +
+    '<thead><tr><th>model</th><th>score</th><th>MAE</th><th>RMSE</th><th>Winkler</th><th>best at</th></tr></thead><tbody>' +
     A.map(a => `<tr><td>${esc(a.m)}</td>` + cols.map(([k, d]) =>
       `<td class="${a[k] === tops[k] ? 'best' : ''}">${k === 'wins' ? a[k] + ' / 19' : a[k].toFixed(d)}</td>`).join('') + '</tr>').join('') + '</tbody>';
   const order = A.map(a => a.m);

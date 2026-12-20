@@ -35,7 +35,8 @@
   </div>
   <div class="panel">
   <h3>How our backtest copies this</h3>
-  <p class="note">26 tasks: the Tuesday origins in the last 182 days of train.csv, each split exactly as the organizers would split it. Each model plays the role of a team and is ranked against the others task by task. The Python scorer (<code>src/official_eval.py</code>) and this site's JavaScript agree to 1e-15; metrics are rounded to 4 decimals before ranking so identical forecasts tie.</p>
+  <p class="note"><b>Extreme-hour F1 is off on our leaderboards for now:</b> the score there is the mean of the MAE, RMSE and Winkler ranks (1/3 each). The challenge still uses all four; tick <em>Extreme-hour F1</em> on the competition page to score that way. <code>./eval.sh</code> still prints the four-metric score.</p>
+  <p class="note" style="margin-top:8px">26 tasks: the Tuesday origins in the last 182 days of train.csv, each split exactly as the organizers would split it. Each model plays the role of a team and is ranked against the others task by task. The Python scorer (<code>src/official_eval.py</code>) and this site's JavaScript agree to 1e-15; metrics are rounded to 4 decimals before ranking so identical forecasts tie.</p>
   <p class="note" style="margin-top:8px"><b>Not yet confirmed with the organizers:</b> &alpha; = 0.1; "the week before" = the 168 hours right before the test period; a task with no extreme hours and none predicted gets F1 = 0; ranks are taken per task and then averaged (not on pooled metrics).</p>
   </div>
 </section>

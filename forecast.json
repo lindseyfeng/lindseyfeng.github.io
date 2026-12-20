@@ -11,27 +11,27 @@
       32.52,
       33.5,
       30.0,
-      27.71,
-      18.59,
-      9.77,
-      5.29,
-      3.13,
-      2.42,
-      1.62,
-      0.66,
-      0.63,
-      18.29,
-      30.38,
-      28.58,
+      27.68,
+      18.58,
+      9.75,
+      5.26,
+      5.03,
+      2.93,
+      2.6,
+      1.31,
+      1.28,
+      18.26,
+      29.04,
+      28.34,
       31.17,
       30.35,
       29.22,
-      28.08,
-      23.59,
-      20.01
+      28.07,
+      23.57,
+      19.97
     ],
-    "daily_avg_usd_per_mwh": 21.05,
-    "peak_avg_usd_per_mwh": 29.94,
+    "daily_avg_usd_per_mwh": 21.18,
+    "peak_avg_usd_per_mwh": 29.62,
     "offpeak_avg_usd_per_mwh": 30.26
   },
   "actuals_today": {
@@ -93,6 +93,6 @@
       21.14
     ]
   },
-  "reasoning": "The anchor_z is -0.66, indicating a slightly below-average anchor in regime NORMAL. Formula defaults computed weights as wA=0.589, wB=0.313, wC=0.099. Recent 3-day persistence errors showed good tracking within \u00b13 USD/MWh, so no adjustment to weights was justified. Therefore, formula defaults were applied exactly.",
+  "reasoning": "Anchor_z is -0.63 indicating the Stage-1 anchor is slightly below the 7-day mean in a NORMAL regime context. The formula defaults are wA=0.599, wB=0.303, wC=0.099 with max wA=0.699. Recent error track shows the persistence bias is small and the Stage-1 anchor tracked actuals well over the last 3 days, so no deviation from the formula defaults was made.",
   "confidence": 3
 }

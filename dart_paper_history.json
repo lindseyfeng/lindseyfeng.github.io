@@ -189039,7 +189039,7 @@
     "ev": -3.1,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -0.593
+    "position_mw": -0.582
    },
    {
     "hour": 2,
@@ -189050,7 +189050,7 @@
     "ev": -3.29,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -0.495
+    "position_mw": -0.486
    },
    {
     "hour": 3,
@@ -189061,7 +189061,7 @@
     "ev": -2.56,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -0.672
+    "position_mw": -0.66
    },
    {
     "hour": 4,
@@ -189072,7 +189072,7 @@
     "ev": -2.81,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -0.712
+    "position_mw": -0.699
    },
    {
     "hour": 5,
@@ -189083,7 +189083,7 @@
     "ev": -3.33,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -0.641
+    "position_mw": -0.629
    },
    {
     "hour": 6,
@@ -189094,7 +189094,7 @@
     "ev": -4.56,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -1.387
+    "position_mw": -1.361
    },
    {
     "hour": 7,
@@ -189105,7 +189105,7 @@
     "ev": -3.57,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -1.86
+    "position_mw": -1.825
    },
    {
     "hour": 8,
@@ -189116,7 +189116,7 @@
     "ev": -2.67,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -1.351
+    "position_mw": -1.325
    },
    {
     "hour": 9,
@@ -189127,7 +189127,7 @@
     "ev": -1.88,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -0.462
+    "position_mw": -0.453
    },
    {
     "hour": 10,
@@ -189138,7 +189138,7 @@
     "ev": -0.99,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -0.509
+    "position_mw": -0.5
    },
    {
     "hour": 11,
@@ -189149,7 +189149,7 @@
     "ev": 0.03,
     "corroborated_long": true,
     "spike_gate": false,
-    "position_mw": 0.737
+    "position_mw": 0.723
    },
    {
     "hour": 12,
@@ -189160,7 +189160,7 @@
     "ev": 0.66,
     "corroborated_long": true,
     "spike_gate": false,
-    "position_mw": 1.015
+    "position_mw": 0.996
    },
    {
     "hour": 13,
@@ -189171,7 +189171,7 @@
     "ev": 1.37,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -1.456
+    "position_mw": -1.429
    },
    {
     "hour": 14,
@@ -189182,7 +189182,7 @@
     "ev": 1.0,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -1.433
+    "position_mw": -1.407
    },
    {
     "hour": 15,
@@ -189193,7 +189193,7 @@
     "ev": 0.61,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -1.923
+    "position_mw": -1.887
    },
    {
     "hour": 16,
@@ -189204,7 +189204,7 @@
     "ev": -1.95,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -1.506
+    "position_mw": -1.478
    },
    {
     "hour": 17,
@@ -189215,7 +189215,7 @@
     "ev": 1.75,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -1.194
+    "position_mw": -1.172
    },
    {
     "hour": 18,
@@ -189226,100 +189226,100 @@
     "ev": 0.5,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -1.016
+    "position_mw": -0.997
    },
    {
     "hour": 19,
     "llm_dir": -1,
-    "llm_conf": 0.55,
+    "llm_conf": 0.6,
     "lr_dir": -1,
     "ts_dir": -1,
     "ev": 0.72,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -1.142
+    "position_mw": -1.223
    },
    {
     "hour": 20,
     "llm_dir": -1,
-    "llm_conf": 0.55,
+    "llm_conf": 0.6,
     "lr_dir": -1,
     "ts_dir": -1,
     "ev": -0.69,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -0.936
+    "position_mw": -1.002
    },
    {
     "hour": 21,
     "llm_dir": -1,
-    "llm_conf": 0.55,
+    "llm_conf": 0.6,
     "lr_dir": -1,
     "ts_dir": -1,
     "ev": 0.65,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -0.999
+    "position_mw": -1.07
    },
    {
     "hour": 22,
     "llm_dir": -1,
-    "llm_conf": 0.55,
+    "llm_conf": 0.6,
     "lr_dir": -1,
     "ts_dir": -1,
     "ev": 3.47,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -0.854
+    "position_mw": -0.915
    },
    {
     "hour": 23,
     "llm_dir": -1,
-    "llm_conf": 0.55,
+    "llm_conf": 0.6,
     "lr_dir": -1,
     "ts_dir": -1,
     "ev": -0.39,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -0.659
+    "position_mw": -0.705
    },
    {
     "hour": 24,
     "llm_dir": -1,
-    "llm_conf": 0.55,
+    "llm_conf": 0.6,
     "lr_dir": -1,
     "ts_dir": -1,
     "ev": -3.52,
     "corroborated_long": false,
     "spike_gate": false,
-    "position_mw": -0.446
+    "position_mw": -0.478
    }
   ],
   "paper_mw": [
-   -0.593,
-   -0.495,
-   -0.672,
-   -0.712,
-   -0.641,
-   -1.387,
-   -1.86,
-   -1.351,
-   -0.462,
-   -0.509,
-   0.737,
-   1.015,
-   -1.456,
-   -1.433,
-   -1.923,
-   -1.506,
-   -1.194,
-   -1.016,
-   -1.142,
-   -0.936,
-   -0.999,
-   -0.854,
-   -0.659,
-   -0.446
+   -0.582,
+   -0.486,
+   -0.66,
+   -0.699,
+   -0.629,
+   -1.361,
+   -1.825,
+   -1.325,
+   -0.453,
+   -0.5,
+   0.723,
+   0.996,
+   -1.429,
+   -1.407,
+   -1.887,
+   -1.478,
+   -1.172,
+   -0.997,
+   -1.223,
+   -1.002,
+   -1.07,
+   -0.915,
+   -0.705,
+   -0.478
   ],
   "baselines_mw": {
    "always_short": [
@@ -189446,35 +189446,35 @@
    "transition": 1,
    "wind_outlook": 1,
    "temp_stress": 0.7,
-   "convective": 0.4,
+   "convective": 0.3,
    "confidence": 0.9,
-   "summary": "A strong cold front moves through Texas on Wednesday (day D), bringing a sharp regime change with gusty northwest to north winds, much cooler temperatures, and elevated fire weather risk. There is moderate confidence in scattered showers and isolated severe storms Tuesday night into early Wednesday, mainly east of I-35, but the main impact for the grid on day D is the wind ramp and temperature drop causing heating demand increase and potential wind generation drop. The risk leans toward tighter conditions than forecast due to possible stronger winds and colder temps than expected."
+   "summary": "A strong cold front moves through Texas on Wednesday, bringing a sharp transition from above-normal warm temperatures and some isolated severe storms Tuesday into much cooler, drier, and windy conditions Wednesday. Winds will be strong especially in West Texas and the Panhandle, with elevated fire weather risk and potential for freezing temperatures overnight. There is moderate confidence in this scenario, with some uncertainty mainly around the timing and severity of storms Tuesday night and the exact wind gusts behind the front."
   },
   "afd_mw": [
-   -0.538,
-   -0.449,
-   -0.563,
-   -0.596,
-   -0.581,
-   -1.258,
-   -1.687,
-   -1.559,
-   -0.457,
-   -0.504,
-   0.78,
-   0.992,
-   -1.422,
-   -1.4,
-   -1.878,
-   -1.366,
-   -1.263,
-   -1.075,
-   -1.318,
-   -1.081,
-   -1.154,
-   -0.986,
-   -0.652,
-   -0.441
+   -0.561,
+   -0.468,
+   -0.587,
+   -0.622,
+   -0.606,
+   -1.311,
+   -1.759,
+   -1.625,
+   -0.477,
+   -0.525,
+   0.813,
+   1.034,
+   -1.483,
+   -1.46,
+   -1.958,
+   -1.424,
+   -1.129,
+   -0.961,
+   -1.178,
+   -0.966,
+   -1.031,
+   -0.881,
+   -0.679,
+   -0.46
   ],
   "afd_llm": [
    {
@@ -189542,28 +189542,28 @@
     "conf": 0.6
    },
    {
-    "dir": 1,
-    "conf": 0.7
+    "dir": -1,
+    "conf": 0.6
    },
    {
-    "dir": 1,
-    "conf": 0.7
+    "dir": -1,
+    "conf": 0.6
    },
    {
-    "dir": 1,
-    "conf": 0.7
+    "dir": -1,
+    "conf": 0.6
    },
    {
-    "dir": 1,
-    "conf": 0.7
+    "dir": -1,
+    "conf": 0.6
    },
    {
-    "dir": 1,
-    "conf": 0.7
+    "dir": -1,
+    "conf": 0.6
    },
    {
-    "dir": 1,
-    "conf": 0.7
+    "dir": -1,
+    "conf": 0.6
    },
    {
     "dir": -1,
@@ -189577,60 +189577,60 @@
   "prompt": "ERCOT HB_NORTH RT-DAM spread (RT minus DAM, $/MWh) direction forecast for 2026-12-23.\nYou are deciding at BID TIME: 10:00 CT on the day before. The day-ahead auction\nhas NOT cleared, so the DAM price for this day is NOT known to you.\nMarket facts for this hub:\n  - Day-over-day autocorrelation of the spread is weak (~+0.21).\n  - Base rate is ~62% negative / ~38% positive: a short lean is real but not automatic.\nday-D weather FORECAST (Dallas): Tavg 46F, Tpeak 59F, wind 15.2, cloud 30%\nday-D load forecast: mean 53.1 GW, peak 59.9 GW, min 44.9 GW\n\nPer hour you get: the day-D LOAD FORECAST, its deviation from the day mean, its\nanomaly vs the same hour historically (zLOAD), its rank within the day and its\nhour-over-hour ramp; the most recent SETTLED wind and solar; a forecast NET-LOAD\nproxy (day-D load minus last settled renewables) and its ramp; and the most recent\nsettled same-hour spreads. Hours after 10:00 lag one extra day (not yet settled).\nHE | LOAD_GW | dLOAD | zLOAD | RANK | RAMP | WIND_GW | SOLAR_GW | NETLOAD | NL_RAMP | last settled spreads\nHE01 |  46.88 | -6.21 | -0.95 |    4 | +0.00 |  n/a |  n/a |  n/a |  n/a | [-6.6, 4.2, -4.8, 0.7, -6.3, 3.5, -0.1]\nHE02 |  45.78 | -7.31 | -0.84 |    3 | -1.10 |  n/a |  n/a |  n/a |  n/a | [-2.2, 2.8, -7.9, 1.4, -6.8, 1.7, 0.6]\nHE03 |  45.07 | -8.02 | -0.72 |    1 | -0.70 |  n/a |  n/a |  n/a |  n/a | [0.6, 3.2, -8.7, -0.6, -5.0, 2.0, 2.4]\nHE04 |  44.92 | -8.17 | -0.57 |    0 | -0.16 |  n/a |  n/a |  n/a |  n/a | [2.6, 1.1, -8.5, -2.9, -2.9, 1.2, 3.9]\nHE05 |  45.50 | -7.59 | -0.38 |    2 | +0.58 |  n/a |  n/a |  n/a |  n/a | [0.7, 1.3, -16.9, -2.8, -5.4, -0.7, 3.7]\nHE06 |  47.43 | -5.65 | -0.05 |    5 | +1.93 |  n/a |  n/a |  n/a |  n/a | [-14.8, 4.9, -24.5, -1.0, -5.2, -0.3, 0.4]\nHE07 |  50.25 | -2.84 | +0.25 |    6 | +2.82 |  n/a |  n/a |  n/a |  n/a | [-11.8, 3.8, -18.9, -3.3, 2.1, 2.1, -2.3]\nHE08 |  52.42 | -0.67 | +0.33 |    7 | +2.17 |  n/a |  n/a |  n/a |  n/a | [8.0, 1.7, -14.0, -4.6, 4.5, 0.8, -4.3]\nHE09 |  53.29 | +0.20 | +0.30 |    8 | +0.87 |  n/a |  n/a |  n/a |  n/a | [-3.9, -1.6, 2.3, -2.5, -1.3, 0.7, -3.0]\nHE10 |  53.73 | +0.65 | +0.08 |   11 | +0.45 |  n/a |  n/a |  n/a |  n/a | [-3.9, 2.9, -0.8, -5.0, -2.7, 0.6, 1.0]\nHE11 |  53.86 | +0.77 | -0.25 |   13 | +0.13 |  n/a |  n/a |  n/a |  n/a | [-3.2, 6.0, 3.3, 1.1, -1.6, 5.3, 3.6]\nHE12 |  53.97 | +0.89 | -0.46 |   14 | +0.11 |  n/a |  n/a |  n/a |  n/a | [-1.7, 3.4, 5.1, 1.6, -2.1, 4.0, 8.3]\nHE13 |  53.66 | +0.57 | -0.63 |    9 | -0.31 |  n/a |  n/a |  n/a |  n/a | [-4.4, 6.7, 4.1, 2.0, -6.3, 4.1, 9.1]\nHE14 |  53.73 | +0.64 | -0.71 |   10 | +0.06 |  n/a |  n/a |  n/a |  n/a | [-3.5, 6.7, 3.1, 5.6, -9.2, 6.7, 5.7]\nHE15 |  53.81 | +0.72 | -0.78 |   12 | +0.08 |  n/a |  n/a |  n/a |  n/a | [-9.4, -1.5, 4.2, 8.5, -10.2, 11.2, 6.8]\nHE16 |  54.21 | +1.12 | -0.80 |   15 | +0.40 |  n/a |  n/a |  n/a |  n/a | [-6.8, -7.5, 0.4, -0.9, -11.3, 10.5, 3.5]\nHE17 |  55.20 | +2.11 | -0.76 |   16 | +0.99 |  n/a |  n/a |  n/a |  n/a | [-0.2, -2.2, 9.3, -4.8, 4.0, 8.6, -5.8]\nHE18 |  57.08 | +3.99 | -0.65 |   17 | +1.88 |  n/a |  n/a |  n/a |  n/a | [-0.8, 1.1, 4.3, -5.5, 10.1, 4.9, -0.9]\nHE19 |  59.03 | +5.95 | -0.51 |   20 | +1.95 |  n/a |  n/a |  n/a |  n/a | [-7.7, 2.0, 2.9, -2.3, 6.3, 5.3, 4.4]\nHE20 |  59.54 | +6.45 | -0.44 |   22 | +0.50 |  n/a |  n/a |  n/a |  n/a | [-14.8, 2.5, 1.7, -2.3, 0.6, 7.1, 7.6]\nHE21 |  59.85 | +6.76 | -0.31 |   23 | +0.31 |  n/a |  n/a |  n/a |  n/a | [-10.3, 4.1, 2.4, -0.2, -2.8, 8.2, 6.8]\nHE22 |  59.45 | +6.36 | -0.23 |   21 | -0.40 |  n/a |  n/a |  n/a |  n/a | [-10.2, 5.9, 0.4, 0.1, -2.5, 5.0, 4.4]\nHE23 |  58.39 | +5.30 | -0.18 |   19 | -1.06 |  n/a |  n/a |  n/a |  n/a | [-9.7, 1.2, 0.1, -4.1, -2.0, 1.4, -3.5]\nHE24 |  57.08 | +3.99 | -0.04 |   18 | -1.31 |  n/a |  n/a |  n/a |  n/a | [-6.1, 2.3, 0.0, -3.3, -2.0, 2.4, -3.1]\n\nForecast each hour DIRECTION: +1 if RT>DAM, -1 if RT<DAM. Also confidence 0-1. Output ONLY JSON: {\"h\":[{\"hour\":1,\"dir\":-1,\"conf\":0.6}, ... exactly 24]}",
   "model": "gpt-4.1-mini",
   "run_date": "2026-12-22",
-  "generated_at": "2026-12-22T01:56:58+00:00",
+  "generated_at": "2026-12-22T03:05:17+00:00",
   "regime_mw": [
-   -0.593,
-   0.297,
-   0.403,
-   0.427,
-   0.385,
-   0.832,
-   -1.86,
-   -1.351,
-   -0.462,
-   0.305,
-   0.737,
-   1.015,
-   0.874,
-   0.86,
-   1.154,
-   0.904,
-   -1.194,
-   -1.016,
-   0.685,
-   0.562,
-   0.599,
-   0.512,
-   -0.659,
-   -0.446
+   -0.582,
+   0.292,
+   0.396,
+   0.419,
+   0.377,
+   0.817,
+   -1.825,
+   -1.325,
+   -0.453,
+   0.3,
+   0.723,
+   0.996,
+   0.857,
+   0.844,
+   1.132,
+   0.887,
+   -1.172,
+   -0.997,
+   0.734,
+   0.601,
+   0.642,
+   0.549,
+   -0.705,
+   -0.478
   ],
   "regime_share": 0.8,
   "regime_source": "live",
   "full_mw": [
-   -0.538,
-   0.269,
-   0.338,
-   0.358,
-   0.349,
-   0.755,
-   -1.687,
-   -1.559,
-   -0.457,
-   0.302,
-   0.78,
-   0.992,
-   0.853,
-   0.84,
-   1.127,
-   0.82,
-   -1.263,
-   -1.075,
-   0.791,
-   0.649,
-   0.692,
-   0.592,
-   -0.652,
-   -0.441
+   -0.561,
+   0.281,
+   0.352,
+   0.373,
+   0.364,
+   0.787,
+   -1.759,
+   -1.625,
+   -0.477,
+   0.315,
+   0.813,
+   1.034,
+   0.89,
+   0.876,
+   1.175,
+   0.854,
+   -1.129,
+   -0.961,
+   0.707,
+   0.58,
+   0.619,
+   0.529,
+   -0.679,
+   -0.46
   ],
   "full_source": "afd",
   "regime_base_mw": {

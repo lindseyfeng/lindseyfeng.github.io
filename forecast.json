@@ -5,34 +5,34 @@
   "model": "gpt-4.1-mini",
   "forecast": {
     "hourly_usd_per_mwh": [
-      21.82,
+      21.83,
       20.06,
-      21.11,
-      22.21,
-      26.75,
-      29.37,
-      28.07,
-      21.07,
-      19.96,
-      19.21,
-      14.6,
+      21.12,
+      22.22,
+      26.76,
+      29.38,
+      28.08,
+      18.35,
+      17.23,
+      16.94,
+      14.59,
       12.44,
       12.74,
-      13.26,
+      13.25,
       11.28,
       15.64,
-      25.69,
-      26.09,
-      28.16,
-      27.53,
+      25.7,
+      26.1,
+      28.17,
       27.54,
-      26.81,
-      22.91,
-      18.63
+      27.55,
+      26.82,
+      22.92,
+      18.64
     ],
-    "daily_avg_usd_per_mwh": 21.37,
-    "peak_avg_usd_per_mwh": 27.0,
-    "offpeak_avg_usd_per_mwh": 23.81
+    "daily_avg_usd_per_mwh": 21.06,
+    "peak_avg_usd_per_mwh": 27.01,
+    "offpeak_avg_usd_per_mwh": 23.48
   },
   "actuals_today": {
     "date": "2026-12-22",
@@ -93,6 +93,6 @@
       15.53
     ]
   },
-  "reasoning": "The anchor_z value is -0.11 indicating the anchor is near the 7-day mean for a NORMAL regime context. The formula-computed default weights (wA=0.786, wB=0.121, wC=0.093) were used without deviation. The recent error track record shows a persistence overshoot bias of about +3.04 over the last 3 days but no large or consistent errors in the stage-1 anchor errors to warrant adjusting weights, so formula defaults suffice.",
+  "reasoning": "Anchor_z = -0.20 with NORMAL regime yields formula default weights wA=0.750, wB=0.156, wC=0.094. The recent persistence error shows anchor slightly overshot actuals consistently (+3.04 avg error last 3 days), but errors under \u00b15 and mixed, so no wA adjustment is justified. Used formula defaults exactly.",
   "confidence": 3
 }

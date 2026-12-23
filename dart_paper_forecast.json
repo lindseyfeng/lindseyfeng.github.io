@@ -417,37 +417,37 @@
   "uncertainty": 0.6,
   "risk_skew": 0.3,
   "transition": 1,
-  "wind_outlook": 0.7,
+  "wind_outlook": 1,
   "temp_stress": 0.7,
-  "convective": 0.5,
-  "confidence": 0.85,
-  "summary": "Christmas Eve (Thursday) is a clear transition day for Texas with a strong cold front passage completed by early morning, bringing colder-than-normal temperatures and widespread freezes, gusty winds especially in West Texas and the Panhandle, and diminishing but still possible isolated severe storms early in the day mainly in South and Central Texas. Forecasters show moderate uncertainty mainly around the timing and intensity of overnight convection and the extent of freezing temperatures, with risks leaning toward tighter grid conditions due to colder temps and wind lulls/ramp effects."
+  "convective": 0.6,
+  "confidence": 0.9,
+  "summary": "Christmas Eve (Thursday 2026-12-24) is a clear transition day for Texas with a strong cold front passage completed overnight leading to much colder temperatures and widespread freezes. Winds remain gusty especially in West Texas and the Panhandle, while isolated severe storms overnight into early morning diminish by day D. Temperature stress is elevated due to below-normal highs and freezes, and convective risk is moderate but mostly overnight. Overall, the risk leans toward tighter grid conditions due to cold and wind stress."
  },
  "afd_mw": [
-  -0.632,
-  -0.54,
-  -0.615,
-  -0.611,
-  -0.731,
-  -1.572,
-  -1.662,
-  -1.536,
-  -0.641,
-  -0.582,
-  0.655,
-  0.895,
-  1.346,
-  1.307,
-  -1.853,
-  -1.639,
-  -1.065,
-  -0.634,
-  -0.97,
-  -1.204,
-  -1.246,
-  -0.847,
-  -0.668,
-  -0.552
+  -0.627,
+  -0.536,
+  -0.61,
+  -0.606,
+  -0.725,
+  -1.561,
+  -1.65,
+  -1.416,
+  -0.587,
+  -0.53,
+  0.591,
+  0.888,
+  1.458,
+  1.415,
+  -2.174,
+  -1.923,
+  -1.153,
+  -0.63,
+  -0.883,
+  -1.096,
+  -1.031,
+  -0.7,
+  -0.663,
+  -0.548
  ],
  "afd_llm": [
   {
@@ -480,10 +480,6 @@
   },
   {
    "dir": -1,
-   "conf": 0.7
-  },
-  {
-   "dir": -1,
    "conf": 0.65
   },
   {
@@ -491,28 +487,12 @@
    "conf": 0.6
   },
   {
-   "dir": 1,
+   "dir": -1,
    "conf": 0.55
   },
   {
    "dir": 1,
-   "conf": 0.55
-  },
-  {
-   "dir": 1,
-   "conf": 0.55
-  },
-  {
-   "dir": 1,
-   "conf": 0.55
-  },
-  {
-   "dir": 1,
-   "conf": 0.55
-  },
-  {
-   "dir": 1,
-   "conf": 0.55
+   "conf": 0.5
   },
   {
    "dir": 1,
@@ -528,7 +508,11 @@
   },
   {
    "dir": 1,
-   "conf": 0.6
+   "conf": 0.65
+  },
+  {
+   "dir": 1,
+   "conf": 0.65
   },
   {
    "dir": 1,
@@ -537,6 +521,22 @@
   {
    "dir": 1,
    "conf": 0.6
+  },
+  {
+   "dir": 1,
+   "conf": 0.55
+  },
+  {
+   "dir": 1,
+   "conf": 0.55
+  },
+  {
+   "dir": 1,
+   "conf": 0.5
+  },
+  {
+   "dir": 1,
+   "conf": 0.5
   },
   {
    "dir": -1,
@@ -547,10 +547,10 @@
    "conf": 0.55
   }
  ],
- "prompt": "ERCOT HB_NORTH RT-DAM spread (RT minus DAM, $/MWh) direction forecast for 2026-12-24.\nYou are deciding at BID TIME: 10:00 CT on the day before. The day-ahead auction\nhas NOT cleared, so the DAM price for this day is NOT known to you.\nMarket facts for this hub:\n  - Day-over-day autocorrelation of the spread is weak (~+0.21).\n  - Base rate is ~62% negative / ~38% positive: a short lean is real but not automatic.\nday-D weather FORECAST (Dallas): Tavg 40F, Tpeak 52F, wind 6.1, cloud 7%\nday-D load forecast: mean 56.8 GW, peak 61.8 GW, min 52.3 GW\n\nPer hour you get: the day-D LOAD FORECAST, its deviation from the day mean, its\nanomaly vs the same hour historically (zLOAD), its rank within the day and its\nhour-over-hour ramp; the most recent SETTLED wind and solar; a forecast NET-LOAD\nproxy (day-D load minus last settled renewables) and its ramp; and the most recent\nsettled same-hour spreads. Hours after 10:00 lag one extra day (not yet settled).\nHE | LOAD_GW | dLOAD | zLOAD | RANK | RAMP | WIND_GW | SOLAR_GW | NETLOAD | NL_RAMP | last settled spreads\nHE01 |  55.47 | -1.35 | +0.12 |    9 | +0.00 |  n/a |  n/a |  n/a |  n/a | [4.2, -4.8, 0.7, -6.3, 3.5, -0.1, -4.0]\nHE02 |  54.93 | -1.89 | +0.39 |    7 | -0.54 |  n/a |  n/a |  n/a |  n/a | [2.8, -7.9, 1.4, -6.8, 1.7, 0.6, -1.9]\nHE03 |  54.88 | -1.94 | +0.70 |    5 | -0.05 |  n/a |  n/a |  n/a |  n/a | [3.2, -8.7, -0.6, -5.0, 2.0, 2.4, -1.0]\nHE04 |  55.32 | -1.49 | +1.02 |    8 | +0.45 |  n/a |  n/a |  n/a |  n/a | [1.1, -8.5, -2.9, -2.9, 1.2, 3.9, -2.0]\nHE05 |  56.10 | -0.72 | +1.30 |   10 | +0.78 |  n/a |  n/a |  n/a |  n/a | [1.3, -16.9, -2.8, -5.4, -0.7, 3.7, -3.8]\nHE06 |  57.62 | +0.81 | +1.60 |   13 | +1.52 |  n/a |  n/a |  n/a |  n/a | [4.9, -24.5, -1.0, -5.2, -0.3, 0.4, -5.2]\nHE07 |  59.95 | +3.13 | +1.84 |   21 | +2.33 |  n/a |  n/a |  n/a |  n/a | [3.8, -18.9, -3.3, 2.1, 2.1, -2.3, -2.4]\nHE08 |  61.77 | +4.96 | +1.84 |   23 | +1.82 |  n/a |  n/a |  n/a |  n/a | [1.7, -14.0, -4.6, 4.5, 0.8, -4.3, -2.6]\nHE09 |  61.61 | +4.80 | +1.64 |   22 | -0.16 |  n/a |  n/a |  n/a |  n/a | [-1.6, 2.3, -2.5, -1.3, 0.7, -3.0, -3.6]\nHE10 |  59.78 | +2.97 | +1.05 |   20 | -1.83 |  n/a |  n/a |  n/a |  n/a | [2.9, -0.8, -5.0, -2.7, 0.6, 1.0, 0.1]\nHE11 |  58.02 | +1.20 | +0.38 |   15 | -1.76 |  n/a |  n/a |  n/a |  n/a | [6.0, 3.3, 1.1, -1.6, 5.3, 3.6, 0.6]\nHE12 |  56.39 | -0.43 | -0.14 |   11 | -1.63 |  n/a |  n/a |  n/a |  n/a | [3.4, 5.1, 1.6, -2.1, 4.0, 8.3, 1.5]\nHE13 |  54.71 | -2.11 | -0.52 |    4 | -1.68 |  n/a |  n/a |  n/a |  n/a | [6.7, 4.1, 2.0, -6.3, 4.1, 9.1, 3.8]\nHE14 |  53.60 | -3.22 | -0.72 |    3 | -1.11 |  n/a |  n/a |  n/a |  n/a | [6.7, 3.1, 5.6, -9.2, 6.7, 5.7, 3.4]\nHE15 |  52.68 | -4.14 | -0.87 |    1 | -0.92 |  n/a |  n/a |  n/a |  n/a | [-1.5, 4.2, 8.5, -10.2, 11.2, 6.8, 4.0]\nHE16 |  52.34 | -4.47 | -0.95 |    0 | -0.33 |  n/a |  n/a |  n/a |  n/a | [-7.5, 0.4, -0.9, -11.3, 10.5, 3.5, 5.5]\nHE17 |  52.96 | -3.86 | -0.94 |    2 | +0.61 |  n/a |  n/a |  n/a |  n/a | [-2.2, 9.3, -4.8, 4.0, 8.6, -5.8, 3.2]\nHE18 |  54.91 | -1.90 | -0.81 |    6 | +1.96 |  n/a |  n/a |  n/a |  n/a | [1.1, 4.3, -5.5, 10.1, 4.9, -0.9, -1.5]\nHE19 |  57.54 | +0.73 | -0.63 |   12 | +2.63 |  n/a |  n/a |  n/a |  n/a | [2.0, 2.9, -2.3, 6.3, 5.3, 4.4, -3.8]\nHE20 |  58.43 | +1.62 | -0.54 |   16 | +0.89 |  n/a |  n/a |  n/a |  n/a | [2.5, 1.7, -2.3, 0.6, 7.1, 7.6, -4.3]\nHE21 |  59.01 | +2.19 | -0.39 |   18 | +0.58 |  n/a |  n/a |  n/a |  n/a | [4.1, 2.4, -0.2, -2.8, 8.2, 6.8, -5.6]\nHE22 |  59.06 | +2.24 | -0.27 |   19 | +0.04 |  n/a |  n/a |  n/a |  n/a | [5.9, 0.4, 0.1, -2.5, 5.0, 4.4, -5.0]\nHE23 |  58.73 | +1.91 | -0.14 |   17 | -0.33 |  n/a |  n/a |  n/a |  n/a | [1.2, 0.1, -4.1, -2.0, 1.4, -3.5, -3.3]\nHE24 |  57.79 | +0.97 | +0.04 |   14 | -0.94 |  n/a |  n/a |  n/a |  n/a | [2.3, 0.0, -3.3, -2.0, 2.4, -3.1, -4.8]\n\nForecast each hour DIRECTION: +1 if RT>DAM, -1 if RT<DAM. Also confidence 0-1. Output ONLY JSON: {\"h\":[{\"hour\":1,\"dir\":-1,\"conf\":0.6}, ... exactly 24]}",
+ "prompt": "ERCOT HB_NORTH RT-DAM spread (RT minus DAM, $/MWh) direction forecast for 2026-12-24.\nYou are deciding at BID TIME: 10:00 CT on the day before. The day-ahead auction\nhas NOT cleared, so the DAM price for this day is NOT known to you.\nMarket facts for this hub:\n  - Day-over-day autocorrelation of the spread is weak (~+0.21).\n  - Base rate is ~62% negative / ~38% positive: a short lean is real but not automatic.\nday-D weather FORECAST (Dallas): Tavg 40F, Tpeak 52F, wind 6.1, cloud 7%\nday-D load forecast: mean 56.9 GW, peak 61.6 GW, min 52.6 GW\n\nPer hour you get: the day-D LOAD FORECAST, its deviation from the day mean, its\nanomaly vs the same hour historically (zLOAD), its rank within the day and its\nhour-over-hour ramp; the most recent SETTLED wind and solar; a forecast NET-LOAD\nproxy (day-D load minus last settled renewables) and its ramp; and the most recent\nsettled same-hour spreads. Hours after 10:00 lag one extra day (not yet settled).\nHE | LOAD_GW | dLOAD | zLOAD | RANK | RAMP | WIND_GW | SOLAR_GW | NETLOAD | NL_RAMP | last settled spreads\nHE01 |  55.62 | -1.32 | +0.13 |    9 | +0.00 |  n/a |  n/a |  n/a |  n/a | [4.2, -4.8, 0.7, -6.3, 3.5, -0.1, -4.0]\nHE02 |  55.05 | -1.89 | +0.41 |    6 | -0.57 |  n/a |  n/a |  n/a |  n/a | [2.8, -7.9, 1.4, -6.8, 1.7, 0.6, -1.9]\nHE03 |  54.85 | -2.09 | +0.69 |    4 | -0.20 |  n/a |  n/a |  n/a |  n/a | [3.2, -8.7, -0.6, -5.0, 2.0, 2.4, -1.0]\nHE04 |  55.23 | -1.70 | +1.00 |    8 | +0.38 |  n/a |  n/a |  n/a |  n/a | [1.1, -8.5, -2.9, -2.9, 1.2, 3.9, -2.0]\nHE05 |  56.07 | -0.87 | +1.30 |   10 | +0.83 |  n/a |  n/a |  n/a |  n/a | [1.3, -16.9, -2.8, -5.4, -0.7, 3.7, -3.8]\nHE06 |  57.61 | +0.67 | +1.60 |   12 | +1.54 |  n/a |  n/a |  n/a |  n/a | [4.9, -24.5, -1.0, -5.2, -0.3, 0.4, -5.2]\nHE07 |  59.82 | +2.89 | +1.82 |   21 | +2.22 |  n/a |  n/a |  n/a |  n/a | [3.8, -18.9, -3.3, 2.1, 2.1, -2.3, -2.4]\nHE08 |  61.61 | +4.67 | +1.81 |   23 | +1.78 |  n/a |  n/a |  n/a |  n/a | [1.7, -14.0, -4.6, 4.5, 0.8, -4.3, -2.6]\nHE09 |  61.54 | +4.61 | +1.63 |   22 | -0.06 |  n/a |  n/a |  n/a |  n/a | [-1.6, 2.3, -2.5, -1.3, 0.7, -3.0, -3.6]\nHE10 |  59.77 | +2.83 | +1.05 |   20 | -1.78 |  n/a |  n/a |  n/a |  n/a | [2.9, -0.8, -5.0, -2.7, 0.6, 1.0, 0.1]\nHE11 |  58.03 | +1.10 | +0.38 |   14 | -1.74 |  n/a |  n/a |  n/a |  n/a | [6.0, 3.3, 1.1, -1.6, 5.3, 3.6, 0.6]\nHE12 |  56.44 | -0.50 | -0.14 |   11 | -1.59 |  n/a |  n/a |  n/a |  n/a | [3.4, 5.1, 1.6, -2.1, 4.0, 8.3, 1.5]\nHE13 |  54.87 | -2.07 | -0.50 |    5 | -1.57 |  n/a |  n/a |  n/a |  n/a | [6.7, 4.1, 2.0, -6.3, 4.1, 9.1, 3.8]\nHE14 |  53.83 | -3.11 | -0.70 |    3 | -1.04 |  n/a |  n/a |  n/a |  n/a | [6.7, 3.1, 5.6, -9.2, 6.7, 5.7, 3.4]\nHE15 |  52.98 | -3.96 | -0.85 |    1 | -0.85 |  n/a |  n/a |  n/a |  n/a | [-1.5, 4.2, 8.5, -10.2, 11.2, 6.8, 4.0]\nHE16 |  52.57 | -4.36 | -0.93 |    0 | -0.40 |  n/a |  n/a |  n/a |  n/a | [-7.5, 0.4, -0.9, -11.3, 10.5, 3.5, 5.5]\nHE17 |  53.23 | -3.70 | -0.91 |    2 | +0.66 |  n/a |  n/a |  n/a |  n/a | [-2.2, 9.3, -4.8, 4.0, 8.6, -5.8, 3.2]\nHE18 |  55.19 | -1.75 | -0.79 |    7 | +1.95 |  n/a |  n/a |  n/a |  n/a | [1.1, 4.3, -5.5, 10.1, 4.9, -0.9, -1.5]\nHE19 |  57.85 | +0.91 | -0.61 |   13 | +2.66 |  n/a |  n/a |  n/a |  n/a | [2.0, 2.9, -2.3, 6.3, 5.3, 4.4, -3.8]\nHE20 |  58.76 | +1.82 | -0.51 |   16 | +0.91 |  n/a |  n/a |  n/a |  n/a | [2.5, 1.7, -2.3, 0.6, 7.1, 7.6, -4.3]\nHE21 |  59.25 | +2.31 | -0.36 |   18 | +0.49 |  n/a |  n/a |  n/a |  n/a | [4.1, 2.4, -0.2, -2.8, 8.2, 6.8, -5.6]\nHE22 |  59.32 | +2.38 | -0.25 |   19 | +0.07 |  n/a |  n/a |  n/a |  n/a | [5.9, 0.4, 0.1, -2.5, 5.0, 4.4, -5.0]\nHE23 |  58.90 | +1.96 | -0.13 |   17 | -0.42 |  n/a |  n/a |  n/a |  n/a | [1.2, 0.1, -4.1, -2.0, 1.4, -3.5, -3.3]\nHE24 |  58.07 | +1.14 | +0.07 |   15 | -0.82 |  n/a |  n/a |  n/a |  n/a | [2.3, 0.0, -3.3, -2.0, 2.4, -3.1, -4.8]\n\nForecast each hour DIRECTION: +1 if RT>DAM, -1 if RT<DAM. Also confidence 0-1. Output ONLY JSON: {\"h\":[{\"hour\":1,\"dir\":-1,\"conf\":0.6}, ... exactly 24]}",
  "model": "gpt-4.1-mini",
  "run_date": "2026-12-23",
- "generated_at": "2026-12-23T00:05:07+00:00",
+ "generated_at": "2026-12-23T01:59:54+00:00",
  "regime_mw": [
   -0.587,
   -0.501,
@@ -580,30 +580,30 @@
  "regime_share": 1.0,
  "regime_source": "live",
  "full_mw": [
-  -0.632,
-  -0.54,
-  -0.615,
-  -0.611,
-  -0.731,
-  -1.572,
-  -1.662,
-  -1.536,
-  -0.641,
-  0.582,
-  0.655,
-  0.895,
-  1.346,
-  1.307,
-  1.853,
-  1.639,
-  1.065,
-  -0.634,
-  -0.97,
-  -1.204,
-  -1.246,
-  -0.847,
-  -0.668,
-  -0.552
+  -0.627,
+  -0.536,
+  -0.61,
+  -0.606,
+  -0.725,
+  -1.561,
+  -1.65,
+  -1.416,
+  -0.587,
+  0.53,
+  0.591,
+  0.888,
+  1.458,
+  1.415,
+  2.174,
+  1.923,
+  1.153,
+  -0.63,
+  -0.883,
+  -1.096,
+  -1.031,
+  -0.7,
+  -0.663,
+  -0.548
  ],
  "full_source": "afd",
  "regime_base_mw": {

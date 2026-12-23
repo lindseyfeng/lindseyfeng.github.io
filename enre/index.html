@@ -21,7 +21,7 @@
     <a href="norcal.html" id="tabReal">Northern California (real CAISO)</a>
     <a href="howto.html">Submit &amp; scoring</a>
   </nav>
-  <p class="lede" id="ledeComp">INFORMS ENRE 2026&ndash;27 &middot; 48 h day-ahead LMP &middot; backtest on the organizers' (transformed) train.csv, scored the way the challenge scores. To add your model, see <a href="howto.html">Submit &amp; scoring</a>.</p>
+  <p class="lede" id="ledeComp">INFORMS ENRE 2026&ndash;27 &middot; 48 h day-ahead LMP &middot; backtest on the organizers' (transformed) train.csv, scored on the challenge's four metrics. To add your model, see <a href="howto.html">Submit &amp; scoring</a>.</p>
   <div id="ledeReal" hidden>
   <p class="lede"><a href="norcal.html">&larr; all 19 Northern California prices</a></p>
   <label class="ctl" style="margin:10px 0 6px">Price node <select id="nodePick"></select></label>
@@ -50,8 +50,7 @@
     </div>
     <label class="ctl">Last N forecast days <input type="number" id="ndays" min="7" max="1000" value="182"></label>
     <label class="ctl">Sort by <select id="sortBy">
-      <option value="s4">Challenge score (4 metrics)</option>
-      <option value="s3">Score without F1</option>
+      <option value="s4">Score (4 metrics, 1/4 each)</option>
       <option value="sref">Score vs Naive, LEAR, GBM</option>
     </select></label>
     <label class="ctl">Focus model <select id="model"></select></label>
@@ -62,10 +61,10 @@
 
 <section aria-labelledby="h-board">
   <h2 id="h-board">Leaderboard · Tuesday tasks in the last 182 days</h2>
-  <p class="note">Each Tuesday task is scored on its 48 hours and every entry is ranked on each metric; the score is the mean rank, averaged over tasks (lower is better).
-  <b>Score</b>: the challenge rule, MAE, RMSE, extreme-hour F1 and Winkler at 25% each, among everything on the board. <b>No F1</b>: the same with F1 left out (1/3 each).
-  <b>vs refs</b>: the challenge rule among only this entry and Naive, LEAR and GBM, so it does not change when other entries are added (1 = beats all three, 4 = worst; blank for the three references themselves).
-  The first two depend on who is on the board. Use the paired comparison below to tell whether a difference is real. Full rules: <a href="howto.html#h-rules" style="color:var(--accent)">Submit &amp; scoring</a>.</p>
+  <p class="note">Each Tuesday task is scored on its 48 hours and every entry is ranked on each of the four official metrics: MAE, RMSE, extreme-hour F1 and Winkler.
+  <b>Score</b> = 1/4 &times; the sum of the four ranks, averaged over tasks (lower is better). The organizers name the four metrics but not how they are combined; equal weights on ranks is our working assumption until they confirm.
+  <b>vs refs</b>: the same score among only this entry and Naive, LEAR and GBM, so it does not change when other entries are added (1 = beats all three, 4 = worst; blank for the three references).
+  Use the paired comparison below to tell whether a difference is real. Rules and assumptions: <a href="howto.html#h-rules" style="color:var(--accent)">Submit &amp; scoring</a>.</p>
   <div class="panel savebar" id="saveBar" hidden>
     <label class="ctl">Run name <input type="text" id="runName" maxlength="80" placeholder="e.g. LEAR + QRA v2"></label>
     <label class="ctl" style="flex:1">Note <input type="text" id="runNote" maxlength="500" placeholder="optional"></label>
@@ -255,9 +254,9 @@ function taskScore(e, P, o, K) {
     s += (1 + better + (eq - 1) / 2) / K.length; });
   return s;
 }
-const K4 = [[0, 1], [1, 1], [2, -1], [3, 1]], K3 = [[0, 1], [1, 1], [3, 1]];
+const K4 = [[0, 1], [1, 1], [2, -1], [3, 1]];
 const REFS = ['Naive', 'LEAR', 'GBM'];
-// s4: the challenge score among everything on the board (25% x 4). s3: same without F1 (1/3 x 3).
+// s4: 1/4 x the four metric ranks, among everything on the board (our working rule; organizers give no weights).
 // sref: the challenge score among only this entry and the fixed references Naive, LEAR, GBM, so it
 // does not move when other entries are added (a reference itself is scored among the three).
 function score(E) {
@@ -265,14 +264,14 @@ function score(E) {
   const has = (e, o) => ok(e) && e.tasks[o] && e.tasks[o][3] != null;
   const refE = REFS.map(m => E.find(e => e.model === m && e.id == null && ok(e)) || E.find(e => e.model === m && ok(e))).filter(Boolean);
   E.forEach(e => {
-    e.nt = e.tasks ? Object.keys(e.tasks).length : 0; e.s4 = e.s3 = e.sref = null; e.score = null;
+    e.nt = e.tasks ? Object.keys(e.tasks).length : 0; e.s4 = e.sref = null; e.score = null;
     if (!ok(e)) return;
-    let a4 = 0, a3 = 0, ar = 0, n = 0, nr = 0;
+    let a4 = 0, ar = 0, n = 0, nr = 0;
     Object.keys(e.tasks).forEach(o => { if (!has(e, o)) return;
-      const P = E.filter(q => has(q, o)); a4 += taskScore(e, P, o, K4); a3 += taskScore(e, P, o, K3); n++;
+      const P = E.filter(q => has(q, o)); a4 += taskScore(e, P, o, K4); n++;
       const others = refE.filter(q => q.model !== e.model), R = [e, ...others.filter(q => has(q, o))];
       if (R.length === others.length + 1) { ar += taskScore(e, R, o, K4); nr++; } });
-    if (n) { e.s4 = a4 / n; e.s3 = a3 / n; } if (nr && !REFS.includes(e.model)) e.sref = ar / nr;   // a reference has no comparable value
+    if (n) e.s4 = a4 / n; if (nr && !REFS.includes(e.model)) e.sref = ar / nr;   // a reference has no comparable value
     e.score = e[st.sort];
   });
   return E;
@@ -309,7 +308,7 @@ function entries() {
 }
 function renderBoard() {
   const E = entries();
-  const cols = [['Score', 's4', 1], ['No F1', 's3', 1], ['vs refs', 'sref', 1], ['MAE', 'mae', 1], ['RMSE', 'rmse', 1], ['Extreme-hour F1', 'f1', -1], ['Winkler', 'winkler', 1], ['Coverage', 'cov', 0], ['Tasks', 'nt', 0]];
+  const cols = [['Score', 's4', 1], ['vs refs', 'sref', 1], ['MAE', 'mae', 1], ['RMSE', 'rmse', 1], ['Extreme-hour F1', 'f1', -1], ['Winkler', 'winkler', 1], ['Coverage', 'cov', 0], ['Tasks', 'nt', 0]];
   const best = cols.map(([, k, dir]) => { const v = E.map(e => e[k]).filter(x => x != null && isFinite(x)); return !dir || !v.length ? null : dir > 0 ? Math.min(...v) : Math.max(...v); });
   const t = $('board'); t.innerHTML = '';
   const hr = t.createTHead().insertRow(); ['#', 'Model', 'Run', ...cols.map(c => c[0])].forEach(h => { const th = document.createElement('th'); th.textContent = h; hr.appendChild(th); });

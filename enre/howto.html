@@ -27,17 +27,17 @@
   <dl>
     <dt>Tasks</dt><dd>Four tasks, one a week. Every Tuesday morning (ET) from Jan 12 2027 the organizers send a new train.csv (the two years before that task's test period, with the newer data appended), a test.csv with the 48 hours to forecast (week, weekday, hour, load and solar; no lmp, no fuel_price), an example submission, and from task 2 on the results of the previous task. The forecast is due the following Monday 23:59 ET: deadlines Jan 18, Jan 25, Feb 1, Feb 8. The data are historical and transformed, so the 48 hours are not the coming Wednesday and Thursday; which weekdays they fall on is not stated (the sample submission is a Wednesday and Thursday after a train file ending Tuesday 23:00). Methods report (&le; 10 pages) and code due Feb 15 2027.</dd>
     <dt>MAE, RMSE</dt><dd>On the point forecast, over the task's 48 hours.</dd>
-    <dt>Extreme-hour F1</dt><dd>An hour is extreme if its price is above the 95th or below the 5th percentile of the 168 prices of the week before the task. The forecast's label uses the same two thresholds on the point forecast. F1 on the class "extreme".</dd>
-    <dt>Winkler</dt><dd>Mean over the 48 hours of (upper &minus; lower) + (2/&alpha;)&middot;(lower &minus; y) if y &lt; lower, + (2/&alpha;)&middot;(y &minus; upper) if y &gt; upper, with &alpha; = 0.1.</dd>
-    <dt>Ranking</dt><dd>On each task every team is ranked on each of the four metrics (ties share the average rank). Score = 0.25 &times; (rank MAE + rank RMSE + rank F1 + rank Winkler), averaged over tasks. Lower is better.</dd>
+    <dt>Extreme-hour F1</dt><dd>Official wording: an hour is extreme if its price is "either above the 95th percentile or below the 5th percentile of the electricity prices observed during the preceding week". We take the 168 hours before the test period. The forecast's label uses the same two thresholds on the point forecast. F1 on the class "extreme".</dd>
+    <dt>Winkler</dt><dd>Mean over the 48 hours of (upper &minus; lower) + (2/&alpha;)&middot;(lower &minus; y) if y &lt; lower, + (2/&alpha;)&middot;(y &minus; upper) if y &gt; upper, with &alpha; = 0.1 (the announcement asks for a 90% interval; &alpha; itself is not given).</dd>
+    <dt>Combining</dt><dd>Not stated. The announcement lists the four metrics ("metrics such as" MAE, RMSE, extreme-hour F1, Winkler) without weights or a rule for combining them or the four tasks.</dd>
     <dt>Also judged</dt><dd>Simplicity, novelty, and how well the method reflects market dynamics (report).</dd>
   </dl>
   </div>
   <div class="panel">
   <h3>How our backtest copies this</h3>
-  <p class="note">The competition page shows three scores: the challenge rule (all four metrics, the default sort), the same without F1, and the challenge rule against only Naive, LEAR and GBM, which does not move when entries are added. A paired sign test against any reference model tells whether a difference is more than noise. <code>./eval.sh</code> prints the challenge score.</p>
+  <p class="note"><b>Our working rule until the organizers say otherwise:</b> on each task every entry is ranked on each of the four metrics (ties share the average rank); score = 1/4 &times; the sum of the four ranks, averaged over tasks; lower is better. The competition page also shows the same score against only Naive, LEAR and GBM, and a paired sign test against any reference model. <code>./eval.sh</code> prints the same score.</p>
   <p class="note" style="margin-top:8px">26 tasks: the Tuesday origins in the last 182 days of train.csv, each split exactly as the organizers would split it. Each model plays the role of a team and is ranked against the others task by task. The Python scorer (<code>src/official_eval.py</code>) and this site's JavaScript agree to 1e-15; metrics are rounded to 4 decimals before ranking so identical forecasts tie.</p>
-  <p class="note" style="margin-top:8px"><b>Not yet confirmed with the organizers:</b> &alpha; = 0.1; "the week before" = the 168 hours right before the test period; a task with no extreme hours and none predicted gets F1 = 0; ranks are taken per task and then averaged (not on pooled metrics).</p>
+  <p class="note" style="margin-top:8px"><b>Assumptions to confirm with the organizers:</b> how the four metrics and the four tasks are combined (we use equal-weight ranks); &alpha; = 0.1; "the week before" = the 168 hours right before the test period; a task with no extreme hours and none predicted gets F1 = 0; ranks are taken per task and then averaged (not on pooled metrics).</p>
   </div>
 </section>
 

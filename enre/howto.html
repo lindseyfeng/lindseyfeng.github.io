@@ -35,9 +35,22 @@
   </div>
   <div class="panel">
   <h3>How our backtest copies this</h3>
-  <p class="note"><b>Extreme-hour F1 is off on our leaderboards for now:</b> the score there is the mean of the MAE, RMSE and Winkler ranks (1/3 each). The challenge still uses all four; tick <em>Extreme-hour F1</em> on the competition page to score that way. <code>./eval.sh</code> still prints the four-metric score.</p>
+  <p class="note">The competition page shows three scores: the challenge rule (all four metrics, the default sort), the same without F1, and the challenge rule against only Naive, LEAR and GBM, which does not move when entries are added. A paired sign test against any reference model tells whether a difference is more than noise. <code>./eval.sh</code> prints the challenge score.</p>
   <p class="note" style="margin-top:8px">26 tasks: the Tuesday origins in the last 182 days of train.csv, each split exactly as the organizers would split it. Each model plays the role of a team and is ranked against the others task by task. The Python scorer (<code>src/official_eval.py</code>) and this site's JavaScript agree to 1e-15; metrics are rounded to 4 decimals before ranking so identical forecasts tie.</p>
   <p class="note" style="margin-top:8px"><b>Not yet confirmed with the organizers:</b> &alpha; = 0.1; "the week before" = the 168 hours right before the test period; a task with no extreme hours and none predicted gets F1 = 0; ranks are taken per task and then averaged (not on pooled metrics).</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-weekly" class="howto">
+  <h2 id="h-weekly">Weekly submission (Jan 12 &ndash; Feb 8)</h2>
+  <div class="panel">
+  <ol>
+    <li>Tuesday: put the organizers' files in <code>data/task&lt;N&gt;/train.csv</code> and <code>data/task&lt;N&gt;/test.csv</code>.</li>
+    <li>Run <pre>./submit_task.sh 1</pre> It fits the model on that train.csv from scratch, writes <code>submissions/task1.csv</code>, checks it (48 rows, columns and week/weekday/hour match test.csv, test starts the hour after train ends, lower &le; point &le; upper, warnings for values far from last week's prices) and logs the file hashes.</li>
+    <li>A second person reviews the file and the check, then submits, by Thursday if possible. Deadline Monday 23:59 ET.</li>
+    <li>Do not change the model between tasks because of one task's result: 48 hours are mostly noise.</li>
+  </ol>
+  <p class="note" style="margin-top:10px">Model: LEAR-sys for now (<code>--model lear|ens|ens-sys</code> to change). In paired tests on the 26 tasks no model beats LEAR on MAE, RMSE or Winkler; LEAR-sys beats it on extreme-hour F1 in 11 of the 12 tasks where they differ (p = 0.01) and is the simplest. Provisional until the winter-window backtest is in.</p>
   </div>
 </section>
 

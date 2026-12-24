@@ -50,7 +50,7 @@
     <li>A second person reviews the file and the check, then submits, by Thursday if possible. Deadline Monday 23:59 ET.</li>
     <li>Do not change the model between tasks because of one task's result: 48 hours are mostly noise.</li>
   </ol>
-  <p class="note" style="margin-top:10px">Model: LEAR-sys for now (<code>--model lear|ens|ens-sys</code> to change). In paired tests on the 26 tasks no model beats LEAR on MAE, RMSE or Winkler; LEAR-sys beats it on extreme-hour F1 in 11 of the 12 tasks where they differ (p = 0.01) and is the simplest. Provisional until the winter-window backtest is in.</p>
+  <p class="note" style="margin-top:10px">Model: Ens(LEAR-sys,GBM), the average of LEAR-sys and GBM (<code>--model ens|lear-sys|lear</code> to change). In the main window (26 tasks) no model beats LEAR significantly and the ensemble is no worse; in the <a href="./?data=winter">winter window</a> (13 tasks, the season of the test weeks) LEAR alone is much worse (MAE 0.41 vs 0.32) and the ensemble scores best, beating LEAR on Winkler in 12 of 13 tasks. Caveat: winter 2024&ndash;25 is the first year of the data, so part of LEAR's loss may be short history rather than season.</p>
   </div>
 </section>
 

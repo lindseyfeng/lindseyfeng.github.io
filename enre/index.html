@@ -22,6 +22,7 @@
     <a href="howto.html">Submit &amp; scoring</a>
   </nav>
   <p class="lede" id="ledeComp">INFORMS ENRE 2026&ndash;27 &middot; 48 h day-ahead LMP &middot; backtest on the organizers' (transformed) train.csv, scored on the challenge's four metrics. To add your model, see <a href="howto.html">Submit &amp; scoring</a>.</p>
+  <p class="lede"><span class="seg" role="group" aria-label="Backtest window"><a class="btn ghost" data-win="competition" href="./">Main: 26 tasks, Jul 2025 Last 182 days (26 tasks, Jul 2025 &ndash; Jan 2026)ndash; Jan 2026</a> <a class="btn ghost" data-win="winter" href="./?data=winter">Winter: 13 tasks, Dec 2024 Winter (13 tasks, Dec 2024 &ndash; Feb 2025, the test season)ndash; Feb 2025</a></span></p>
   <div id="ledeReal" hidden>
   <p class="lede"><a href="norcal.html">&larr; all 19 Northern California prices</a></p>
   <label class="ctl" style="margin:10px 0 6px">Price node <select id="nodePick"></select></label>
@@ -125,11 +126,13 @@ const NODES = {
   pgnc: ['SLAP_PGNC-APND', 'PG&E North Coast sub-LAP', 0.6785],
 };
 const qd = new URLSearchParams(location.search).get('data');
-const DS = NODES[qd] ? qd : 'competition';
-const BASEFILE = DS === 'competition' ? 'baselines.csv' : `real/${DS}.csv`;
-document.getElementById(DS === 'competition' ? 'tabComp' : 'tabReal').setAttribute('aria-current', 'page');
-document.getElementById('ledeComp').hidden = DS !== 'competition'; document.getElementById('ledeReal').hidden = DS === 'competition';
-if (DS !== 'competition') {
+const DS = NODES[qd] ? qd : qd === 'winter' ? 'winter' : 'competition';
+const COMP = DS === 'competition' || DS === 'winter';   // the organizers' data (main or winter window)
+const BASEFILE = DS === 'competition' ? 'baselines.csv' : DS === 'winter' ? 'winter.csv' : `real/${DS}.csv`;
+document.getElementById(COMP ? 'tabComp' : 'tabReal').setAttribute('aria-current', 'page');
+document.getElementById('ledeComp').hidden = !COMP; document.getElementById('ledeReal').hidden = COMP;
+document.querySelectorAll('[data-win]').forEach(a => { if (a.dataset.win === DS) a.setAttribute('aria-pressed', 'true'); });
+if (!COMP) {
   const pick = document.getElementById('nodePick');
   Object.entries(NODES).forEach(([t, [id, name, r]]) => { const o = document.createElement('option'); o.value = t; o.textContent = `${name} · match ${r.toFixed(3)}`; pick.appendChild(o); });
   pick.value = DS; pick.addEventListener('change', () => { location.href = './?data=' + pick.value; });

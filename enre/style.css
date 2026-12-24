@@ -98,3 +98,5 @@ code { font: 13px var(--data); }
 .howto h3 { font-size: 14px; margin: 0 0 8px; }
 .heat td.cell { color: var(--fg); }
 td a { color: var(--accent); text-decoration: none; }
+.seg a.btn[aria-pressed=true] { background: var(--accent); color: var(--panel); }
+.seg a.btn { text-decoration: none; }

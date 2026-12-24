@@ -11,28 +11,28 @@
       12.76,
       16.57,
       18.47,
-      20.58,
-      11.38,
-      5.09,
-      4.28,
-      1.55,
-      1.12,
-      1.51,
-      2.42,
-      2.7,
-      15.34,
-      25.45,
-      22.64,
-      23.82,
-      23.2,
-      26.55,
-      28.8,
-      31.93,
-      33.09
+      20.56,
+      11.36,
+      5.07,
+      4.26,
+      2.25,
+      1.83,
+      2.22,
+      2.39,
+      2.66,
+      15.3,
+      25.42,
+      22.61,
+      23.8,
+      23.18,
+      26.56,
+      28.82,
+      31.97,
+      33.13
     ],
-    "daily_avg_usd_per_mwh": 15.45,
-    "peak_avg_usd_per_mwh": 24.33,
-    "offpeak_avg_usd_per_mwh": 15.15
+    "daily_avg_usd_per_mwh": 15.53,
+    "peak_avg_usd_per_mwh": 24.31,
+    "offpeak_avg_usd_per_mwh": 15.14
   },
   "actuals_today": {
     "date": "2026-12-24",
@@ -93,6 +93,6 @@
       23.97
     ]
   },
-  "reasoning": "Anchor_z = -1.34 indicates a CRASH regime with partial reversion. The formula default weights were wA=0.465, wB=0.436, wC=0.099. Recent error track record shows the anchor tracked well within \u00b1$3/MWh last 3 days, so no adjustment to wA was made. Confidence is high and blend sums correctly.",
+  "reasoning": "The anchor_z value is -1.31 indicating a CRASH regime context with the anchor 1.31 sigma below the 7-day mean. The formula defaults assign weights wA=0.468 (stage1), wB=0.433 (spike_reverted), and wC=0.099 (dow_mean) which we used without deviation. The recent error track record showed persistence overshot actuals by about +1.29 on average in last 3 days, indicating the anchor tracked well with no need for adjustment.",
   "confidence": 3
 }

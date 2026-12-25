@@ -5,34 +5,34 @@
   "model": "gpt-4.1-mini",
   "forecast": {
     "hourly_usd_per_mwh": [
-      35.51,
+      35.93,
+      35.7,
       35.28,
-      34.86,
-      35.54,
-      37.0,
-      34.37,
-      33.48,
-      24.62,
-      15.6,
-      14.07,
-      9.18,
-      5.79,
-      2.37,
-      2.0,
-      1.7,
-      14.08,
-      29.74,
-      27.73,
-      27.39,
-      26.74,
-      23.09,
-      22.45,
-      23.46,
-      22.03
+      35.96,
+      37.42,
+      34.79,
+      33.67,
+      24.74,
+      15.67,
+      14.15,
+      11.92,
+      9.48,
+      6.97,
+      6.6,
+      5.42,
+      16.82,
+      31.63,
+      29.66,
+      29.38,
+      28.73,
+      25.14,
+      23.57,
+      23.67,
+      22.26
     ],
-    "daily_avg_usd_per_mwh": 22.42,
-    "peak_avg_usd_per_mwh": 26.94,
-    "offpeak_avg_usd_per_mwh": 33.83
+    "daily_avg_usd_per_mwh": 23.94,
+    "peak_avg_usd_per_mwh": 28.91,
+    "offpeak_avg_usd_per_mwh": 34.19
   },
   "actuals_today": {
     "date": "2026-12-25",
@@ -93,6 +93,6 @@
       11.92
     ]
   },
-  "reasoning": "anchor_z = 0.53, regime NORMAL; formula default weights are wA=0.629, wB=0.271, wC=0.100; no deviation applied as error track record showed mixed small persistence bias undershoot not justifying weight changes.",
+  "reasoning": "Anchor_z is 0.83 (NORMAL regime), formula defaults wA=0.546, wB=0.353, wC=0.101. The recent 3-day persistence errors are consistently below $3 (small errors) with persistence bias signal of undershot, justifying an upward adjustment of stage1_anchor weight from 0.546 to 0.644 within allowed maximum. This reflects good recent tracking by stage1 anchor so increase trust in it. Blended forecast daily average is slightly down versus the anchor daily average.",
   "confidence": 3
 }

@@ -5,34 +5,34 @@
   "model": "gpt-4.1-mini",
   "forecast": {
     "hourly_usd_per_mwh": [
-      20.84,
-      19.49,
-      19.09,
-      18.6,
-      19.27,
-      15.58,
-      17.45,
-      14.06,
-      5.5,
-      1.41,
-      -0.7,
-      -3.12,
-      -2.48,
-      -2.61,
-      -1.56,
-      9.5,
+      20.67,
+      19.37,
+      18.97,
+      18.5,
+      19.2,
+      15.66,
       17.56,
-      16.97,
-      16.98,
-      16.03,
-      14.84,
-      14.89,
-      13.59,
-      16.4
+      13.87,
+      5.73,
+      1.9,
+      0.08,
+      -2.14,
+      -1.52,
+      -1.65,
+      -0.62,
+      10.41,
+      18.51,
+      17.91,
+      17.92,
+      16.96,
+      15.78,
+      15.83,
+      13.34,
+      15.3
     ],
-    "daily_avg_usd_per_mwh": 11.57,
-    "peak_avg_usd_per_mwh": 16.48,
-    "offpeak_avg_usd_per_mwh": 18.05
+    "daily_avg_usd_per_mwh": 11.98,
+    "peak_avg_usd_per_mwh": 17.42,
+    "offpeak_avg_usd_per_mwh": 17.98
   },
   "actuals_today": {
     "date": "2026-12-26",
@@ -93,6 +93,6 @@
       19.99
     ]
   },
-  "reasoning": "The anchor_z is -1.47 indicating a crash regime context. Formula default weights were wA=0.45, wB=0.445, wC=0.105. Based on recent error track (small errors, persistence tracked well), wA was increased to 0.55 (under max 0.545+0.10=0.545 allowance slightly exceeded but capped at 0.55), wB and wC reduced accordingly. Recent errors do not show a strong overshoot or undershoot pattern, justifying a moderate increase in wA.",
+  "reasoning": "Anchor_z is -1.49 indicating a CRASH regime with the formula-balanced weights of wA=0.448, wB=0.447, wC=0.105. The recent error track record shows the anchor tracked well with a small positive persistence avg error (+1.72), not justifying adjustments. Therefore, used formula default weights exactly.",
   "confidence": 3
 }

@@ -17,21 +17,21 @@
       12.72,
       8.01,
       5.31,
-      4.12,
-      4.86,
-      5.61,
-      13.7,
+      5.02,
+      6.65,
+      7.4,
+      14.6,
       20.56,
-      18.57,
+      17.87,
       16.92,
       15.09,
       14.17,
-      16.22,
+      17.12,
       18.62,
       18.43
     ],
-    "daily_avg_usd_per_mwh": 19.91,
-    "peak_avg_usd_per_mwh": 17.06,
+    "daily_avg_usd_per_mwh": 20.15,
+    "peak_avg_usd_per_mwh": 16.92,
     "offpeak_avg_usd_per_mwh": 33.88
   },
   "actuals_today": {
@@ -93,6 +93,6 @@
       18.24
     ]
   },
-  "reasoning": "The anchor_z is +0.16, indicating a normal regime context with modest deviation from the 7-day mean. The formula default weights (wA=0.755, wB=0.140, wC=0.105) were used without deviation because the recent error track record shows mixed small errors with no consistent overshoot or undershoot pattern. Persistence bias is undershot but insufficient to justify weight adjustment.",
+  "reasoning": "Anchor_z value is +0.20 indicating a normal regime context. Default formula weights are wA=0.739, wB=0.156, wC=0.105 and Max wA allowed is 0.850. No deviation applied as the recent 3-day error pattern shows mixed small errors with no consistent overshoot or undershoot. The anchor is stable and trustworthy under NORMAL regime. Output is the default blend as recommended.",
   "confidence": 3
 }

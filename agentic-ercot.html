@@ -296,7 +296,8 @@
       often than the short base rate, take persistence's direction at the book's own size; otherwise keep the book.
       The position is the average over 15 window/margin settings.
       <br><b>Full model</b> (headline line) = paper LLM + forecaster notes + regime switch. For a fair comparison the chart
-      applies the same switch, with the same daily share, to every baseline; the toggle shows all models without it.
+      gives every baseline every non-LLM rule the agent uses: the payoff screen on its longs, the spike gate, the volatility
+      budget and the same regime switch, so only the LLM differs. The toggle also shows the switch alone, and no rules at all.
     </div>
 
     <div id="loading" style="font-family:'Radley',serif; color:#888; padding:30px 0;">Loading&hellip;</div>
@@ -307,8 +308,9 @@
       <div class="section-label">Cumulative P&amp;L &mdash; 1 MWh per traded hour for every line (the regime switch can net to less)</div>
       <div id="view-toggle" style="font-size:12.5px; margin:2px 0 8px;">
         <span style="color:#666;">Show every model</span>
-        <button data-view="regime" class="vt">with the regime switch</button>
-        <button data-view="raw" class="vt">without it</button>
+        <button data-view="heur" class="vt">with all non-LLM rules</button>
+        <button data-view="regime" class="vt">with the switch only</button>
+        <button data-view="raw" class="vt">with none</button>
         <span id="view-hint" style="color:#888; margin-left:6px;"></span>
       </div>
       <style>
@@ -517,15 +519,18 @@
       {base: "btz_dpds",      label: "BTZ-DPDS",        color: "#c0392b"},
     ];
     const VIEWS = {
+      heur: [{key: "full", label: "Full model (paper LLM + notes + switch)", color: "#1b3f63", width: 3}]
+        .concat(BASE.map(b => ({key: "heur_" + b.base, label: b.label + " + all rules", color: b.color, width: 1.5}))),
       regime: [{key: "full", label: "Full model (paper LLM + notes + switch)", color: "#1b3f63", width: 3}]
         .concat(BASE.map(b => ({key: b.base === "persistence" ? b.base : "regime_" + b.base,
                                 label: b.base === "persistence" ? b.label : b.label + " + switch", color: b.color, width: 1.5}))),
       raw: [{key: "paper", label: "Paper LLM (no switch, no notes)", color: "#1b3f63", width: 3}]
         .concat(BASE.map(b => ({key: b.base, label: b.label, color: b.color, width: 1.5}))),
     };
-    const HINT = {regime: "same switch, same daily share, on every model",
+    const HINT = {heur: "payoff screen, spike gate, volatility budget and regime switch on every model",
+                  regime: "same switch, same daily share, on every model",
                   raw: "the models as they were before the switch"};
-    let SERIES = VIEWS.regime, cumChart = null, HIST = null;
+    let SERIES = VIEWS.heur, cumChart = null, HIST = null;
     const fmt = (v, d=0) => (v == null ? "&mdash;" : (v >= 0 ? "+" : "") + v.toFixed(d));
 
     // dashed vertical line at the first day of each month
@@ -658,7 +663,7 @@
           renderCum(HIST); renderDaily(HIST);
         };
         document.querySelectorAll(".vt").forEach(b => b.onclick = () => setView(b.dataset.view));
-        setView("regime"); renderPositions(f);
+        setView("heur"); renderPositions(f);
         if (f.prompt) {
           document.getElementById("prompt-box").textContent = f.prompt;
           document.getElementById("prompt-date").textContent = f.target_date;
@@ -675,9 +680,9 @@
           : "";
         const firstAfd = h.find(e => e.pnl && e.pnl.afd != null);
         const allD = h.find(e => e.pnl) || {};
-        note += `Over the whole chart (from ${allD.target_date}): full model ${fd(since(allD.target_date, "full"))}; with the same switch, ` +
-                BASE.filter(b => b.base !== "persistence").map(b => `${b.label} ${fd(since(allD.target_date, "regime_" + b.base))}`).join(", ") +
-                `; persistence ${fd(since(allD.target_date, "persistence"))}. `;
+        note += `Over the whole chart (from ${allD.target_date}): full model ${fd(since(allD.target_date, "full"))}; with all non-LLM rules, ` +
+                BASE.map(b => `${b.label} ${fd(since(allD.target_date, "heur_" + b.base))}`).join(", ") + ". " +
+                "The all-rules baselines use the agent's logged payoff screen and spike gate and the volatility weight recovered from the logged paper book; confidence is the LLM's and is left out. ";
         if (firstReg) {
           note += `The regime switch was added on 2026-12-05 with its settings chosen on data before 2026-10-14; days before ${firstReg.target_date} are computed after the fact from the logged paper and persistence books, and it trades live from ${firstReg.target_date}. ` +
                   (firstLive ? `Since ${firstLive.target_date}: regime switch ${fd(since(firstLive.target_date, "regime"))}, persistence ${fd(since(firstLive.target_date, "persistence"))}, paper ${fd(since(firstLive.target_date, "paper"))}. ` : "") +
